@@ -1,0 +1,1481 @@
+
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>نور الدعاء · Nour Dou'a Premium</title>
+  <meta name="description" content="Invocations (dou'as) en arabe avec phonétique, traduction française et source. Favoris, écoute, compteur de tasbih.">
+  <meta name="theme-color" content="#011c15">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nour Dou'a">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="Nour Dou'a Premium">
+  <meta property="og:description" content="Invocations authentiques avec phonétique et traduction.">
+  
+  <!-- Tailwind CSS & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              800: '#064e3b',
+              900: '#022c22',
+              950: '#011c15',
+            },
+            gold: {
+              100: '#fef9c3',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+            quran: ['"Amiri Quran"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ca8a04;
+      border-radius: 10px;
+    }
+    
+    /* Active Animations */
+    .pulse-gold {
+      animation: pulseGold 2s infinite;
+    }
+    @keyframes pulseGold {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(202, 138, 4, 0.4); }
+      50% { transform: scale(1.03); box-shadow: 0 0 15px 5px rgba(202, 138, 4, 0.2); }
+    }
+    
+    /* Flip effect for cards */
+    .perspective {
+      perspective: 1000px;
+    }
+  
+    :focus-visible{outline:2px solid #facc15;outline-offset:2px}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+    #arabicContent{transition:opacity .2s,transform .2s;line-height:2.1}
+    /* Light theme: readable text everywhere */
+    .light-theme-active .text-stone-100,.light-theme-active .text-stone-200,.light-theme-active .text-stone-300{color:#1c2d24!important}
+    .light-theme-active .text-emerald-200,.light-theme-active .text-emerald-200\/90,.light-theme-active .text-emerald-300,.light-theme-active .text-emerald-400,.light-theme-active .text-emerald-400\/70,.light-theme-active .text-emerald-400\/80,.light-theme-active .text-emerald-500\/60{color:#33503f!important}
+    .light-theme-active [class*="bg-emerald-9"]{background-color:#ffffffcc!important}
+    .light-theme-active [class*="border-emerald-8"]{border-color:#d9d2bb!important}
+    .light-theme-active .text-gold-400{color:#8a5a00!important}
+    .light-theme-active input{color:#1c2d24!important}
+    .light-theme-active .bg-gold-600,.light-theme-active .bg-gold-600 *{color:#fff!important}
+  </style>
+</head>
+<body class="bg-emerald-950 text-stone-100 min-h-screen font-sans transition-colors duration-300 selection:bg-gold-600 selection:text-white dark:bg-emerald-950">
+
+  <!-- Custom CSS for Light Theme Override -->
+  <style>
+    .light-theme-active .bg-emerald-950,.light-theme-active.bg-emerald-950{background-color:#f7f5f0!important}
+    .light-theme-active {
+      background-color: #f7f5f0 !important;
+      color: #1c2d24 !important;
+    }
+    .light-theme-active .bg-card {
+      background-color: #ffffff !important;
+      border-color: #e2dcc8 !important;
+    }
+    .light-theme-active .text-arabic {
+      color: #0f291b !important;
+    }
+    .light-theme-active .text-muted {
+      color: #556b5c !important;
+    }
+    .light-theme-active .bg-custom-dark {
+      background-color: #eae3d2 !important;
+    }
+  </style>
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-20 overflow-hidden">
+    <div class="absolute -top-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-br from-gold-600/20 to-transparent blur-3xl"></div>
+    <div class="absolute -bottom-[10%] -left-[10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-tr from-emerald-500/20 to-transparent blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4 py-6 flex flex-col min-h-screen">
+    
+    <!-- TOP BAR -->
+    <header class="flex items-center justify-between mb-8 border-b border-emerald-800/40 pb-5">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-emerald-950 shadow-lg shadow-gold-600/20">
+          <i class="fa-solid fa-mosque text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-arabic font-bold text-2xl lg:text-3xl text-gold-400 tracking-wide">نور الدعاء</h1>
+          <p class="text-xs uppercase tracking-[0.2em] text-emerald-300 font-semibold">Nour Dou'a • Premium</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <!-- Favorites Shortcut Toggle -->
+        <button id="favFilterBtn" aria-label="Afficher les favoris" aria-pressed="false" class="w-10 h-10 rounded-full bg-emerald-900/60 border border-emerald-700/50 hover:border-gold-500 hover:text-gold-400 flex items-center justify-center transition-all duration-300" title="Mes Favoris">
+          <i class="fa-solid fa-heart text-sm" id="favFilterIcon"></i>
+        </button>
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" aria-label="Changer de thème" class="w-10 h-10 rounded-full bg-emerald-900/60 border border-emerald-700/50 hover:border-gold-500 hover:text-gold-400 flex items-center justify-center transition-all duration-300" title="Changer de thème">
+          <i class="fa-solid fa-moon text-sm" id="themeIcon"></i>
+        </button>
+        <!-- Info Helper -->
+        <button id="infoBtn" aria-label="Aide et mérites" class="w-10 h-10 rounded-full bg-emerald-900/60 border border-emerald-700/50 hover:border-gold-500 hover:text-gold-400 flex items-center justify-center transition-all duration-300" title="Aide & Mérites">
+          <i class="fa-solid fa-circle-info text-sm"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- SEARCH & CATEGORY BAR -->
+    <section class="mb-8 space-y-4">
+      <!-- Search Input -->
+      <div class="relative w-full">
+        <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-emerald-400">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </span>
+        <input type="text" id="searchInput" type="search" aria-label="Rechercher une invocation" autocomplete="off" placeholder="Rechercher une invocation (ex: Prière, Ablutions, Pardon, Tombe, Mariage...)" class="w-full pl-11 pr-4 py-3.5 bg-emerald-900/40 border border-emerald-800/60 rounded-2xl text-stone-100 placeholder-emerald-400/70 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all duration-300 shadow-inner">
+      </div>
+
+      <!-- Categories Scrollable Container -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-thin">
+        <button class="category-chip active px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-gold-600 text-emerald-950 shadow-md shadow-gold-600/10 border border-gold-500 transition-all duration-300" data-cat="all">
+          ✨ Toutes
+        </button>
+        <button class="category-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-900/60 text-emerald-200 border border-emerald-800/60 hover:border-gold-500/50 hover:text-gold-400 transition-all duration-300" data-cat="ablutions">
+          💧 Ablutions & Prière
+        </button>
+        <button class="category-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-900/60 text-emerald-200 border border-emerald-800/60 hover:border-gold-500/50 hover:text-gold-400 transition-all duration-300" data-cat="zakat">
+          🌙 Zakat & Jeûne
+        </button>
+        <button class="category-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-900/60 text-emerald-200 border border-emerald-800/60 hover:border-gold-500/50 hover:text-gold-400 transition-all duration-300" data-cat="pardon">
+          🤲 Pardon & Clémence
+        </button>
+        <button class="category-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-900/60 text-emerald-200 border border-emerald-800/60 hover:border-gold-500/50 hover:text-gold-400 transition-all duration-300" data-cat="tombe">
+          💀 Tombe & Jugement
+        </button>
+        <button class="category-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-900/60 text-emerald-200 border border-emerald-800/60 hover:border-gold-500/50 hover:text-gold-400 transition-all duration-300" data-cat="mariage">
+          💍 Mariage & Couple
+        </button>
+        <button class="category-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-900/60 text-emerald-200 border border-emerald-800/60 hover:border-gold-500/50 hover:text-gold-400 transition-all duration-300" data-cat="protection">
+          🛡️ Protection & Matin
+        </button>
+        <button class="category-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-900/60 text-emerald-200 border border-emerald-800/60 hover:border-gold-500/50 hover:text-gold-400 transition-all duration-300" data-cat="detresse">
+          ❤️ Détresse & Guérison
+        </button>
+      </div>
+    </section>
+
+    <!-- MAIN DISPLAY CARD -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-6 max-w-3xl w-full mx-auto relative z-10">
+      
+      <!-- DUA CARD container -->
+      <div id="duaCard" class="bg-card w-full bg-emerald-900/30 border border-emerald-800/60 rounded-3xl shadow-2xl overflow-hidden relative transition-all duration-500 backdrop-blur-md">
+        
+        <!-- TOP CARD DETAILS -->
+        <div class="px-6 pt-6 pb-4 flex items-center justify-between border-b border-emerald-800/40">
+          <div class="flex items-center gap-2">
+            <span id="cardCatBadge" class="bg-gold-600/15 text-gold-400 border border-gold-600/30 text-xs uppercase font-bold tracking-wider px-3 py-1 rounded-full">
+              Catégorie
+            </span>
+            <span id="favHeartBtn" role="button" tabindex="0" aria-label="Favori" class="cursor-pointer text-emerald-500 hover:text-red-500 transition-colors duration-200 text-base" title="Ajouter aux favoris">
+              <i class="fa-regular fa-heart" id="heartIcon"></i>
+            </span>
+          </div>
+          <div id="cardCounter" class="text-xs text-emerald-400 font-mono tracking-widest">
+            0 / 0
+          </div>
+        </div>
+
+        <!-- ARABIC AREA -->
+        <div class="px-6 py-8 text-center relative bg-gradient-to-b from-transparent to-emerald-950/20">
+          <span class="text-2xl text-gold-500/30 block mb-3 font-serif">﷽</span>
+          <div id="arabicContent" class="text-arabic text-right leading-relaxed font-quran text-stone-100 text-2xl md:text-3xl lg:text-4xl px-2 lg:px-6 select-all transition-all duration-300 filter drop-shadow" dir="rtl">
+            جاري التحميل...
+          </div>
+          <span class="text-xs text-gold-500/30 block mt-4"><i class="fa-solid fa-leaf"></i></span>
+        </div>
+
+        <!-- TRANSLITERATION & TRANSLATION TABS -->
+        <div>
+          <!-- Tab headers -->
+          <div class="flex border-b border-emerald-800/40 bg-emerald-950/40">
+            <button id="tabTranslitBtn" class="flex-1 py-3 text-center text-xs font-semibold tracking-wider uppercase border-b-2 border-gold-500 text-gold-400 transition-all duration-200 focus:outline-none">
+              <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Phonétique
+            </button>
+            <button id="tabFrenchBtn" class="flex-1 py-3 text-center text-xs font-semibold tracking-wider uppercase border-b-2 border-transparent text-emerald-400/80 hover:text-stone-100 transition-all duration-200 focus:outline-none">
+              <i class="fa-solid fa-book-open mr-1.5"></i> Traduction
+            </button>
+          </div>
+
+          <!-- Tab Contents -->
+          <div class="p-6 min-h-[140px] flex flex-col justify-between">
+            <!-- Phonetic Pane -->
+            <div id="paneTranslit" class="text-center block">
+              <p id="translitContent" class="text-emerald-200/90 font-medium italic leading-relaxed text-sm md:text-base">
+                Yâ Allâh...
+              </p>
+            </div>
+            
+            <!-- French Pane -->
+            <div id="paneFrench" class="text-center hidden">
+              <p id="frenchContent" class="text-stone-200 leading-relaxed text-sm md:text-base">
+                Ô Seigneur...
+              </p>
+            </div>
+
+            <!-- Virtue Section (Present in both, dynamically updated) -->
+            <div class="mt-6 pt-4 border-t border-emerald-800/30 flex items-start gap-2.5 text-xs text-muted text-emerald-400/70">
+              <i class="fa-solid fa-quote-left text-gold-500/60 mt-0.5"></i>
+              <div class="flex-1 text-left">
+                <span id="virtueContent" class="italic">Source authentique de l'invocation.</span>
+                <span id="sourceBadge" class="ml-1 inline-block bg-emerald-900/60 text-gold-400 text-[11px] px-1.5 py-0.5 rounded font-bold border border-emerald-800">BOUKHARI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPEECH & ACTION AUDIO BAR -->
+        <div class="px-6 py-4 bg-emerald-950/60 border-t border-emerald-800/40 flex flex-wrap items-center justify-between gap-4">
+          <!-- Audio Reciter control -->
+          <div class="flex items-center gap-2">
+            <button id="playAudioBtn" class="px-4 py-2 rounded-full bg-gold-600 hover:bg-gold-500 text-emerald-950 font-bold text-xs flex items-center gap-2 transition-all duration-300 shadow-md shadow-gold-600/10">
+              <i class="fa-solid fa-play" id="playIcon"></i> <span id="playBtnText">Écouter</span>
+            </button>
+            <button id="stopAudioBtn" class="w-8 h-8 rounded-full bg-red-950/80 border border-red-800/40 text-red-400 flex items-center justify-center hover:bg-red-900/60 transition-all duration-200 hidden" title="Arrêter l'audio">
+              <i class="fa-solid fa-square"></i>
+            </button>
+            
+            <!-- Audio Speed controller -->
+            <div class="flex items-center gap-1 bg-emerald-900/40 rounded-full px-2 py-1 border border-emerald-800/30 text-xs">
+              <span class="text-emerald-400">Vitesse :</span>
+              <select id="speechRate" class="bg-transparent text-gold-400 focus:outline-none cursor-pointer font-semibold">
+                <option value="0.75" class="bg-emerald-950 text-stone-200">0.75x</option>
+                <option value="0.9" class="bg-emerald-950 text-stone-200" selected>0.9x</option>
+                <option value="1.0" class="bg-emerald-950 text-stone-200">1.0x</option>
+                <option value="1.15" class="bg-emerald-950 text-stone-200">1.15x</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Font size -->
+          <div class="flex items-center gap-1">
+            <button id="fontMinus" aria-label="Réduire la taille du texte arabe" class="w-8 h-8 rounded-full bg-emerald-900/40 border border-emerald-800/40 text-xs font-bold hover:border-gold-500">A−</button>
+            <button id="fontPlus" aria-label="Agrandir la taille du texte arabe" class="w-8 h-8 rounded-full bg-emerald-900/40 border border-emerald-800/40 text-sm font-bold hover:border-gold-500">A+</button>
+          </div>
+          <!-- Quick Utils -->
+          <div class="flex items-center gap-2">
+            <!-- Quick copy -->
+            <button id="quickCopyBtn" aria-label="Copier l'invocation" class="w-9 h-9 rounded-full bg-emerald-900/40 border border-emerald-800/40 hover:border-gold-500 hover:text-gold-400 flex items-center justify-center text-sm transition-all duration-300" title="Copier l'invocation">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+            <!-- Share -->
+            <button id="shareDuaBtn" aria-label="Partager l'invocation" class="w-9 h-9 rounded-full bg-emerald-900/40 border border-emerald-800/40 hover:border-gold-500 hover:text-gold-400 flex items-center justify-center text-sm transition-all duration-300" title="Partager l'invocation">
+              <i class="fa-solid fa-share-nodes"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- NAVIGATION ARROWS -->
+        <div class="px-6 py-4 bg-emerald-950/20 flex items-center justify-between border-t border-emerald-800/30">
+          <button id="prevBtn" class="px-4 py-2.5 rounded-xl bg-emerald-900/40 border border-emerald-800/60 text-xs font-semibold hover:border-gold-500 hover:bg-emerald-900/80 transition-all duration-200 disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1">
+            <i class="fa-solid fa-chevron-left"></i> Précédent
+          </button>
+          
+          <!-- Indicator Dot Grid -->
+          <div id="progressDots" class="hidden sm:flex items-center gap-1 max-w-[150px] overflow-hidden justify-center py-1">
+            <!-- Dynamic Dots -->
+          </div>
+
+          <button id="nextBtn" class="px-4 py-2.5 rounded-xl bg-emerald-900/40 border border-emerald-800/60 text-xs font-semibold hover:border-gold-500 hover:bg-emerald-900/80 transition-all duration-200 disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1">
+            Suivant <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- INTERACTIVE TASBIH COUNTER PANEL -->
+      <div class="w-full bg-card bg-emerald-900/20 border border-emerald-800/50 rounded-3xl overflow-hidden shadow-xl">
+        <div id="tasbihToggle" class="px-6 py-4 flex items-center justify-between cursor-pointer select-none bg-emerald-950/40 hover:bg-emerald-950/70 transition-all duration-300">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gold-600/20 border border-gold-600/40 flex items-center justify-center text-gold-400 text-sm">
+              <i class="fa-solid fa-calculator"></i>
+            </span>
+            <div>
+              <h3 class="text-sm font-bold text-stone-200">Compteur de Récitation • Tasbih (تسبيح)</h3>
+              <p class="text-xs text-emerald-400 font-medium">Idéal pour répéter les invocations</p>
+            </div>
+          </div>
+          <span id="tasbihArrow" class="text-emerald-400 transition-transform duration-300 transform"><i class="fa-solid fa-chevron-down"></i></span>
+        </div>
+
+        <!-- Tasbih Body Content -->
+        <div id="tasbihContent" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+          <div class="p-6 border-t border-emerald-800/30 space-y-6">
+            <div class="flex flex-col md:flex-row items-center justify-around gap-6">
+              
+              <!-- Ring Counter Graphic -->
+              <div class="relative w-32 h-32 flex items-center justify-center">
+                <svg class="absolute inset-0 transform -rotate-90 w-full h-full" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" stroke="rgba(4, 120, 87, 0.2)" stroke-width="6" fill="transparent" />
+                  <circle id="tasbihCircleProgress" cx="50" cy="50" r="42" stroke="#eab308" stroke-width="6" fill="transparent" stroke-dasharray="264" stroke-dashoffset="264" class="transition-all duration-300" />
+                </svg>
+                <div class="text-center">
+                  <span id="tasbihCounterNum" class="text-3xl font-bold font-mono text-gold-400">0</span>
+                  <span class="block text-[11px] uppercase tracking-widest text-emerald-400 font-semibold mt-0.5">Récitations</span>
+                </div>
+              </div>
+
+              <!-- Controls & Goals -->
+              <div class="space-y-4 flex-1 max-w-sm w-full">
+                <!-- Preset Targets -->
+                <div>
+                  <label class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block mb-2">Objectif de Récitation :</label>
+                  <div class="grid grid-cols-4 gap-2">
+                    <button class="tasbih-target-btn px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-800 text-xs font-semibold hover:border-gold-500 transition-all duration-200 active" data-target="33">33×</button>
+                    <button class="tasbih-target-btn px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-800 text-xs font-semibold hover:border-gold-500 transition-all duration-200" data-target="99">99×</button>
+                    <button class="tasbih-target-btn px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-800 text-xs font-semibold hover:border-gold-500 transition-all duration-200" data-target="100">100×</button>
+                    <button class="tasbih-target-btn px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-800 text-xs font-semibold hover:border-gold-500 transition-all duration-200" data-target="infinite">∞ Libre</button>
+                  </div>
+                </div>
+
+                <!-- Live stats -->
+                <div class="flex items-center justify-between text-xs text-stone-300 bg-emerald-950/40 rounded-xl p-3 border border-emerald-800/40">
+                  <span>Séries terminées : <strong id="tasbihCycles" class="text-gold-400 ml-1">0</strong></span>
+                  <button id="resetTasbihBtn" class="text-red-400 hover:text-red-300 font-bold text-xs flex items-center gap-1">
+                    <i class="fa-solid fa-rotate-left"></i> Réinitialiser
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Big Tap Button -->
+            <button id="tapTasbihBtn" class="w-full py-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 active:scale-[0.98] border border-emerald-500/30 text-stone-100 font-bold text-lg tracking-wider transition-all duration-150 shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-3">
+              <i class="fa-regular fa-hand-pointer text-xl animate-bounce"></i> COMPTER (+1)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-12 pt-6 border-t border-emerald-800/40 text-center space-y-2 relative z-10 text-muted">
+      <p class="text-xs text-emerald-400/80">نور الدعاء · Nour Dou'a Premium v2.5</p>
+      <p class="text-xs text-emerald-500/60 max-w-md mx-auto leading-relaxed">
+        Ce site propose des invocations tirées du Coran et de la Sunna authentique du Prophète ﷺ. Synthèse vocale basée sur la Web Speech API (la voix arabe dépend de votre appareil). Vérifiez toujours les références auprès d'un savant ou d'un recueil reconnu. Que la paix et la bénédiction d'Allah soient sur vous.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- SHARE / PREVIEW MODAL -->
+  <div id="shareModal" class="fixed inset-0 bg-emerald-950/80 backdrop-blur-md flex items-center justify-center z-50 p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="bg-card w-full max-w-md bg-emerald-900/90 border border-emerald-800 rounded-3xl p-6 shadow-2xl relative transform scale-90 transition-transform duration-300">
+      <button id="closeModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-emerald-950 text-emerald-400 hover:text-white flex items-center justify-center border border-emerald-800/40">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <span class="text-gold-500 text-2xl mb-2 inline-block"><i class="fa-solid fa-share-nodes"></i></span>
+        <h3 class="text-lg font-bold text-stone-100">Partager cette Invocation</h3>
+        <p class="text-xs text-emerald-400">Diffusez la science utile autour de vous.</p>
+      </div>
+
+      <!-- Preview Box -->
+      <div id="sharePreview" class="p-4 rounded-2xl bg-emerald-950/70 border border-emerald-800/50 mb-6 text-right font-arabic select-all">
+        <p id="shareArabic" class="text-xl text-stone-100 mb-2 leading-relaxed" dir="rtl"></p>
+        <p id="shareFrench" class="text-xs text-emerald-300 text-left font-sans italic" dir="ltr"></p>
+        <p class="text-[11px] text-gold-500/60 text-left font-sans mt-3 border-t border-emerald-800/20 pt-2" dir="ltr">نور الدعاء · Nour Dou'a</p>
+      </div>
+
+      <!-- Actions -->
+      <div class="space-y-3">
+        <button id="copyFullTextBtn" class="w-full py-3 rounded-xl bg-gold-600 hover:bg-gold-500 text-emerald-950 font-bold text-xs flex items-center justify-center gap-2 transition-all duration-300">
+          <i class="fa-regular fa-copy"></i> Copier l'invocation complète
+        </button>
+        <button id="copyAppUrlBtn" class="w-full py-3 rounded-xl bg-emerald-950/80 border border-emerald-800 hover:border-gold-500 text-stone-200 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300">
+          <i class="fa-solid fa-link"></i> Copier le lien de cette invocation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELPER INFO MODAL -->
+  <div id="infoModal" class="fixed inset-0 bg-emerald-950/80 backdrop-blur-md flex items-center justify-center z-50 p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="bg-card w-full max-w-lg bg-emerald-900/90 border border-emerald-800 rounded-3xl p-6 shadow-2xl relative transform scale-90 transition-transform duration-300 overflow-y-auto max-h-[90vh]">
+      <button id="closeInfoBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-emerald-950 text-emerald-400 hover:text-white flex items-center justify-center border border-emerald-800/40">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <span class="text-gold-500 text-2xl mb-2 inline-block"><i class="fa-solid fa-circle-question"></i></span>
+        <h3 class="text-lg font-bold text-stone-100">Règles & Mérites des Dou'as</h3>
+        <p class="text-xs text-emerald-400">Comment invoquer Allah de façon optimale ?</p>
+      </div>
+
+      <div class="space-y-4 text-xs text-stone-300 leading-relaxed text-left">
+        <div>
+          <h4 class="font-bold text-gold-400 text-sm mb-1"><i class="fa-solid fa-circle-check mr-1.5"></i> Conditions d'acceptation de l'invocation :</h4>
+          <ul class="list-disc list-inside space-y-1 pl-1">
+            <li>La sincérité totale (Al-Ikhlas) envers Allah l'Unique.</li>
+            <li>Ne pas se hâter ("J'ai invoqué et je n'ai pas été exaucé").</li>
+            <li>Une nourriture, une boisson et des vêtements acquis de façon licite (Halal).</li>
+            <li>Avoir le cœur présent et confiant en la réponse d'Allah.</li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-bold text-gold-400 text-sm mb-1"><i class="fa-solid fa-clock mr-1.5"></i> Moments propices à l'exaucement :</h4>
+          <ul class="list-disc list-inside space-y-1 pl-1">
+            <li>Durant le dernier tiers de la nuit.</li>
+            <li>Lors de la prosternation (Sujood).</li>
+            <li>Entre l'Adhan (l'appel) et l'Iqama.</li>
+            <li>Le jour du Vendredi (spécialement la dernière heure avant le coucher du soleil).</li>
+            <li>Lors de la rupture du jeûne et en voyage.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-gold-400 text-sm mb-1"><i class="fa-solid fa-star mr-1.5"></i> Fonctions de l'application :</h4>
+          <p>Naviguez à l'aide des flèches ou des catégories. Vous pouvez utiliser le compteur de Tasbih pour répéter chaque invocation selon les recommandations (comme 33 ou 100 fois).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <button id="installBtn" class="hidden fixed bottom-6 right-4 z-40 px-4 py-3 rounded-full bg-gold-600 hover:bg-gold-500 text-emerald-950 font-bold text-xs shadow-2xl items-center gap-2"><i class="fa-solid fa-download"></i> Installer l'app</button>
+  <div id="offlineBadge" class="hidden fixed top-2 left-1/2 -translate-x-1/2 z-40 px-3 py-1 rounded-full bg-stone-700 text-stone-100 text-xs">Hors ligne</div>
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 px-5 py-3 rounded-full bg-gold-600 text-emerald-950 font-bold text-xs shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+    <i class="fa-solid fa-circle-check"></i> <span id="toastMsg">Copié !</span>
+  </div>
+
+  <!-- IMMERSIVE DUA DATASET -->
+  <script>
+    // Robust curated selection targeting the exact requested groups (Ablutions, Prière, Zakat, Jeûne, Pardon, Clémence, Épreuves de la Tombe, Jugement Dernier, Mariage & Nuit de noces, etc.)
+    const duas = [
+      // CATEGORY: Ablutions & Prière (💧)
+      {
+        id: 1,
+        category: "ablutions",
+        arabic: "بِسْمِ اللَّهِ",
+        translit: "Bismillâh.",
+        french: "Au nom d'Allah.",
+        virtue: "À dire avant de commencer ses ablutions (Woudou).",
+        source: "ABOU DAWOUD"
+      },
+      {
+        id: 2,
+        category: "ablutions",
+        arabic: "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+        translit: "Ashhadu an lâ ilâha illâ-llâhu wahdahu lâ sharîka lahu, wa ashhadu anna Muhammadan 'abduhu wa rasûluhu. Allâhumma-j'alnî mina-t-tawwâbîna wa-j'alnî mina-l-mutatahhirîn.",
+        french: "Je témoigne qu'il n'y a de divinité digne d'adoration qu'Allah, l'Unique, sans associé, et je témoigne que Muhammad est Son serviteur et Messager. Ô Allah, place-moi parmi ceux qui se repentent et parmi ceux qui se purifient.",
+        virtue: "Celui qui formule cette invocation après les ablutions, les huit portes du Paradis lui sont ouvertes.",
+        source: "TIRMIDHI"
+      },
+      {
+        id: 3,
+        category: "ablutions",
+        arabic: "اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي بَصَرِي نُورًا، وَفِي سَمْعِي نُورًا، وَعَنْ يَمِينِي نُورًا، وَعَنْ شِمَالِي نُورًا، وَمِنْ فَوْقِي نُورًا، وَمِنْ تَحْتِي نُورًا، وَأَمَامِي نُورًا، وَخَلْفِي نُورًا، وَاجْعَلْ لِي نُورًا",
+        translit: "Allâhumma-j'al fî qalbî nûran, wa fî baṣarî nûran, wa fî sam'î nûran, wa 'an yamînî nûran, wa 'an shimâlî nûran, wa min fawqî nûran, wa min taḥtī nûran, wa amâmī nûran, wa khalfī nûran, waj'al lî nûran.",
+        french: "Ô Allah, mets de la lumière dans mon cœur, dans ma vue, dans mon ouïe, à ma droite, à ma gauche, au-dessus de moi, au-dessous de moi, devant moi, derrière moi, et accorde-moi une lumière.",
+        virtue: "Invocation complète pour la lumière divine récitée par le Prophète ﷺ en se rendant à la prière de l'aube.",
+        source: "MUSLIM"
+      },
+      {
+        id: 4,
+        category: "ablutions",
+        arabic: "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنْ خَطَايَايَ كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْنِي مِنْ خَطَايَايَ بِالثَّلْجِ وَالْمَاءِ وَالْبَرَدِ",
+        translit: "Allâhumma bâ'id baynî wa bayna khatâyâya kamâ bâ'adta bayna-l-mashriqi wa-l-maghrib. Allâhumma naqqinî min khatâyâya kamâ yunaqqa-th-thawbu-l-abyadu mina-d-danas. Allâhumma-ghsilnî min khatâyâya bi-th-thalji wa-l-mâ'i wa-l-barad.",
+        french: "Ô Allah, éloigne-moi de mes péchés comme Tu as éloigné l'Orient de l'Occident. Ô Allah, purifie-moi de mes fautes comme on nettoie le vêtement blanc de la saleté. Ô Allah, lave-moi de mes péchés avec de la neige, de l'eau et de la grêle.",
+        virtue: "Invocation d'ouverture de la prière (Istiftah) après le premier Takbir, extrêmement recommandée.",
+        source: "BOUKHARI"
+      },
+      {
+        id: 5,
+        category: "ablutions",
+        arabic: "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+        translit: "Subhâna Rabbiya-l-'Adhîm.",
+        french: "Gloire à mon Seigneur l'Immense.",
+        virtue: "À répéter trois fois (ou plus) lors de l'inclinaison (Rukoo'). Obligation de la prière.",
+        source: "MUSLIM"
+      },
+      {
+        id: 6,
+        category: "ablutions",
+        arabic: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ • رَبَّنَا وَلَكَ الْحَمْدُ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ",
+        translit: "Sami'a-llâhu liman hamidah. Rabbanâ wa laka-l-hamd, hamdan kathîran tayyiban mubârakan fîh.",
+        french: "Allah entend celui qui Le loue. Ô notre Seigneur, à Toi la louange, une louange abondante, pure et bénie.",
+        virtue: "À prononcer en se redressant de l'inclinaison. Mérite immense auprès des anges.",
+        source: "BOUKHARI"
+      },
+      {
+        id: 7,
+        category: "ablutions",
+        arabic: "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+        translit: "Subhâna Rabbiya-l-A'lâ.",
+        french: "Gloire à mon Seigneur le Très-Haut.",
+        virtue: "À répéter trois fois (ou plus) pendant la prosternation (Sujood). Moment d'exaucement optimal.",
+        source: "TIRMIDHI"
+      },
+      {
+        id: 8,
+        category: "ablutions",
+        arabic: "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ",
+        translit: "Allâhumma-ghfir lî dhanbî kullahu, diqqahu wa jillahu, wa awwalahu wa âkhirahu, wa 'alâniyatahu wa sirrah.",
+        french: "Ô Allah, pardonne-moi tous mes péchés : les mineurs et les majeurs, les premiers et les derniers, ceux commis publiquement et ceux commis en secret.",
+        virtue: "Une des plus belles invocations à formuler lors de la prosternation.",
+        source: "MUSLIM"
+      },
+      {
+        id: 9,
+        category: "ablutions",
+        arabic: "رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي",
+        translit: "Rabbi-ghfir lî, Rabbi-ghfir lî.",
+        french: "Seigneur, pardonne-moi. Seigneur, pardonne-moi.",
+        virtue: "À répéter au moins deux fois lors de l'assise entre les deux prosternations (Jalsah). Sunna authentique.",
+        source: "ABOU DAWOUD"
+      },
+      {
+        id: 10,
+        category: "ablutions",
+        arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",
+        translit: "Allâhumma innî a'ûdhu bika min 'adhâbi jahannam, wa min 'adhâbi-l-qabr, wa min fitnati-l-mahyâ wa-l-mamât, wa min sharri fitnati-l-masîhi-d-dajjâl.",
+        french: "Ô Allah, je cherche refuge auprès de Toi contre le châtiment de l'Enfer, contre le châtiment de la tombe, contre les tentations de la vie et de la mort, et contre le mal de la tentation de l'Antéchrist.",
+        virtue: "Recommandé à haute voix ou intérieurement à la fin du dernier Tachahoud, avant la salutation finale.",
+        source: "BOUKHARI"
+      },
+
+      // CATEGORY: Zakat, Jeûne & Hajj (🌙)
+      {
+        id: 11,
+        category: "zakat",
+        arabic: "اللَّهُمَّ اجْعَلْهَا غُنْمًا وَلَا تَجْعَلْهَا غُرْمًا",
+        translit: "Allâhumma-j'alhâ ghunman wa lâ taj'alhâ ghurman.",
+        french: "Ô Allah, fais de cette aumône (Zakat) un gain spirituel et ne la considère pas comme une perte financière.",
+        virtue: "Formule d'intention et de purification des biens lors du versement de la Zakat.",
+        source: "À VÉRIFIER"
+      },
+      {
+        id: 12,
+        category: "zakat",
+        arabic: "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+        translit: "Dhahaba-dh-dhama'u wa-btallati-l-'urûqu, wa thabata-l-ajru in shâ'a-llâh.",
+        french: "La soif est étanchée, les veines sont abreuvées, et la récompense est assurée, si Allah le veut.",
+        virtue: "À prononcer immédiatement au moment de rompre le jeûne (Iftar).",
+        source: "ABOU DAWOUD"
+      },
+      {
+        id: 13,
+        category: "zakat",
+        arabic: "اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ",
+        translit: "Allâhumma laka sumtu wa 'alâ rizqika aftartu.",
+        french: "Ô Allah, c'est pour Toi que j'ai jeûné, et c'est avec Ta subsistance que je romps mon jeûne.",
+        virtue: "Invocation classique de l'Iftar rapportée par de nombreux compagnons.",
+        source: "ABOU DAWOUD"
+      },
+      {
+        id: 14,
+        category: "zakat",
+        arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِي",
+        translit: "Allâhumma innî as'aluka bi-rahmatika-llatî wasi'at kulla shay'in an taghfira lî.",
+        french: "Ô Allah, je Te demande par Ta miséricorde qui englobe toute chose, de me pardonner.",
+        virtue: "Invocation d'Ibn 'Omar lors de la rupture de son jeûne. Moment d'exaucement promis.",
+        source: "IBN MAJAH"
+      },
+      {
+        id: 15,
+        category: "zakat",
+        arabic: "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+        translit: "Allâhumma innaka 'afuwwun tuhibbu-l-'afwa fa-'fu 'annî.",
+        french: "Ô Allah, Tu es Pardonneur, Tu aimes le pardon, alors pardonne-moi.",
+        virtue: "L'invocation reine de la Nuit du Destin (Laylat al-Qadr), enseignée par le Prophète ﷺ à Aïcha.",
+        source: "TIRMIDHI"
+      },
+      {
+        id: 16,
+        category: "zakat",
+        arabic: "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+        translit: "Labbayka-llâhumma labbayk, labbayka lâ sharîka laka labbayk. Inna-l-hamda wa-n-ni'mata laka wa-l-mulk, lâ sharîka lak.",
+        french: "Me voici, ô Allah, me voici. Me voici, Tu n'as aucun associé, me voici. Certes la louange, le bienfait et la royauté T'appartiennent, Tu n'as pas d'associé.",
+        virtue: "La Talbiya, le chant du pèlerin durant le Hajj et la Omra.",
+        source: "BOUKHARI"
+      },
+
+      // CATEGORY: Pardon & Clémence (🤲)
+      {
+        id: 17,
+        category: "pardon",
+        arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+        translit: "Allâhumma Anta Rabbî, lâ ilâha illâ Anta, khalaqtanî wa ana 'abduka, wa ana 'alâ 'ahdika wa wa'dika ma-stata'tu. A'ûdhu bika min sharri mâ sana'tu, abû'u laka bi-ni'matika 'alayya, wa abû'u bi-dhanbî faghfir lî, fa-innahû lâ yaghfiru-dh-dhunûba illâ Anta.",
+        french: "Ô Allah, Tu es mon Seigneur, nul ne mérite d'être adoré en dehors de Toi. Tu m'as créé, je suis Ton serviteur et je respecte Ton pacte et Ta promesse autant que je le puis. Je cherche refuge auprès de Toi contre le mal de mes actes. Je reconnais Tes bienfaits envers moi et je confesse mon péché. Pardonne-moi donc, car nul ne pardonne les péchés si ce n'est Toi.",
+        virtue: "Sayyid al-Istighfar (le maître du pardon). Qui la récite avec foi en journée et meurt avant le soir entrera au Paradis.",
+        source: "BOUKHARI"
+      },
+      {
+        id: 18,
+        category: "pardon",
+        arabic: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+        translit: "Astaghfiru-llâha-l-'Adhîma-lladhî lâ ilâha illâ Huwa-l-Hayyu-l-Qayyûmu wa atûbu ilayh.",
+        french: "Je demande pardon à Allah l'Immense, en dehors de Qui nulle divinité ne mérite d'être adorée, le Vivant, Celui qui subsiste par Lui-même, et je me repens à Lui.",
+        virtue: "Celui qui récite cette formule verra ses péchés pardonnés, même s'il avait fui du champ de bataille (péché majeur).",
+        source: "ABOU DAWOUD"
+      },
+      {
+        id: 19,
+        category: "pardon",
+        arabic: "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي، وَارْزُقْنِي",
+        translit: "Allâhumma-ghfir lî, wa-rhamnî, wa-hdinî, wa 'âfinî, wa-rzuqnî.",
+        french: "Ô Allah, pardonne-moi, fais-moi miséricorde, guide-moi, accorde-moi la santé et accorde-moi ma subsistance.",
+        virtue: "Le Messager d'Allah ﷺ enseignait cette dou'a à toute personne qui venait d'embrasser l'Islam.",
+        source: "MUSLIM"
+      },
+      {
+        id: 20,
+        category: "pardon",
+        arabic: "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ",
+        translit: "Rabbanâ-ghfir lanâ wa li-ikhwânina-lladhîna sabaqûnâ bil-îmâni wa lâ taj'al fî qulûbinâ ghillan li-lladhîna âmanû Rabbanâ innaka Ra'ûfun Rahîm.",
+        french: "Notre Seigneur, pardonne-nous, ainsi qu'à nos frères qui nous ont devancés dans la foi, et ne mets dans nos cœurs aucune rancœur envers ceux qui ont cru. Notre Seigneur, Tu es Compatissant et Très Miséricordieux.",
+        virtue: "Sourate Al-Hachr (59:10). Invocation fraternelle magnifique pour tous les croyants.",
+        source: "CORAN"
+      },
+      {
+        id: 21,
+        category: "pardon",
+        arabic: "رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+        translit: "Rabbanâ dhalamnâ anfusana wa in lam taghfir lanâ wa tarhamnâ lanakûnanna mina-l-khâsirîn.",
+        french: "Notre Seigneur, nous avons fait du tort à nous-mêmes. Et si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons très certainement du nombre des perdants.",
+        virtue: "L'invocation d'Adam et Ève après avoir consommé le fruit interdit. L'humilité absolue.",
+        source: "CORAN 7:23"
+      },
+
+      // CATEGORY: Tombe & Jugement Dernier (💀)
+      {
+        id: 22,
+        category: "tombe",
+        arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ",
+        translit: "Allâhumma innî a'ûdhu bika min 'adhâbi-l-qabr, wa a'ûdhu bika min fitnati-l-mahyâ wa-l-mamât.",
+        french: "Ô Allah, je cherche refuge auprès de Toi contre le châtiment de la tombe, et je cherche refuge auprès de Toi contre les épreuves de la vie et de la mort.",
+        virtue: "Le Prophète ﷺ ne délaissait jamais cette demande de protection contre la fosse tombale.",
+        source: "BOUKHARI"
+      },
+      {
+        id: 23,
+        category: "tombe",
+        arabic: "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ",
+        translit: "Allâhumma-ghfir lahu wa-rhamhu, wa 'âfihi wa'fu 'anhu, wa akrim nuzulahu, wa wassi' mudkhalahu, wa-ghsilhu bil-mâ'i wa-th-thalji wa-l-barad.",
+        french: "Ô Allah, pardonne-lui, fais-lui miséricorde, préserve-le, absous-le, accorde-lui une demeure généreuse, élargis sa tombe et lave-le avec de l'eau, de la neige et de la grêle.",
+        virtue: "Invocation funéraire principale pour le défunt lors de la prière de Janaza.",
+        source: "MUSLIM"
+      },
+      {
+        id: 24,
+        category: "tombe",
+        arabic: "اللَّهُمَّ ثَبِّتْهُ عِنْدَ السُّؤَالِ • اللَّهُمَّ اغْفِرْ لَهُ وَثَبِّتْهُ",
+        translit: "Allâhumma thabbithu 'inda-s-su'âl. Allâhumma-ghfir lahu wa thabbithu.",
+        french: "Ô Allah, affermis-le lors de l'interrogatoire (des anges Mounkar et Nakîr). Ô Allah, pardonne-lui et donne-lui la fermeté.",
+        virtue: "À formuler debout au bord de la tombe immédiatement après l'enterrement du frère ou de la sœur.",
+        source: "ABOU DAWOUD"
+      },
+      {
+        id: 25,
+        category: "tombe",
+        arabic: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+        translit: "Allâhumma qinî 'adhâbaka yawma tab'athu 'ibâdak.",
+        french: "Ô Allah, protège-moi de Ton châtiment le Jour où Tu ressusciteras Tes serviteurs.",
+        virtue: "À réciter trois fois en se couchant, ou après la prière du Sobh.",
+        source: "ABOU DAWOUD"
+      },
+      {
+        id: 26,
+        category: "tombe",
+        arabic: "اللَّهُمَّ حَاسِبْنِي حِسَابًا يَسِيرًا",
+        translit: "Allâhumma hâsibnî hisâban yasîran.",
+        french: "Ô Allah, fais-moi un jugement facile.",
+        virtue: "L'invocation préférée d'Aïcha pour échapper à la rigueur de l'interrogatoire du Jour Dernier.",
+        source: "AHMED"
+      },
+
+      // CATEGORY: Mariage & Vie Conjugale (💍)
+      {
+        id: 27,
+        category: "mariage",
+        arabic: "بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+        translit: "Bâraka-llâhu laka, wa bâraka 'alayka, wa jama'a baynakumâ fî khayr.",
+        french: "Qu'Allah te bénisse, qu'Il déverse Sa bénédiction sur toi et qu'Il vous unisse tous deux dans le bien.",
+        virtue: "La formule prophétique officielle pour féliciter des nouveaux mariés.",
+        source: "TIRMIDHI"
+      },
+      {
+        id: 28,
+        category: "mariage",
+        arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَمِنْ شَرِّ مَا جَبَلْتَهَا عَلَيْهِ",
+        translit: "Allâhumma innî as'aluka khayrahâ wa khayra mâ jabaltahâ 'alayh, wa a'ûdhu bika min sharrihâ wa min sharri mâ jabaltahâ 'alayh.",
+        french: "Ô Allah, je Te demande son bien et le bien sur lequel Tu l'as créée, et je cherche refuge auprès de Toi contre son mal et le mal sur lequel Tu l'as créée.",
+        virtue: "À réciter par l'époux en posant doucement la main droite sur le front de sa femme lors de la première nuit de noces.",
+        source: "ABOU DAWOUD"
+      },
+      {
+        id: 29,
+        category: "mariage",
+        arabic: "بِسْمِ اللَّهِ، اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ، وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا",
+        translit: "Bismillâhi. Allâhumma jannibnâ-sh-shaytâna wa jannibi-sh-shaytâna mâ razaqtanâ.",
+        french: "Au nom d'Allah. Ô Allah, éloigne le Diable de nous et éloigne le Diable du fruit de notre union.",
+        virtue: "À réciter par le couple avant d'avoir un rapport intime. Si un enfant naît, le Diable ne pourra lui nuire.",
+        source: "BOUKHARI"
+      },
+      {
+        id: 30,
+        category: "mariage",
+        arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+        translit: "Rabbanâ hab lanâ min azwâjinâ wa dhurriyyâtinâ qurrata a'yunin wa-j'alnâ lil-muttaqîna imâmâ.",
+        french: "Notre Seigneur, accorde-nous en nos épouses et nos descendants la joie des yeux, et fais de nous des guides pour les pieux.",
+        virtue: "Sourate Al-Furqan (25:74). L'invocation phare pour l'harmonie familiale et des enfants pieux.",
+        source: "CORAN"
+      },
+
+      // CATEGORY: Protection & Matin (🛡️)
+      {
+        id: 31,
+        category: "protection",
+        arabic: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+        translit: "Bismillâhi-lladhî lâ yadurru ma'a-smihi shay'un fî-l-ardi wa lâ fî-s-samâ'i wa Huwa-s-Samî'u-l-'Alîm.",
+        french: "Au nom d'Allah, tel qu'en compagnie de Son Nom rien ne peut nuire sur terre ni dans les cieux, et Il est l'Audient, l'Omniscient.",
+        virtue: "À réciter trois fois matin et soir. Absolument rien ne pourra nuire au croyant durant la journée/nuit.",
+        source: "ABOU DAWOUD"
+      },
+      {
+        id: 32,
+        category: "protection",
+        arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+        translit: "A'ûdhu bi-kalimâti-llâhi-t-tâmmâti min sharri mâ khalaq.",
+        french: "Je cherche refuge auprès des paroles parfaites d'Allah contre le mal de Ses créatures.",
+        virtue: "Protection ultime contre le venin, les insectes, le mauvais œil et les démons en arrivant dans un lieu.",
+        source: "MUSLIM"
+      },
+      {
+        id: 33,
+        category: "protection",
+        arabic: "اللَّهُمَّ عافِني في بَدَني، اللَّهُمَّ عافِني في سَمْعي، اللَّهُمَّ عافِني في بَصَري، لا إلهَ إلَّا أنتَ",
+        translit: "Allâhumma 'âfinî fî badanî, Allâhumma 'âfinî fî sam'î, Allâhumma 'âfinî fî baṣarî, lâ ilâha illâ Anta.",
+        french: "Ô Allah, préserve mon corps, ô Allah, préserve mon ouïe, ô Allah, préserve ma vue. Nul ne mérite d'être adoré en dehors de Toi.",
+        virtue: "À répéter trois fois au lever et au coucher du soleil pour une santé et une force physique préservées.",
+        source: "ABOU DAWOUD"
+      },
+
+      // CATEGORY: Détresse & Guérison (❤️)
+      {
+        id: 34,
+        category: "detresse",
+        arabic: "لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+        translit: "Lâ ilâha illâ Anta subhânaka innî kuntu mina-dh-dhâlimîn.",
+        french: "Nulle divinité d'autre que Toi ! Gloire et pureté à Toi ! J'ai été vraiment du nombre des injustes.",
+        virtue: "L'invocation de Jonas (Younous) dans le ventre de la baleine. Délivre de n'importe quelle angoisse.",
+        source: "TIRMIDHI"
+      },
+      {
+        id: 35,
+        category: "detresse",
+        arabic: "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِهِ وَأَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",
+        translit: "Allâhumma Rabba-n-nâsi, adhhibi-l-ba'sa, ishfihi wa Anta-sh-shâfî, lâ shifâ'a illâ shifâ'uka, shifâ'an lâ yughâdiru saqamâ.",
+        french: "Ô Allah, Seigneur des hommes, fais disparaître le mal. Guéris-le, car Tu es le Guérisseur. Il n'y a de guérison que la Tienne, une guérison qui ne laisse aucune trace de maladie.",
+        virtue: "Raqya authentique à réciter en posant la main sur la partie douloureuse d'un malade.",
+        source: "BOUKHARI"
+      },
+      {
+        id: 36,
+        category: "detresse",
+        arabic: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+        translit: "Yâ Hayyu yâ Qayyûm, bi-rahmatika astaghîth, aṣliḥ lî sha'nî kullahu, wa lâ takilnî ilâ nafsî tarfata 'aynin.",
+        french: "Ô Vivant ! Ô Celui qui subsiste par Lui-même ! C'est par Ta miséricorde que j'appelle au secours. Améliore ma situation entière et ne me livre pas à moi-même, ne serait-ce que le temps d'un clin d'œil.",
+        virtue: "Invocation majeure du matin et du soir contre le stress, la solitude et la dépression.",
+        source: "TIRMIDHI"
+      }
+    ];
+
+    // --- STATE MANAGEMENT ---
+    let currentDuas = [...duas];
+    let currentIndex = 0;
+    let selectedCategory = "all";
+    let isDarkMode = localStorage.getItem("nour_theme") ? localStorage.getItem("nour_theme")==="dark" : !(window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+    let fontScale = parseFloat(localStorage.getItem("nour_font")||"1");
+    const norm = t => (t||"").normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652\u0670]/g,"").replace(/[إأآ]/g,"ا").toLowerCase();
+    let showFavoritesOnly = false;
+    let favorites = (()=>{try{return JSON.parse(localStorage.getItem("nour_doua_favs"))||[]}catch(e){return []}})();
+    
+    // Tasbih State
+    let tasbihCount = 0;
+    let tasbihTarget = 33;
+    let tasbihCompletedCycles = 0;
+    let tasbihPanelOpen = false;
+
+    // Speech Audio state
+    let synth = window.speechSynthesis;
+    let utterance = null;
+    let isSpeaking = false;
+
+    // --- DOM ELEMENTS ---
+    const arabicContent = document.getElementById('arabicContent');
+    const translitContent = document.getElementById('translitContent');
+    const frenchContent = document.getElementById('frenchContent');
+    const cardCatBadge = document.getElementById('cardCatBadge');
+    const cardCounter = document.getElementById('cardCounter');
+    const virtueContent = document.getElementById('virtueContent');
+    const sourceBadge = document.getElementById('sourceBadge');
+    const heartIcon = document.getElementById('heartIcon');
+    const favHeartBtn = document.getElementById('favHeartBtn');
+    
+    const tabTranslitBtn = document.getElementById('tabTranslitBtn');
+    const tabFrenchBtn = document.getElementById('tabFrenchBtn');
+    const paneTranslit = document.getElementById('paneTranslit');
+    const paneFrench = document.getElementById('paneFrench');
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressDots = document.getElementById('progressDots');
+
+    const searchInput = document.getElementById('searchInput');
+    const categoryChips = document.querySelectorAll('.category-chip');
+
+    const playAudioBtn = document.getElementById('playAudioBtn');
+    const stopAudioBtn = document.getElementById('stopAudioBtn');
+    const playIcon = document.getElementById('playIcon');
+    const playBtnText = document.getElementById('playBtnText');
+    const speechRate = document.getElementById('speechRate');
+
+    const quickCopyBtn = document.getElementById('quickCopyBtn');
+    const shareDuaBtn = document.getElementById('shareDuaBtn');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const favFilterBtn = document.getElementById('favFilterBtn');
+    const favFilterIcon = document.getElementById('favFilterIcon');
+
+    // Tasbih DOM
+    const tasbihToggle = document.getElementById('tasbihToggle');
+    const tasbihContentDiv = document.getElementById('tasbihContent');
+    const tasbihArrow = document.getElementById('tasbihArrow');
+    const tasbihCounterNum = document.getElementById('tasbihCounterNum');
+    const tasbihCircleProgress = document.getElementById('tasbihCircleProgress');
+    const resetTasbihBtn = document.getElementById('resetTasbihBtn');
+    const tapTasbihBtn = document.getElementById('tapTasbihBtn');
+    const tasbihCycles = document.getElementById('tasbihCycles');
+    const targetBtns = document.querySelectorAll('.tasbih-target-btn');
+
+    // Modal DOM
+    const infoBtn = document.getElementById('infoBtn');
+    const infoModal = document.getElementById('infoModal');
+    const closeInfoBtn = document.getElementById('closeInfoBtn');
+
+    const shareModal = document.getElementById('shareModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const shareArabic = document.getElementById('shareArabic');
+    const shareFrench = document.getElementById('shareFrench');
+    const copyFullTextBtn = document.getElementById('copyFullTextBtn');
+    const copyAppUrlBtn = document.getElementById('copyAppUrlBtn');
+
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+
+
+    // --- INITIALIZATION ---
+    window.addEventListener('DOMContentLoaded', () => {
+      // Check for deep links in the URL (e.g. index.html#dua5)
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#dua')) {
+        const id = parseInt(hash.replace('#dua', ''));
+        const idx = duas.findIndex(d => d.id === id);
+        if (idx >= 0) currentIndex = idx;
+      }
+      arabicContent.style.fontSize = (fontScale*100) + '%';
+
+      applyTheme();
+      filterDuas();
+      initSpeech();
+      updateTasbihUI();
+    });
+
+    // --- SYSTEM THEME ---
+    function applyTheme() {
+      if (isDarkMode) {
+        document.documentElement.classList.add('dark');
+        document.body.classList.remove('light-theme-active');
+        themeIcon.className = "fa-solid fa-sun text-sm text-gold-400";
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.body.classList.add('light-theme-active');
+        themeIcon.className = "fa-solid fa-moon text-sm text-stone-700";
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      isDarkMode = !isDarkMode;
+      localStorage.setItem('nour_theme', isDarkMode ? 'dark' : 'light');
+      applyTheme();
+    });
+
+
+    const catLabels = {ablutions:"ablutions priere",zakat:"zakat jeune hajj",pardon:"pardon clemence",tombe:"tombe jugement",mariage:"mariage couple",protection:"protection matin",detresse:"detresse guerison"};
+    let searchTimer;
+    // --- FILTERING & MAPPING DATA ---
+    function filterDuas() {
+      const searchVal = norm(searchInput.value.trim());
+      
+      currentDuas = duas.filter(dua => {
+        // Category check
+        const matchCat = (selectedCategory === "all" || dua.category === selectedCategory);
+        // Favorites check
+        const matchFav = (!showFavoritesOnly || favorites.includes(dua.id));
+        // Search check
+        const matchSearch = !searchVal || 
+          norm(dua.arabic).includes(searchVal) ||
+          norm(dua.translit).includes(searchVal) ||
+          norm(dua.french).includes(searchVal) ||
+          norm(dua.category + ' ' + (catLabels[dua.category]||'')).includes(searchVal) ||
+          norm(dua.virtue).includes(searchVal) ||
+          norm(dua.source).includes(searchVal);
+
+        return matchCat && matchFav && matchSearch;
+      });
+
+      // Clamp index if list shrinks
+      if (currentIndex >= currentDuas.length) {
+        currentIndex = 0;
+      }
+
+      renderDua();
+      renderDots();
+    }
+
+
+    // --- DISPLAY / RENDER RENDER ---
+    function renderDua() {
+      if (currentDuas.length === 0) {
+        // Empty state
+        arabicContent.textContent = "لا توجد نتائج";
+        translitContent.textContent = "Aucun élément ne correspond.";
+        frenchContent.textContent = "Essayez d'ajuster vos filtres ou de vider la barre de recherche.";
+        cardCatBadge.textContent = "NÉANT";
+        cardCounter.textContent = "0 / 0";
+        virtueContent.textContent = "Recommencez une recherche.";
+        sourceBadge.textContent = "ERR";
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      const activeDua = currentDuas[currentIndex];
+      
+      // Animate transition elegantly
+      arabicContent.style.opacity = 0;
+      arabicContent.style.transform = "translateY(5px)";
+      
+      setTimeout(() => {
+        arabicContent.textContent = activeDua.arabic;
+        arabicContent.style.opacity = 1;
+        arabicContent.style.transform = "translateY(0)";
+      }, 150);
+
+      translitContent.textContent = activeDua.translit;
+      frenchContent.textContent = activeDua.french;
+      
+      // Translate Technical Cat Codes into premium French
+      const catMap = {
+        ablutions: "💧 Ablutions & Prière",
+        zakat: "🌙 Zakat & Jeûne",
+        pardon: "🤲 Pardon & Clémence",
+        tombe: "💀 Tombe & Jugement",
+        mariage: "💍 Mariage & Couple",
+        protection: "🛡️ Protection & Matin",
+        detresse: "❤️ Détresse & Guérison"
+      };
+      cardCatBadge.textContent = catMap[activeDua.category] || activeDua.category;
+      
+      cardCounter.textContent = `${currentIndex + 1} / ${currentDuas.length}`;
+      history.replaceState(null, '', '#dua' + activeDua.id);
+      virtueContent.textContent = activeDua.virtue;
+      sourceBadge.textContent = activeDua.source;
+
+      // Disable/Enable Nav buttons
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === currentDuas.length - 1;
+
+      // Favorites Heart State
+      if (favorites.includes(activeDua.id)) {
+        heartIcon.className = "fa-solid fa-heart text-red-500 animate-pulse";
+        favHeartBtn.setAttribute('title', 'Retirer des favoris');
+      } else {
+        heartIcon.className = "fa-regular fa-heart text-emerald-400 hover:text-red-500";
+        favHeartBtn.setAttribute('title', 'Ajouter aux favoris');
+      }
+
+      // Stop speech if navigating
+      if (isSpeaking) {
+        stopSpeech();
+      }
+    }
+
+
+    // --- PROGRESS DOTS GRID ---
+    function renderDots() {
+      progressDots.innerHTML = '';
+      const maxVisibleDots = 8;
+      
+      if (currentDuas.length <= 1) return;
+
+      currentDuas.forEach((_, idx) => {
+        // Limit dots shown to avoid overflow
+        if (currentDuas.length > maxVisibleDots) {
+          const half = Math.floor(maxVisibleDots / 2);
+          if (idx < currentIndex - half || idx > currentIndex + half) {
+            return;
+          }
+        }
+
+        const dot = document.createElement('button');
+        dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${idx === currentIndex ? 'bg-gold-500 w-4' : 'bg-emerald-800 hover:bg-gold-600/50'}`;
+        dot.addEventListener('click', () => {
+          currentIndex = idx;
+          renderDua();
+          renderDots();
+        });
+        progressDots.appendChild(dot);
+      });
+    }
+
+
+    // --- NAVIGATION EVENTS ---
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderDua();
+        renderDots();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < currentDuas.length - 1) {
+        currentIndex++;
+        renderDua();
+        renderDots();
+      }
+    });
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowLeft') {
+        prevBtn.click();
+      } else if (e.key === 'ArrowRight') {
+        nextBtn.click();
+      }
+    });
+
+
+    // --- TABS SYSTEM ---
+    tabTranslitBtn.addEventListener('click', () => {
+      tabTranslitBtn.className = "flex-1 py-3 text-center text-xs font-semibold tracking-wider uppercase border-b-2 border-gold-500 text-gold-400 focus:outline-none";
+      tabFrenchBtn.className = "flex-1 py-3 text-center text-xs font-semibold tracking-wider uppercase border-b-2 border-transparent text-emerald-400/80 hover:text-stone-100 focus:outline-none";
+      paneTranslit.classList.remove('hidden');
+      paneFrench.classList.add('hidden');
+    });
+
+    tabFrenchBtn.addEventListener('click', () => {
+      tabFrenchBtn.className = "flex-1 py-3 text-center text-xs font-semibold tracking-wider uppercase border-b-2 border-gold-500 text-gold-400 focus:outline-none";
+      tabTranslitBtn.className = "flex-1 py-3 text-center text-xs font-semibold tracking-wider uppercase border-b-2 border-transparent text-emerald-400/80 hover:text-stone-100 focus:outline-none";
+      paneFrench.classList.remove('hidden');
+      paneTranslit.classList.add('hidden');
+    });
+
+
+    // --- SEARCH & CHIP CLICKS ---
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { currentIndex = 0; filterDuas(); }, 150);
+    });
+
+    categoryChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        categoryChips.forEach(c => {
+          c.classList.remove('active', 'bg-gold-600', 'text-emerald-950', 'border-gold-500');
+          c.classList.add('bg-emerald-900/60', 'text-emerald-200', 'border-emerald-800/60');
+        });
+        
+        chip.classList.add('active', 'bg-gold-600', 'text-emerald-950', 'border-gold-500');
+        chip.classList.remove('bg-emerald-900/60', 'text-emerald-200', 'border-emerald-800/60');
+
+        selectedCategory = chip.dataset.cat;
+        currentIndex = 0;
+        filterDuas();
+      });
+    });
+
+
+    // --- FAVORITES TOGGLE ---
+    favHeartBtn.addEventListener('click', () => {
+      if (currentDuas.length === 0) return;
+      const activeId = currentDuas[currentIndex].id;
+      
+      if (favorites.includes(activeId)) {
+        favorites = favorites.filter(id => id !== activeId);
+        showToast("Retiré des favoris !");
+      } else {
+        favorites.push(activeId);
+        showToast("Ajouté aux favoris ! ❤️");
+      }
+
+      localStorage.setItem('nour_doua_favs', JSON.stringify(favorites));
+      renderDua();
+    });
+
+    favHeartBtn.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); favHeartBtn.click(); } });
+    favFilterBtn.addEventListener('click', () => {
+      showFavoritesOnly = !showFavoritesOnly;
+      favFilterBtn.setAttribute('aria-pressed', showFavoritesOnly);
+      
+      if (showFavoritesOnly) {
+        favFilterBtn.className = "w-10 h-10 rounded-full bg-red-600 border border-red-500 text-stone-100 flex items-center justify-center transition-all duration-300";
+        showToast(favorites.length ? "Affichage des favoris uniquement" : "Aucun favori pour l'instant");
+      } else {
+        favFilterBtn.className = "w-10 h-10 rounded-full bg-emerald-900/60 border border-emerald-700/50 hover:border-gold-500 hover:text-gold-400 flex items-center justify-center transition-all duration-300";
+        showToast("Affichage de toutes les invocations");
+      }
+      
+      currentIndex = 0;
+      filterDuas();
+    });
+
+
+    // --- SPEECH RECITATION (Web Speech API) ---
+    function initSpeech() {
+      if (!synth) {
+        playAudioBtn.disabled = true;
+        playBtnText.textContent = "Non supporté";
+      }
+    }
+
+    function speakArabicText(text) {
+      if (!synth) return;
+      
+      if (isSpeaking) {
+        stopSpeech();
+        return;
+      }
+
+      utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ar-SA';
+      const v = synth.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+      if (v) utterance.voice = v;
+      else if (synth.getVoices().length) showToast("Aucune voix arabe installée sur cet appareil");
+      utterance.rate = parseFloat(speechRate.value);
+      utterance.pitch = 1.0;
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        playIcon.className = "fa-solid fa-spinner animate-spin mr-1";
+        playBtnText.textContent = "Récitation...";
+        playAudioBtn.className = "px-4 py-2 rounded-full bg-red-600 hover:bg-red-500 text-stone-100 font-bold text-xs flex items-center gap-2 transition-all duration-300 shadow-md";
+        stopAudioBtn.classList.remove('hidden');
+      };
+
+      utterance.onend = () => {
+        resetAudioButton();
+      };
+
+      utterance.onerror = () => {
+        showToast('Lecture audio indisponible');
+        resetAudioButton();
+      };
+
+      synth.speak(utterance);
+    }
+
+    function stopSpeech() {
+      if (synth && isSpeaking) {
+        synth.cancel();
+        resetAudioButton();
+      }
+    }
+
+    function resetAudioButton() {
+      isSpeaking = false;
+      playIcon.className = "fa-solid fa-play";
+      playBtnText.textContent = "Écouter";
+      playAudioBtn.className = "px-4 py-2 rounded-full bg-gold-600 hover:bg-gold-500 text-emerald-950 font-bold text-xs flex items-center gap-2 transition-all duration-300 shadow-md shadow-gold-600/10";
+      stopAudioBtn.classList.add('hidden');
+    }
+
+    playAudioBtn.addEventListener('click', () => {
+      if (currentDuas.length === 0) return;
+      speakArabicText(currentDuas[currentIndex].arabic);
+    });
+
+    stopAudioBtn.addEventListener('click', stopSpeech);
+
+
+    // --- COPY FUNCTION WITH IFRAME FALLBACK ---
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast("Texte copié avec succès !"), () => legacyCopy(text));
+        return;
+      }
+      legacyCopy(text);
+    }
+    function legacyCopy(text) {
+      // Use fallback copying mechanism recommended in constraints
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      // Make space-efficient
+      textArea.style.top = "0";
+      textArea.style.left = "0";
+      textArea.style.position = "fixed";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast("Texte copié avec succès !");
+        } else {
+          showToast("Erreur lors de la copie...");
+        }
+      } catch (err) {
+        showToast("Erreur de compatibilité.");
+      }
+      
+      document.body.removeChild(textArea);
+    }
+
+    quickCopyBtn.addEventListener('click', () => {
+      if (currentDuas.length === 0) return;
+      const d = currentDuas[currentIndex];
+      const compile = `${d.arabic}\n\n${d.translit}\n\n"${d.french}"\n\n— Source : ${d.source}\nPartagé via Nour Dou'a Premium`;
+      copyTextToClipboard(compile);
+    });
+
+
+    // --- INTERACTIVE TASBIH CONTROLLER ---
+    tasbihToggle.addEventListener('click', () => {
+      tasbihPanelOpen = !tasbihPanelOpen;
+      if (tasbihPanelOpen) {
+        tasbihContentDiv.style.maxHeight = tasbihContentDiv.scrollHeight + "px";
+        tasbihArrow.style.transform = "rotate(180deg)";
+      } else {
+        tasbihContentDiv.style.maxHeight = "0";
+        tasbihArrow.style.transform = "rotate(0deg)";
+      }
+    });
+
+    function updateTasbihUI() {
+      tasbihCounterNum.textContent = tasbihCount;
+      tasbihCycles.textContent = tasbihCompletedCycles;
+
+      if (tasbihTarget === "infinite") {
+        tasbihCircleProgress.style.strokeDashoffset = 0; // complete circle colored
+      } else {
+        const targetNum = parseInt(tasbihTarget);
+        const percent = Math.min((tasbihCount / targetNum) * 100, 100);
+        // Circle circumference is 2 * PI * r = 2 * 3.14159 * 42 = 263.89
+        const strokeOffset = 264 - (264 * percent / 100);
+        tasbihCircleProgress.style.strokeDashoffset = strokeOffset;
+      }
+    }
+
+    targetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        targetBtns.forEach(b => b.classList.remove('bg-gold-600', 'text-emerald-950', 'active'));
+        btn.classList.add('bg-gold-600', 'text-emerald-950', 'active');
+        
+        tasbihTarget = btn.dataset.target;
+        tasbihCount = 0;
+        updateTasbihUI();
+      });
+    });
+
+    function tapTasbih() {
+      tasbihCount++;
+      
+      // Haptic Vibration if supported
+      if (navigator.vibrate) {
+        navigator.vibrate(40);
+      }
+
+      // Check Target Reached
+      if (tasbihTarget !== "infinite") {
+        const targetNum = parseInt(tasbihTarget);
+        if (tasbihCount >= targetNum) {
+          tasbihCompletedCycles++;
+          tasbihCount = 0;
+          showToast(`🎉 Objectif de ${targetNum} atteint !`);
+          if (navigator.vibrate) {
+            navigator.vibrate([100, 50, 100]);
+          }
+        }
+      }
+
+      updateTasbihUI();
+    }
+
+    tapTasbihBtn.addEventListener('click', tapTasbih);
+    
+    // Spacebar to count if tasbih is visible
+    document.addEventListener('keydown', (e) => {
+      if (e.key === ' ' && tasbihPanelOpen && !['INPUT','BUTTON','SELECT','TEXTAREA'].includes(document.activeElement.tagName) && document.activeElement.getAttribute('role')!=='button') {
+        e.preventDefault(); // prevent scroll
+        tapTasbih();
+      }
+    });
+
+    resetTasbihBtn.addEventListener('click', () => {
+      tasbihCount = 0;
+      tasbihCompletedCycles = 0;
+      updateTasbihUI();
+      showToast("Compteur réinitialisé");
+    });
+
+
+    // --- MODAL DIALOGS ---
+    // Info modal
+    infoBtn.addEventListener('click', () => {
+      infoModal.classList.remove('pointer-events-none', 'opacity-0');
+      infoModal.firstElementChild.classList.remove('scale-90');
+    });
+
+    closeInfoBtn.addEventListener('click', () => {
+      infoModal.classList.add('pointer-events-none', 'opacity-0');
+      infoModal.firstElementChild.classList.add('scale-90');
+    });
+
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) closeInfoBtn.click();
+    });
+
+    // Share Modal
+    shareDuaBtn.addEventListener('click', () => {
+      if (currentDuas.length === 0) return;
+      const d = currentDuas[currentIndex];
+      if (navigator.share) {
+        navigator.share({title: "Nour Dou'a", text: `${d.arabic}\n\n${d.french}\n— ${d.source}`, url: location.origin + location.pathname + '#dua' + d.id}).catch(()=>{});
+        return;
+      }
+      
+      shareArabic.textContent = d.arabic;
+      shareFrench.textContent = d.french;
+
+      shareModal.classList.remove('pointer-events-none', 'opacity-0');
+      shareModal.firstElementChild.classList.remove('scale-90');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      shareModal.classList.add('pointer-events-none', 'opacity-0');
+      shareModal.firstElementChild.classList.add('scale-90');
+    });
+
+    shareModal.addEventListener('click', (e) => {
+      if (e.target === shareModal) closeModalBtn.click();
+    });
+
+    copyFullTextBtn.addEventListener('click', () => {
+      const d = currentDuas[currentIndex];
+      const compile = `${d.arabic}\n\n${d.translit}\n\n"${d.french}"\n\n— Source : ${d.source}\nNour Dou'a Premium`;
+      copyTextToClipboard(compile);
+      closeModalBtn.click();
+    });
+
+    copyAppUrlBtn.addEventListener('click', () => {
+      const hashUrl = window.location.origin + window.location.pathname + "#dua" + (currentDuas[currentIndex].id);
+      copyTextToClipboard(hashUrl);
+      closeModalBtn.click();
+    });
+
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeInfoBtn.click(); closeModalBtn.click(); } });
+    function setFont(d){ fontScale = Math.min(1.4, Math.max(0.7, +(fontScale+d).toFixed(2))); arabicContent.style.fontSize = (fontScale*100)+'%'; localStorage.setItem('nour_font', fontScale); }
+    document.getElementById('fontPlus').addEventListener('click', () => setFont(0.1));
+    document.getElementById('fontMinus').addEventListener('click', () => setFont(-0.1));
+    // Swipe navigation on mobile
+    let tx = null;
+    document.getElementById('duaCard').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+    document.getElementById('duaCard').addEventListener('touchend', e => {
+      if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 60) (dx < 0 ? nextBtn : prevBtn).click();
+    });
+    if (synth) synth.onvoiceschanged = () => {};
+
+
+    // --- PWA ---
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg => {
+        reg.addEventListener('updatefound', () => {
+          const w = reg.installing;
+          w && w.addEventListener('statechange', () => {
+            if (w.state === 'installed' && navigator.serviceWorker.controller) showToast('Mise à jour disponible : rechargez la page');
+          });
+        });
+      }).catch(() => {}));
+    }
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); deferredPrompt = e;
+      installBtn.classList.remove('hidden'); installBtn.classList.add('flex');
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null; installBtn.classList.add('hidden'); installBtn.classList.remove('flex');
+    });
+    window.addEventListener('appinstalled', () => showToast('Application installée !'));
+    const offlineBadge = document.getElementById('offlineBadge');
+    const updateOnline = () => offlineBadge.classList.toggle('hidden', navigator.onLine);
+    window.addEventListener('online', updateOnline); window.addEventListener('offline', updateOnline); updateOnline();
+
+    // --- TOAST NOTIFICATIONS ---
+    let toastTimeout;
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
