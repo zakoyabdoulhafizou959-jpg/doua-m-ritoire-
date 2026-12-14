@@ -322,6 +322,7 @@ let favs=J("nour_doua_favs",[]);if(!Array.isArray(favs))favs=[];
 let dark=ls.get("nour_theme")?ls.get("nour_theme")==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
 const byId=id=>D.find(d=>d.id===id);
 const synth=window.speechSynthesis;
+const evt=(n,p)=>{try{window.nourTrack&&window.nourTrack(n,p)}catch(e){}};
 const ALL=()=>D.map(d=>d.id);
 
 document.addEventListener("pointerdown",e=>{const el=e.target.closest(".rip");if(!el)return;const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,w=document.createElement("span");w.className="w";w.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.appendChild(w);setTimeout(()=>w.remove(),500)});
@@ -363,11 +364,11 @@ $("#grid").onclick=e=>{const c=e.target.closest(".cg");if(c){setCat(c.dataset.c)
 let qt;$("#q").oninput=e=>{clearTimeout(qt);$("#qc").hidden=!e.target.value;qt=setTimeout(()=>{q=e.target.value.trim();renderList()},150)};
 $("#qc").onclick=()=>{$("#q").value="";q="";$("#qc").hidden=true;renderList()};
 let ft;$("#fq").oninput=e=>{clearTimeout(ft);ft=setTimeout(()=>{fq=e.target.value.trim();renderFavs()},150)};
-function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];ls.set("nour_doua_favs",JSON.stringify(favs));lastFav=id;setTimeout(()=>lastFav=0,500);snack(favs.includes(id)?"Ajouté aux favoris":"Retiré des favoris")}
+function toggleFav(id){evt(favs.includes(id)?'remove_favorite':'add_favorite',{dua_id:id});favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];ls.set("nour_doua_favs",JSON.stringify(favs));lastFav=id;setTimeout(()=>lastFav=0,500);snack(favs.includes(id)?"Ajouté aux favoris":"Retiré des favoris")}
 [$("#list"),$("#favlist")].forEach(el=>el.onclick=e=>{const c=e.target.closest(".card");if(!c)return;const id=+c.dataset.id;if(e.target.closest(".fav")){toggleFav(id);refresh();return}view=el._ids;vi=view.indexOf(id);openDetail(true)});
 
 /* détail */
-function renderDetail(){const d=byId(view[vi]);stopSpeech();$("#dar").style.opacity=0;setTimeout(()=>{$("#dar").textContent=d.arabic;$("#dar").classList.add("ar");$("#dar").style.opacity=1},120);
+function renderDetail(){const d=byId(view[vi]);stopSpeech();evt('view_dua',{dua_id:d.id,category:d.category});$("#dar").style.opacity=0;setTimeout(()=>{$("#dar").textContent=d.arabic;$("#dar").classList.add("ar");$("#dar").style.opacity=1},120);
   $("#dcat").textContent=cn(d.category);$("#dcat").className="tag c-"+d.category;$("#dcnt").textContent=`${vi+1} / ${view.length}`;$("#dvirt").textContent=d.virtue;$("#dsrc").textContent="Source : "+d.source;
   $("#ph").textContent=d.translit;$("#fr").textContent=d.french;const f=favs.includes(d.id);$("#dfav").style.color=f?"var(--r)":"";$("#dfav .ms").classList.toggle("f",f);
   $("#prev").disabled=vi===0;$("#next").disabled=vi===view.length-1;history.replaceState(history.state,"","#dua"+d.id)}
@@ -396,7 +397,7 @@ let T=Object.assign({c:0,t:33,y:0},J("nour_tasbih",{}));
 $("#targets").innerHTML=[[33,"33×"],[99,"99×"],[100,"100×"],[0,"Libre"]].map(([n,l])=>`<button class="chip rip" data-n="${n}">${l}</button>`).join("");
 function tz(){$("#cnt").textContent=T.c;$("#cyc").textContent=T.t?T.y+(T.y>1?" séries":" série")+" · objectif "+T.t:"Mode libre";$("#arc").style.strokeDashoffset=282.7*(1-(T.t?T.c/T.t:(T.c%100)/100));$$("#targets .chip").forEach(x=>x.classList.toggle("on",+x.dataset.n===T.t));ls.set("nour_tasbih",JSON.stringify(T))}
 $("#targets").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;T.t=+c.dataset.n;T.c=0;tz()};
-$("#tap").onclick=()=>{T.c++;navigator.vibrate&&navigator.vibrate(30);if(T.t&&T.c>=T.t){T.y++;T.c=0;snack(`Objectif de ${T.t} atteint, machâ'Allah`);navigator.vibrate&&navigator.vibrate([80,40,80]);const r=$("#ring");r.classList.remove("done");void r.offsetWidth;r.classList.add("done")}tz()};
+$("#tap").onclick=()=>{T.c++;navigator.vibrate&&navigator.vibrate(30);if(T.t&&T.c>=T.t){T.y++;T.c=0;evt('tasbih_goal',{target:T.t});snack(`Objectif de ${T.t} atteint, machâ'Allah`);navigator.vibrate&&navigator.vibrate([80,40,80]);const r=$("#ring");r.classList.remove("done");void r.offsetWidth;r.classList.add("done")}tz()};
 $("#reset").onclick=()=>$("#dlg").classList.add("on");$("#dn").onclick=()=>$("#dlg").classList.remove("on");
 $("#dy").onclick=()=>{T.c=0;T.y=0;tz();$("#dlg").classList.remove("on");snack("Compteur réinitialisé")};
 
@@ -420,7 +421,7 @@ function renderDH(){if(!D.length)return;const d=D[dayIdx()],done=days.includes(t
   $("#dhd").innerHTML=done?'<span class="ms f">check_circle</span>Récitée':'<span class="ms">task_alt</span>J\'ai récité';$("#dhd").classList.toggle("pr",!done);badges()}
 $("#dhr").onclick=()=>say(D[dayIdx()].arabic);
 $("#dhl").onclick=()=>{view=ALL();vi=dayIdx();openDetail(true)};
-$("#dhd").onclick=e=>{if(days.includes(today()))return snack("Déjà récitée aujourd'hui");days.push(today());days=days.slice(-60);ls.set("nour_days",JSON.stringify(days));burst(e.clientX,e.clientY);navigator.vibrate&&navigator.vibrate([20,30,20]);renderDH();snack("Série : "+streak()+" jour"+(streak()>1?"s":""))};
+$("#dhd").onclick=e=>{if(days.includes(today()))return snack("Déjà récitée aujourd'hui");days.push(today());evt('daily_dua_recited',{streak:streak()+1});days=days.slice(-60);ls.set("nour_days",JSON.stringify(days));burst(e.clientX,e.clientY);navigator.vibrate&&navigator.vibrate([20,30,20]);renderDH();snack("Série : "+streak()+" jour"+(streak()>1?"s":""))};
 setInterval(()=>{if(!$("#s-home").classList.contains("on"))return;const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1e3),p=x=>String(x).padStart(2,"0");$("#cd").textContent="Prochaine dans "+p(s/3600|0)+":"+p(s/60%60|0)+":"+p(s%60);if(s>86398)renderDH()},1000);
 function nextL(from){for(let i=1;i<=D.length;i++){const k=(from+i)%D.length;if(lv(D[k].id)<3)return k}return -1}
 function renderLearn(){if(!D.length)return;const tot=D.length,sum=D.reduce((x,d)=>x+lv(d.id),0),pct=Math.round(sum/(tot*3)*100),m=D.filter(d=>lv(d.id)===3).length,n=D.filter(d=>!lv(d.id)).length;
@@ -437,7 +438,7 @@ $("#lc").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=D[l
   else if(b.id==="lr")rev=true;
   else if(b.id==="lskip"){const k=nextL(lcur);if(k>=0)lcur=k}
   else if(b.id==="lw"){L[d.id]=Math.max(1,lv(d.id)-1);const k=nextL(lcur);if(k>=0)lcur=k;rev=false}
-  else if(b.id==="lk"){L[d.id]=Math.min(3,lv(d.id)+1);if(L[d.id]===3){burst(e.clientX,e.clientY);snack("Invocation maîtrisée !")}const k=nextL(lcur);if(k>=0)lcur=k;rev=false}
+  else if(b.id==="lk"){L[d.id]=Math.min(3,lv(d.id)+1);if(L[d.id]===3){evt('dua_mastered',{dua_id:d.id});burst(e.clientX,e.clientY);snack("Invocation maîtrisée !")}const k=nextL(lcur);if(k>=0)lcur=k;rev=false}
   saveL();renderLearn()};
 $("#lcat").onclick=e=>{const c=e.target.closest(".lrow");if(!c)return;const i=D.findIndex(d=>d.category===c.dataset.c&&lv(d.id)<3);if(i<0)return snack("Catégorie maîtrisée");lcur=i;rev=false;saveL();renderLearn();scrollTo({top:0,behavior:"smooth"})};
 let ly=0;addEventListener("scroll",()=>{const y=scrollY,n=$("nav");if(y>ly+8&&y>120)n.classList.add("hide");else if(y<ly-8||y<120)n.classList.remove("hide");ly=y},{passive:true});
@@ -451,6 +452,34 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventLis
 theme();setFont(fs);setRate(rate);prefs();tz();refresh();
 const m=location.hash.match(/^#dua(\d+)/);if(m&&byId(+m[1])){view=ALL();vi=view.indexOf(+m[1]);openDetail(false)}
 setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove(),500)},600);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAnalytics, isSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+
+// Collez ici la config de Firebase Console > Paramètres du projet > Vos applications > Web
+const firebaseConfig = {
+  apiKey: "VOTRE_API_KEY",
+  authDomain: "VOTRE_PROJET.firebaseapp.com",
+  projectId: "VOTRE_PROJET",
+  storageBucket: "VOTRE_PROJET.firebasestorage.app",
+  messagingSenderId: "VOTRE_SENDER_ID",
+  appId: "VOTRE_APP_ID",
+  measurementId: "G-1G7EEJD7B7"
+};
+
+if (/VOTRE/.test(firebaseConfig.apiKey + firebaseConfig.appId)) {
+  console.info("Firebase Analytics inactif : renseignez firebaseConfig.");
+} else {
+  try {
+    const app = initializeApp(firebaseConfig);
+    isSupported().then(ok => {            // false hors navigateur, ou si les cookies/IndexedDB sont bloqués
+      if (!ok) return;
+      const analytics = getAnalytics(app); // envoie automatiquement page_view
+      window.nourTrack = (name, params) => logEvent(analytics, name, params);
+    });
+  } catch (e) { console.warn("Firebase Analytics :", e); }
+}
 </script>
 </body>
 </html>
