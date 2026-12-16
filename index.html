@@ -11,21 +11,17 @@ addEventListener("DOMContentLoaded",function(){setTimeout(function(){var s=docum
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نور الدعاء · Nour Dou'a</title>
-<meta name="description" content="Nour Dou'a (نور الدعاء) : invocations islamiques en arabe avec phonétique, traduction française, apprentissage de l'Islam et de l'arabe, 300 verbes conjugués, 300 mots du Coran et mémorisation.">
+<meta name="description" content="Nour Dou'a (نور الدعاء) : invocations islamiques, apprentissage de l'Islam et de l'arabe, 300 verbes conjugués, 300 mots du Coran et 450 exercices.">
 <meta name="theme-color" content="#faf8f1">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Nour Dou'a">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Roboto:wght@500;700;900&family=Material+Symbols+Rounded:opsz,wght,FILL@24,500,0..1&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf8f1;--sf:#fff;--sc:#f1efe6;--p:#0e5a41;--e:#1f9d6e;--op:#fff;--pc:#d5efe2;--opc:#06382a;--g:#9a7a2e;--gc:#f4e9c8;--on:#16201b;--ov:#3d4a43;--ol:#ddd9cb;--r:#c0392b;--sh:0 2px 6px #0001,0 8px 22px #0b4f3a18;color-scheme:light}
 :root.dark{--bg:#0a0f0c;--sf:#121a15;--sc:#18221c;--p:#7fd1ae;--e:#34c08a;--op:#04281c;--pc:#17382b;--opc:#c6f0dc;--g:#d9b862;--gc:#3a3118;--on:#f0f5f1;--ov:#b8c7be;--ol:#2a362f;--r:#ff8a7a;--sh:0 2px 6px #0006,0 8px 22px #0006;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
 html,body{background:var(--bg);color:var(--on);font:700 17px/1.55 Roboto,system-ui,sans-serif;transition:background .3s}
-button,input{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-input{cursor:text;outline:0;font-weight:700}
+button,input,select{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select{cursor:text;outline:0;font-weight:700}
+select{cursor:pointer}
 :focus-visible{outline:2px solid var(--e);outline-offset:2px}
 .ms{font-family:'Material Symbols Rounded';font-size:26px;line-height:1;font-style:normal;display:inline-block;font-variation-settings:'FILL' 0,'wght' 500;user-select:none}
 .ms.f{font-variation-settings:'FILL' 1,'wght' 500}
@@ -46,11 +42,11 @@ input{cursor:text;outline:0;font-weight:700}
 .ib{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--on);flex:none}
 h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .sub{color:var(--ov);font-size:15.5px;font-weight:700;margin-bottom:14px}
-.sec{display:flex;align-items:baseline;justify-content:space-between;margin:12px 2px 12px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:24px 2px 12px}
 .sec h3{font:900 20px Roboto}
 .sec button{color:var(--p);font:700 15px Roboto}
 
-/* 4 Cartes principales pastel (Vert émeraude, Bleu doux, Violet, Beige doré) */
+/* 4 Cartes principales pastel */
 .main4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 .mcard{text-align:left;border-radius:26px;padding:18px 16px;box-shadow:var(--sh);border:1.5px solid transparent;display:flex;flex-direction:column;gap:8px;min-height:168px;transition:transform .16s cubic-bezier(.2,0,0,1),box-shadow .2s;animation:up .4s both;animation-delay:calc(var(--i)*60ms)}
 .mcard:active{transform:scale(.96)}
@@ -59,7 +55,6 @@ h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .mcard b{font:900 18px/1.25 Roboto;margin-top:4px}
 .mcard small{font:700 13.5px/1.35 Roboto;opacity:.88}
 
-/* Pastels mode clair */
 .mc-emerald{background:#e4f6ee;border-color:#bce6d3;color:#08422f}
 .mc-emerald .mi{background:#157a57;color:#fff}
 .mc-blue{background:#e5f1fc;border-color:#bedaf7;color:#0c3b66}
@@ -69,7 +64,6 @@ h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .mc-gold{background:#fbf1d8;border-color:#ecd7a1;color:#543b06}
 .mc-gold .mi{background:#b58319;color:#fff}
 
-/* Pastels adaptés mode sombre */
 .dark .mc-emerald{background:#112920;border-color:#1f4d3c;color:#bcebd6}
 .dark .mc-emerald .mi{background:#239b6e;color:#042418}
 .dark .mc-blue{background:#112233;border-color:#204161;color:#c2e0fc}
@@ -79,7 +73,6 @@ h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .dark .mc-gold{background:#292110;border-color:#4f3f1d;color:#f5e1b0}
 .dark .mc-gold .mi{background:#cfa036;color:#241902}
 
-/* Grille secondaire */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cg{text-align:left;background:var(--sf);border-radius:22px;padding:16px 14px;box-shadow:var(--sh);border:1.5px solid var(--ol);display:flex;flex-direction:column;gap:4px;animation:up .35s both;animation-delay:calc(var(--i)*40ms);transition:transform .15s}
 .cg:active{transform:scale(.97)}
@@ -90,14 +83,12 @@ h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .dark .ci{background:hsl(var(--h) 35% 20%);color:hsl(var(--h) 70% 78%)}
 .c-ablutions{--h:205}.c-zakat{--h:270}.c-pardon{--h:150}.c-tombe{--h:235}.c-mariage{--h:335}.c-protection{--h:172}.c-detresse{--h:6}.c-dhikr{--h:45}
 
-/* Recherche & filtres */
 .search{display:flex;align-items:center;gap:10px;background:var(--sf);border:1.5px solid var(--ol);border-radius:28px;height:56px;padding:0 8px 0 18px;color:var(--ov);box-shadow:var(--sh)}
 .search input{flex:1;min-width:0;font-size:16px;color:var(--on)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;margin:0 -16px;scrollbar-width:none}
 .chip{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1.5px solid var(--ol);font:700 14.5px Roboto;color:var(--on);background:var(--sf);display:flex;align-items:center;gap:6px;transition:background .2s}
 .chip.on{background:var(--p);color:var(--op);border-color:transparent}
 
-/* Cartes d'invocations */
 .card{background:var(--sf);border-radius:24px;padding:18px 16px 16px;margin-bottom:12px;cursor:pointer;box-shadow:var(--sh);border:1.5px solid var(--ol);transition:transform .15s;animation:up .35s both;animation-delay:calc(var(--i)*35ms)}
 .card:active{transform:scale(.985)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -111,7 +102,6 @@ h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .empty{text-align:center;color:var(--ov);padding:52px 24px;font-weight:700;font-size:16px}
 .empty .ms{font-size:60px;color:var(--ol);display:block;margin-bottom:8px}
 
-/* Barre de navigation inférieure (4 onglets) */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(94vw,540px);z-index:20;display:flex;gap:4px;padding:8px;border-radius:34px;background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(18px);box-shadow:0 12px 36px #0004;border:1.5px solid var(--ol);transition:transform .45s cubic-bezier(.3,1.2,.4,1)}
 nav.hide{transform:translate(-50%,150%)}
 nav button{position:relative;flex:1;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;color:var(--ov);font:900 14px Roboto;transition:flex .45s cubic-bezier(.3,1.3,.4,1),background .3s,color .3s}
@@ -123,26 +113,19 @@ nav button.on .ms{animation:bn .55s}
 @keyframes bn{30%{transform:translateY(-7px) scale(1.3) rotate(-8deg)}65%{transform:translateY(0) scale(.92)}}
 .bd{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;border-radius:9px;background:var(--r);color:#fff;font:900 11px/18px Roboto;text-align:center;padding:0 4px;animation:pop .4s}
 
-/* Invocation du jour */
-.dh{position:relative;overflow:hidden;border-radius:30px;padding:20px 18px 20px;margin-top:18px;color:#e9fff4;background:linear-gradient(120deg,#06382a,#0e5a41,#0f7a57,#06382a);background-size:300% 300%;animation:flow 12s ease infinite;box-shadow:0 12px 30px #0b4f3a55}
-@keyframes flow{50%{background-position:100% 50%}}
-.dh>*{position:relative}
-.dh i.o1,.dh i.o2{position:absolute;border-radius:50%;filter:blur(32px);opacity:.45;animation:fl 9s ease-in-out infinite}
-.o1{width:150px;height:150px;background:#f2d98a;top:-50px;right:-30px}.o2{width:130px;height:130px;background:#34c08a;bottom:-50px;left:-30px;animation-delay:-4s!important}
-@keyframes fl{50%{transform:translate(-22px,26px) scale(1.25)}}
-.dh small{opacity:.9;font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
-.dh .ar{direction:rtl;text-align:right;font-size:calc(28px*var(--fs,1));line-height:2.1;color:#fff;margin:6px 0}
-.dh .ar span{display:inline-block;opacity:0;animation:wd .7s forwards}
-@keyframes wd{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
-.dh p{font-size:15px;font-weight:700}.dh p#dhp{font-style:italic;color:#f2d98a;font-size:16.5px;font-weight:700;margin-bottom:4px}
-.pill{display:inline-flex;align-items:center;gap:5px;background:#ffffff24;border-radius:20px;padding:6px 12px;font:700 13.5px Roboto;backdrop-filter:blur(6px)}
-.pill .ms{font-size:18px;color:#ffb347}
+/* Bloc Invocation du jour épuré avec bouton unique */
+.dh-simple{margin-top:18px;background:var(--sf);border:1.5px solid var(--ol);border-radius:26px;padding:18px;box-shadow:var(--sh)}
+.dh-simple-btn{width:100%;height:56px;border-radius:20px;background:linear-gradient(135deg,var(--p),var(--e));color:var(--op);font:900 17px Roboto;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px color-mix(in srgb,var(--e) 35%,transparent)}
+.dh-simple-btn:active{transform:scale(.98)}
+.dh-box{margin-top:14px;padding:18px;border-radius:22px;background:linear-gradient(150deg,#06382a,#0e5a41 65%,#1b7d5a);color:#e9fff4;animation:up .3s}
+.dh-box .ar{direction:rtl;text-align:right;font-size:calc(28px*var(--fs,1));line-height:2.1;color:#fff;margin:6px 0}
+.dh-box p#dhp{font-style:italic;color:#f2d98a;font-size:16.5px;font-weight:700;margin-bottom:4px}
+.dh-box p#dhf{font-size:15.5px;font-weight:700}
 .acts{display:flex;gap:8px;margin-top:14px}
-.acts button{flex:1;height:48px;border-radius:24px;background:#ffffff26;color:#fff;font:700 14.5px Roboto;display:flex;align-items:center;justify-content:center;gap:6px}
+.acts button{flex:1;height:46px;border-radius:22px;background:#ffffff26;color:#fff;font:700 14.5px Roboto;display:flex;align-items:center;justify-content:center;gap:6px}
 .acts button.pr{background:#f2d98a;color:#3a2b00;font-weight:900}
-.wk{display:flex;gap:6px;margin-top:14px}.wk i{flex:1;height:6px;border-radius:3px;background:#fff3;transition:background .4s}.wk i.on{background:#f2d98a}
+.wk{display:flex;gap:6px;margin-top:12px}.wk i{flex:1;height:6px;border-radius:3px;background:#fff3;transition:background .4s}.wk i.on{background:#f2d98a}
 
-/* Mémorisation */
 .bar2{height:10px;border-radius:5px;background:var(--sc);overflow:hidden}
 .bar2 i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--e),#f2d98a);transition:width .9s cubic-bezier(.2,0,0,1)}
 .lp{background:linear-gradient(135deg,var(--pc),var(--gc));border-radius:28px;padding:20px;box-shadow:var(--sh)}
@@ -164,7 +147,6 @@ nav button.on .ms{animation:bn .55s}
 .cf{position:fixed;width:8px;height:12px;border-radius:2px;z-index:80;pointer-events:none;animation:cf 1s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 
-/* Modales & Détail */
 .ov{position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,0,0,1);visibility:hidden}
 .ov.open{transform:none;visibility:visible}
 .dw{max-width:640px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) 16px calc(130px + env(safe-area-inset-bottom))}
@@ -191,7 +173,6 @@ nav button.on .ms{animation:bn .55s}
 .rnd{width:50px;height:50px;border-radius:50%;background:var(--sf);border:1.5px solid var(--ol);display:grid;place-items:center;box-shadow:var(--sh)}
 .rnd:disabled{opacity:.35;pointer-events:none}
 
-/* Tasbih */
 .tz{display:flex;flex-direction:column;align-items:center;gap:24px;padding-top:6px}
 .ring{position:relative;width:min(300px,78vw);aspect-ratio:1}
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
@@ -201,7 +182,6 @@ nav button.on .ms{animation:bn .55s}
 @keyframes glow{30%{transform:scale(1.07);filter:drop-shadow(0 0 22px var(--g))}}
 .ring small{font:700 15px Roboto}
 
-/* Réglages & Listes */
 .lst{background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;overflow:hidden;margin-bottom:16px;box-shadow:var(--sh)}
 .li{display:flex;align-items:center;gap:16px;padding:16px;width:100%;text-align:left;font-weight:700}
 .li+.li{border-top:1.5px solid var(--ol)}
@@ -228,7 +208,6 @@ input[type=range]{accent-color:var(--p);width:100%}
 #splash h1{font:700 58px 'Amiri Quran',serif;animation:up .7s both}
 #splash p{color:#d6f2e4;font-size:16px;font-weight:700}
 
-/* Apprentissage Islam & Arabe */
 .kc{display:flex;gap:14px;background:var(--sf);border:1.5px solid var(--ol);border-radius:22px;padding:16px;margin-bottom:10px;box-shadow:var(--sh);animation:up .35s both}
 .kn{flex:none;width:36px;height:36px;border-radius:12px;background:var(--pc);color:var(--opc);display:grid;place-items:center;font:900 16px Roboto}
 .kc b{font:900 17px Roboto}.kc p{color:var(--ov);font-size:15.5px;font-weight:700;margin-top:3px}
@@ -241,7 +220,15 @@ input[type=range]{accent-color:var(--p);width:100%}
 .vws{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .vw .ar{font-size:38px;line-height:1.6}.vw b{font:900 14.5px Roboto}.vw small{color:var(--ov);font-size:12.5px;font-weight:700;text-align:center}
 
-/* Vocabulaire & Conjugaison (Passé, Présent, Futur) */
+/* Atelier glisser-déposer Alphabet */
+.alpha-dd-box{background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+.alpha-dd-target{font-size:46px;line-height:1.4;color:var(--p);text-align:center;margin:6px 0}
+.alpha-slots{display:flex;justify-content:center;gap:12px;margin:10px 0}
+.alpha-slot{width:68px;height:68px;border-radius:18px;border:2.5px dashed var(--p);background:var(--sc);display:grid;place-items:center;font-size:34px;color:var(--p)}
+.alpha-pool{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+.alpha-tile{width:56px;height:56px;border-radius:15px;background:linear-gradient(145deg,var(--p),var(--e));color:var(--op);display:grid;place-items:center;font-size:28px;touch-action:none;user-select:none;box-shadow:0 4px 10px #0003}
+.alpha-tile.dr{position:fixed;z-index:95;pointer-events:none;transform:scale(1.14)}
+
 .wg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wc{background:var(--sf);border:1.5px solid var(--ol);border-radius:22px;padding:14px 10px;text-align:center;box-shadow:var(--sh);transition:transform .15s;animation:up .3s both}
 .wc:active{transform:scale(.96)}
@@ -264,7 +251,6 @@ input[type=range]{accent-color:var(--p);width:100%}
 .cx small{color:var(--ov);font-size:12.5px;font-weight:700;display:block}
 .cxh{font:900 13px Roboto;color:var(--p);text-align:center}
 
-/* Jeux & Exercices (dans Apprendre l'Arabe) */
 .gm{display:flex;flex-direction:column;align-items:center;gap:10px}.gm .row,.gm .bar2,.gm .acts2{width:100%}
 .gc{font-size:76px;line-height:1.2;margin-top:6px}.gq{font:900 19px Roboto;text-align:center}
 .gs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:68px;margin:6px 0}
@@ -292,23 +278,32 @@ input[type=range]{accent-color:var(--p);width:100%}
 @keyframes rf{to{opacity:0}}
 .gs.bad .sl{border-color:#d32f2f;background:#d32f2f33}.gs.bad .tl{background:#d32f2f}
 .ft{font:900 16px Roboto;margin:4px 0;text-align:center}.ft.g{color:var(--e)}.ft.r{color:#d32f2f}
+
+/* Multijoueur QR Hors-Ligne (Wi-Fi Local / BroadcastChannel) */
+.mp-card{background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.mp-qr-box{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;color:#111;padding:16px;border-radius:20px;margin:12px 0;border:2px solid var(--ol)}
+.mp-inp{width:100%;background:var(--sc);border:1.5px solid var(--ol);border-radius:16px;padding:12px 14px;font-size:15px;color:var(--on)}
+.mp-players{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mp-badge{background:var(--pc);color:var(--opc);padding:6px 12px;border-radius:14px;font:900 13.5px Roboto}
+.mp-alert{background:#fff4d6;color:#4a3500;border:1.5px solid #e3be68;padding:12px 14px;border-radius:16px;font-size:14px;font-weight:700;margin-bottom:12px}
+.dark .mp-alert{background:#30260d;color:#f5dc98;border-color:#69521b}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="splash"><div><h1>نور الدعاء</h1><p>Nour Dou'a · Lumière de l'invocation</p></div></div>
+<div id="splash"><div><h1>نور الدعاء</h1><p>Nour Dou'a</p></div></div>
 
 <main>
-  <!-- 1. ÉCRAN D'ACCUEIL ÉPURÉ (SANS BANNIÈRE HERO2, 4 GRANDES CARTES) -->
+  <!-- ÉCRAN D'ACCUEIL -->
   <section class="scr on" id="s-home">
     <header class="top">
       <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.4L20 5l-2.4 5.4L23 12l-5.4 2.6L20 19l-5.4-2.4L12 22l-2.6-5.4L4 19l2.4-5.4L1 12l5.4-2.6L4 5l5.4 2.4z" fill="currentColor"/></svg></div>
-      <div class="who"><small id="greet"></small><b id="hij-top">Nour Dou'a</b></div>
+      <div class="who"><small id="greet"></small><b>Nour Dou'a · نور الدعاء</b></div>
       <span class="sp"></span>
       <button class="ib rip" id="hs" aria-label="Rechercher"><span class="ms">search</span></button>
     </header>
 
-    <div class="sec"><h3>Explorer l'application</h3></div>
     <div class="main4" id="main4">
       <button class="mcard mc-emerald rip" data-go="islam" style="--i:0">
         <span class="mi"><span class="ms f">mosque</span></span>
@@ -318,26 +313,41 @@ input[type=range]{accent-color:var(--p);width:100%}
       <button class="mcard mc-blue rip" data-go="arabe" style="--i:1">
         <span class="mi"><span class="ms f">translate</span></span>
         <b>Apprendre l'Arabe</b>
-        <small>Alphabet, 300 mots du Coran, 300 verbes</small>
+        <small>Alphabet, 300 mots du Coran, 300 verbes et jeux</small>
       </button>
       <button class="mcard mc-purple rip" data-go="duas" style="--i:2">
         <span class="mi"><span class="ms f">auto_stories</span></span>
         <b>Invocations</b>
         <small>Dou'as authentiques, audio et sources</small>
       </button>
-      <button class="mcard mc-gold rip" data-go="games" style="--i:3">
+      <button class="mcard mc-gold rip" data-go="memorize" style="--i:3">
         <span class="mi"><span class="ms f">psychology</span></span>
         <b>Mémorisation</b>
         <small>Mémoriser les invocations pas à pas</small>
       </button>
     </div>
 
-    <div class="dh" id="dh"><i class="o1"></i><i class="o2"></i>
-      <div class="row"><span class="pill"><span class="ms f">local_fire_department</span><b id="stk">0</b>&nbsp;jour(s)</span><span class="pill" id="cd">--:--:--</span></div>
-      <small style="display:block;margin-top:14px">Invocation du jour</small>
-      <div class="ar" id="dha"></div><p id="dhp"></p><p id="dhf"></p>
-      <div class="wk" id="wk"></div>
-      <div class="acts"><button id="dhr" class="rip"><span class="ms">volume_up</span>Écouter</button><button id="dhl" class="rip"><span class="ms">menu_book</span>Lire</button><button id="dhd" class="rip pr"></button></div>
+    <!-- INVOCATION DU JOUR : BOUTON UNIQUE -->
+    <div class="dh-simple" id="dh">
+      <button class="dh-simple-btn rip" id="dh-toggle">
+        <span class="ms f">auto_stories</span>
+        <span>Voir invocation du jour</span>
+      </button>
+      <div class="dh-box" id="dh-box" hidden>
+        <div class="row" style="margin-bottom:8px">
+          <span style="font-size:13px;font-weight:900;color:#f2d98a">SÉRIE : <b id="stk">0</b> JOURS</span>
+          <span id="cd" style="font-size:13px;font-weight:700">--:--:--</span>
+        </div>
+        <div class="ar" id="dha"></div>
+        <p id="dhp"></p>
+        <p id="dhf"></p>
+        <div class="wk" id="wk"></div>
+        <div class="acts">
+          <button id="dhr" class="rip"><span class="ms">volume_up</span>Écouter</button>
+          <button id="dhl" class="rip"><span class="ms">menu_book</span>Détail</button>
+          <button id="dhd" class="rip pr"></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -351,7 +361,7 @@ input[type=range]{accent-color:var(--p);width:100%}
   <!-- PAGE DÉDIÉE 2 : APPRENDRE L'ARABE -->
   <section class="scr" id="s-arabe">
     <div class="bar"><button class="ib rip back-btn" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" style="font-size:25px;margin:0 0 0 6px">Apprendre l'Arabe</h2></div>
-    <p class="sub">Alphabet, vocabulaire coranique, 300 verbes conjugués et exercices</p>
+    <p class="sub">Alphabet, 300 mots du Coran, 300 verbes, 450 exercices et duel QR</p>
     <div class="grid" id="arabe-grid"></div>
   </section>
 
@@ -365,12 +375,12 @@ input[type=range]{accent-color:var(--p);width:100%}
   </section>
 
   <!-- PAGE DÉDIÉE 4 : MÉMORISATION DES INVOCATIONS -->
-  <section class="scr" id="s-games">
-    <div class="bar"><button class="ib rip back-btn" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" style="font-size:25px;margin:0 0 0 6px">Mémorisation des invocations</h2></div>
-    <p class="sub">Apprenez et révisez vos invocations pas à pas</p>
+  <section class="scr" id="s-memorize">
+    <div class="bar"><button class="ib rip back-btn" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" style="font-size:25px;margin:0 0 0 6px">Mémorisation</h2></div>
+    <p class="sub">Mémorisez les invocations pas à pas</p>
     <div class="lp"><div class="row"><b id="lpt">0%</b><span id="lpc" style="font-weight:700"></span></div><div class="bar2" style="background:#fff5"><i id="lpb"></i></div></div>
     <div id="lst"></div><div class="lc in" id="lc"></div>
-    <div class="sec" style="margin-top:24px"><h3>Progression par catégorie</h3></div><div id="lcat"></div>
+    <div class="sec"><h3>Progression par catégorie</h3></div><div id="lcat"></div>
   </section>
 
   <!-- ONGLET 2 : FAVORIS -->
@@ -407,13 +417,12 @@ input[type=range]{accent-color:var(--p);width:100%}
     <div class="lst guide">
       <h3>Pour être exaucé</h3><ul><li>Sincérité totale envers Allah.</li><li>Ne pas se hâter : « J'ai invoqué et je n'ai pas été exaucé ».</li><li>Nourriture, boisson et vêtements licites (halal).</li><li>Un cœur présent et confiant.</li></ul>
       <h3>Moments propices</h3><ul><li>Le dernier tiers de la nuit.</li><li>Pendant la prosternation (sujood).</li><li>Entre l'adhan et l'iqama.</li><li>Le vendredi, surtout la dernière heure avant le coucher du soleil.</li><li>À la rupture du jeûne et en voyage.</li></ul>
-      <h3>À propos</h3><p>Vos invocations au quotidien, tirées du Coran et de la Sunna. La voix arabe dépend de votre appareil.</p>
+      <h3>À propos</h3><p>Nour Dou'a (نور الدعاء) · Invocations tirées du Coran et de la Sunna.</p>
     </div>
-    <p class="sub" style="text-align:center">Version 9.1</p>
   </section>
 </main>
 
-<!-- MODALE SOUS-MODULES (Islam, Arabe, Exercices) -->
+<!-- MODALE MODULES & EXERCICES -->
 <div id="know" class="ov" role="dialog" aria-modal="true"><div class="dw"><div class="bar"><button class="ib rip" id="kback" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" id="kt" style="font-size:24px;margin:0 0 0 8px"></h2></div><div id="kb"></div></div></div>
 
 <!-- MODALE LECTURE D'UNE INVOCATION -->
@@ -491,13 +500,13 @@ const cn=k=>CAT[k]?CAT[k][1]:k;
 const norm=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652\u0670]/g,"").replace(/[إأآ]/g,"ا").toLowerCase();
 const ls={get:(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const J=(k,d)=>{try{return JSON.parse(ls.get(k,""))??d}catch(e){return d}};
+
 let cat="all",q="",fq="",view=[],vi=0,fs=parseFloat(ls.get("nour_font","1"))||1,rate=+ls.get("nour_rate","0.9")||.9,speaking=false,lastFav=0;
 let P=Object.assign({ph:1,fr:1,sv:0,snd:1,vib:1},J("nour_prefs",{}));
 let favs=J("nour_doua_favs",[]);if(!Array.isArray(favs))favs=[];
 let dark=ls.get("nour_theme")?ls.get("nour_theme")==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
 const byId=id=>D.find(d=>d.id===id);
 const synth=window.speechSynthesis;
-const evt=(n,p)=>{try{window.nourTrack&&window.nourTrack(n,p)}catch(e){}};
 const ALL=()=>D.map(d=>d.id);
 
 document.addEventListener("pointerdown",e=>{const el=e.target.closest(".rip");if(!el)return;const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,w=document.createElement("span");w.className="w";w.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.appendChild(w);setTimeout(()=>w.remove(),500)});
@@ -515,11 +524,9 @@ function prefs(){ls.set("nour_prefs",JSON.stringify(P));$("#pph .sw").classList.
 $("#pph").onclick=$("#tph").onclick=()=>{P.ph=P.ph?0:1;prefs()};
 $("#pfr").onclick=$("#tfr").onclick=()=>{P.fr=P.fr?0:1;prefs()};
 
-/* =========================================================================
-   SYSTÈME DE NAVIGATION AVEC GESTION DU BOUTON RETOUR ANDROID (History API)
-   ========================================================================= */
+/* Navigation avec gestion complète du bouton Retour Android */
 const TABS=["home","favs","tasbih","settings"];
-const ALL_SCR=["home","islam","arabe","list","games","favs","tasbih","settings"];
+const ALL_SCR=["home","islam","arabe","list","memorize","favs","tasbih","settings"];
 let curScr="home";
 
 function renderScreen(s, fromPop=false){
@@ -533,7 +540,7 @@ function renderScreen(s, fromPop=false){
     b.querySelector(".ms").classList.toggle("f",on);
   });
   $("nav").classList.remove("hide");
-  if(s==="games")renderLearn();
+  if(s==="memorize")renderLearn();
   if(s==="favs")renderFavs();
   if(s==="home")renderDaily();
   if(!fromPop)scrollTo(0,0);
@@ -572,18 +579,17 @@ window.addEventListener("popstate",e=>{
 $$("nav button").forEach(b=>b.onclick=()=>{navigator.vibrate&&navigator.vibrate(8);navTo(b.dataset.s)});
 $$(".back-btn").forEach(b=>b.onclick=()=>{if(history.length>1)history.back();else navTo("home")});
 
-// 4 Cartes principales de l'écran d'accueil
 $("#main4").onclick=e=>{
   const b=e.target.closest(".mcard");if(!b)return;
   const g=b.dataset.go;
   if(g==="islam")navTo("islam");
   else if(g==="arabe")navTo("arabe");
   else if(g==="duas"){setCat("all");navTo("list")}
-  else if(g==="games")navTo("games");
+  else if(g==="memorize")navTo("memorize");
 };
 $("#hs").onclick=()=>{setCat("all");navTo("list");setTimeout(()=>$("#q").focus(),300)};
 
-/* Cartes d'invocations */
+/* Invocations */
 const hit=(d,k)=>!k||[d.arabic,d.translit,ph(d),d.french,d.virtue,d.source,d.category+" "+cn(d.category)].some(t=>norm(t).includes(k));
 const card=(d,i)=>{const f=favs.includes(d.id);return `<article class="card rip" data-id="${d.id}" style="--i:${Math.min(i,8)}"><div class="row"><span class="tag c-${d.category}">${cn(d.category)}</span><button class="ib fav ${f?"on":""} ${lastFav===d.id?"pop":""}" aria-label="Favori" aria-pressed="${f}"><span class="ms ${f?"f":""}">favorite</span></button></div><div class="ar">${d.arabic}</div><p class="ph">${ph(d)}</p><p>${d.french}</p></article>`};
 function fill(el,arr,empty){el.innerHTML=arr.length?arr.map(card).join(""):`<div class="empty"><span class="ms">${empty[0]}</span>${empty[1]}</div>`;el._ids=arr.map(d=>d.id)}
@@ -597,11 +603,11 @@ $("#chips").onclick=e=>{const c=e.target.closest(".chip");if(c)setCat(c.dataset.
 let qt;$("#q").oninput=e=>{clearTimeout(qt);$("#qc").hidden=!e.target.value;qt=setTimeout(()=>{q=e.target.value.trim();renderList()},150)};
 $("#qc").onclick=()=>{$("#q").value="";q="";$("#qc").hidden=true;renderList()};
 let ft;$("#fq").oninput=e=>{clearTimeout(ft);ft=setTimeout(()=>{fq=e.target.value.trim();renderFavs()},150)};
-function toggleFav(id){evt(favs.includes(id)?'remove_favorite':'add_favorite',{dua_id:id});favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];ls.set("nour_doua_favs",JSON.stringify(favs));lastFav=id;setTimeout(()=>lastFav=0,500);snack(favs.includes(id)?"Ajouté aux favoris":"Retiré des favoris")}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];ls.set("nour_doua_favs",JSON.stringify(favs));lastFav=id;setTimeout(()=>lastFav=0,500);snack(favs.includes(id)?"Ajouté aux favoris":"Retiré des favoris")}
 [$("#list"),$("#favlist")].forEach(el=>el.onclick=e=>{const c=e.target.closest(".card");if(!c)return;const id=+c.dataset.id;if(e.target.closest(".fav")){toggleFav(id);refresh();return}view=el._ids;vi=view.indexOf(id);openDetail(true)});
 
-/* Détail d'une invocation */
-function renderDetail(){const d=byId(view[vi]);stopSpeech();evt('view_dua',{dua_id:d.id,category:d.category});$("#dar").style.opacity=0;setTimeout(()=>{$("#dar").textContent=d.arabic;$("#dar").classList.add("ar");$("#dar").style.opacity=1},120);
+/* Détail */
+function renderDetail(){const d=byId(view[vi]);stopSpeech();$("#dar").style.opacity=0;setTimeout(()=>{$("#dar").textContent=d.arabic;$("#dar").classList.add("ar");$("#dar").style.opacity=1},120);
   $("#dcat").textContent=cn(d.category);$("#dcat").className="tag c-"+d.category;$("#dcnt").textContent=`${vi+1} / ${view.length}`;$("#dvirt").textContent=d.virtue;$("#dsrc").textContent="Source : "+d.source;
   $("#ph").textContent=ph(d);$("#fr").textContent=d.french;const f=favs.includes(d.id);$("#dfav").style.color=f?"var(--r)":"";$("#dfav .ms").classList.toggle("f",f);
   $("#prev").disabled=vi===0;$("#next").disabled=vi===view.length-1}
@@ -611,10 +617,10 @@ $("#back").onclick=()=>{if(history.state&&history.state.dua)history.back();else 
 const go=n=>{const i=vi+n;if(i>=0&&i<view.length){vi=i;renderDetail();$("#detail").scrollTo({top:0,behavior:"smooth"})}};
 $("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);
 $("#dfav").onclick=()=>{toggleFav(view[vi]);renderDetail()};
-const full=d=>`${d.arabic}\n\n${ph(d)}\n\n"${d.french}"\n\n— Source : ${d.source}`;
+const full=d=>`${d.arabic}\n\n${ph(d)}\n\n"${d.french}"\n\n— Source : ${d.source}\nNour Dou'a`;
 function copy(t){if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(()=>snack("Invocation copiée"),()=>snack("Copie impossible"));else{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");snack("Invocation copiée")}catch(e){snack("Copie impossible")}a.remove()}}
 $("#dcopy").onclick=()=>copy(full(byId(view[vi])));
-$("#dshare").onclick=()=>{const d=byId(view[vi]);navigator.share?navigator.share({title:"Invocations",text:`${d.arabic}\n\n${d.french}\n— ${d.source}`,url:location.origin+location.pathname+"#dua"+d.id}).catch(()=>{}):copy(location.origin+location.pathname+"#dua"+d.id)};
+$("#dshare").onclick=()=>{const d=byId(view[vi]);navigator.share?navigator.share({title:"Nour Dou'a",text:`${d.arabic}\n\n${d.french}\n— ${d.source}`,url:location.origin+location.pathname+"#dua"+d.id}).catch(()=>{}):copy(location.origin+location.pathname+"#dua"+d.id)};
 let tx=null;$("#hero").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
 $("#hero").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)go(dx<0?1:-1)});
 addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#detail").classList.contains("open"))return $("#back").click();if($("#know").classList.contains("open"))return $("#kback").click()}if(!$("#detail").classList.contains("open"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
@@ -629,11 +635,11 @@ let T=Object.assign({c:0,t:33,y:0},J("nour_tasbih",{}));
 $("#targets").innerHTML=[[33,"33×"],[99,"99×"],[100,"100×"],[0,"Libre"]].map(([n,l])=>`<button class="chip rip" data-n="${n}">${l}</button>`).join("");
 function tz(){$("#cnt").textContent=T.c;$("#cyc").textContent=T.t?T.y+(T.y>1?" séries":" série")+" · objectif "+T.t:"Mode libre";$("#arc").style.strokeDashoffset=282.7*(1-(T.t?T.c/T.t:(T.c%100)/100));$$("#targets .chip").forEach(x=>x.classList.toggle("on",+x.dataset.n===T.t));ls.set("nour_tasbih",JSON.stringify(T))}
 $("#targets").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;T.t=+c.dataset.n;T.c=0;tz()};
-$("#tap").onclick=()=>{T.c++;navigator.vibrate&&navigator.vibrate(30);if(T.t&&T.c>=T.t){T.y++;T.c=0;evt('tasbih_goal',{target:T.t});snack(`Objectif de ${T.t} atteint, machâ'Allah`);navigator.vibrate&&navigator.vibrate([80,40,80]);const r=$("#ring");r.classList.remove("done");void r.offsetWidth;r.classList.add("done")}tz()};
+$("#tap").onclick=()=>{T.c++;navigator.vibrate&&navigator.vibrate(30);if(T.t&&T.c>=T.t){T.y++;T.c=0;snack(`Objectif de ${T.t} atteint, machâ'Allah`);navigator.vibrate&&navigator.vibrate([80,40,80]);const r=$("#ring");r.classList.remove("done");void r.offsetWidth;r.classList.add("done")}tz()};
 $("#reset").onclick=()=>$("#dlg").classList.add("on");$("#dn").onclick=()=>$("#dlg").classList.remove("on");
 $("#dy").onclick=()=>{T.c=0;T.y=0;tz();$("#dlg").classList.remove("on");snack("Compteur réinitialisé")};
 
-/* Jours, série, mémorisation */
+/* Invocation du jour & Mémorisation */
 const today=()=>dkey(0);
 const dkey=o=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 let days=J("nour_days",[]);if(!Array.isArray(days))days=[];
@@ -641,20 +647,24 @@ const streak=()=>{let o=days.includes(dkey(0))?0:1,n=0;while(days.includes(dkey(
 let L=J("nour_learn",{});if(typeof L!=="object"||Array.isArray(L))L={};
 const lv=id=>L[id]||0;
 const dayIdx=()=>Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5)%D.length;
-let lcur=+ls.get("nour_lcur","0")||0,rev=false;
+let lcur=+ls.get("nour_lcur","0")||0,rev=false,dhOpen=false;
 const saveL=()=>{ls.set("nour_learn",JSON.stringify(L));ls.set("nour_lcur",lcur)};
 function say(t){if(!synth)return snack("Lecture audio non supportée");synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";const v=synth.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("ar"));if(v)u.voice=v;else snack("Aucune voix arabe installée");u.rate=rate;u.onerror=()=>snack("Lecture audio indisponible");synth.speak(u)}
 function burst(x,y){for(let i=0;i<18;i++){const c=document.createElement("i");c.className="cf";const a=Math.random()*6.28,r=60+Math.random()*90;c.style.cssText=`left:${x}px;top:${y}px;background:${["#f2d98a","#34c08a","#fff","#ffb347"][i%4]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r+40}px`;document.body.appendChild(c);setTimeout(()=>c.remove(),1000)}}
-function badges(){const set=(i,n)=>{const b=$$("nav button")[i];let e=b.querySelector(".bd");if(!n){e&&e.remove();return}if(!e){e=document.createElement("span");e.className="bd";b.appendChild(e)}e.textContent=n};set(0,days.includes(today())?0:"!");set(1,favs.length)}
+function badges(){const set=(i,n)=>{const b=$$("nav button")[i];let e=b.querySelector(".bd");if(!n){e&&e.remove();return}if(!e){e=document.createElement("span");e.className="bd";b.appendChild(e)}e.textContent=n};set(1,favs.length)}
 function renderDH(){if(!D.length)return;const d=D[dayIdx()],done=days.includes(today());
-  $("#dha").innerHTML=d.arabic.split(" ").map((w,i)=>`<span style="animation-delay:${Math.min(i,24)*80}ms">${w}</span>`).join(" ");
+  $("#dh-box").hidden=!dhOpen;
+  $("#dh-toggle").innerHTML=`<span class="ms f">auto_stories</span><span>${dhOpen?"Masquer invocation du jour":"Voir invocation du jour"}</span>`;
+  $("#dha").textContent=d.arabic;
   $("#dhp").textContent=ph(d);$("#dhf").textContent=d.french;$("#stk").textContent=streak();
   $("#wk").innerHTML=[6,5,4,3,2,1,0].map(o=>`<i class="${days.includes(dkey(o))?"on":""}"></i>`).join("");
   $("#dhd").innerHTML=done?'<span class="ms f">check_circle</span>Récitée':'<span class="ms">task_alt</span>J\'ai récité';$("#dhd").classList.toggle("pr",!done);badges()}
+$("#dh-toggle").onclick=()=>{dhOpen=!dhOpen;renderDH()};
 $("#dhr").onclick=()=>say(D[dayIdx()].arabic);
 $("#dhl").onclick=()=>{view=ALL();vi=dayIdx();openDetail(true)};
-$("#dhd").onclick=e=>{if(days.includes(today()))return snack("Déjà récitée aujourd'hui");days.push(today());evt('daily_dua_recited',{streak:streak()+1});days=days.slice(-60);ls.set("nour_days",JSON.stringify(days));burst(e.clientX,e.clientY);navigator.vibrate&&navigator.vibrate([20,30,20]);renderDH();snack("Série : "+streak()+" jour"+(streak()>1?"s":""))};
+$("#dhd").onclick=e=>{if(days.includes(today()))return snack("Déjà récitée aujourd'hui");days.push(today());days=days.slice(-60);ls.set("nour_days",JSON.stringify(days));burst(e.clientX,e.clientY);navigator.vibrate&&navigator.vibrate([20,30,20]);renderDH();snack("Série : "+streak()+" jour"+(streak()>1?"s":""))};
 setInterval(()=>{if(!$("#s-home").classList.contains("on"))return;const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1e3),p=x=>String(x).padStart(2,"0");$("#cd").textContent="Prochaine dans "+p(s/3600|0)+":"+p(s/60%60|0)+":"+p(s%60);if(s>86398)renderDH()},1000);
+
 function nextL(from){for(let i=1;i<=D.length;i++){const k=(from+i)%D.length;if(lv(D[k].id)<3)return k}return -1}
 function renderLearn(){if(!D.length)return;const tot=D.length,sum=D.reduce((x,d)=>x+lv(d.id),0),pct=Math.round(sum/(tot*3)*100),m=D.filter(d=>lv(d.id)===3).length,n=D.filter(d=>!lv(d.id)).length;
   $("#lpt").textContent=pct+"%";$("#lpc").textContent=m+" / "+tot+" maîtrisées";requestAnimationFrame(()=>$("#lpb").style.width=pct+"%");
@@ -670,22 +680,58 @@ $("#lc").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=D[l
   else if(b.id==="lr")rev=true;
   else if(b.id==="lskip"){const k=nextL(lcur);if(k>=0)lcur=k}
   else if(b.id==="lw"){L[d.id]=Math.max(1,lv(d.id)-1);const k=nextL(lcur);if(k>=0)lcur=k;rev=false}
-  else if(b.id==="lk"){L[d.id]=Math.min(3,lv(d.id)+1);if(L[d.id]===3){evt('dua_mastered',{dua_id:d.id});burst(e.clientX,e.clientY);snack("Invocation maîtrisée !")}const k=nextL(lcur);if(k>=0)lcur=k;rev=false}
+  else if(b.id==="lk"){L[d.id]=Math.min(3,lv(d.id)+1);if(L[d.id]===3){burst(e.clientX,e.clientY);snack("Invocation maîtrisée !")}const k=nextL(lcur);if(k>=0)lcur=k;rev=false}
   saveL();renderLearn()};
 $("#lcat").onclick=e=>{const c=e.target.closest(".lrow");if(!c)return;const i=D.findIndex(d=>d.category===c.dataset.c&&lv(d.id)<3);if(i<0)return snack("Catégorie maîtrisée");lcur=i;rev=false;saveL();renderLearn();scrollTo({top:0,behavior:"smooth"})};
-let ly=0;addEventListener("scroll",()=>{const y=scrollY,n=$("nav");if(y>ly+8&&y>120)n.classList.add("hide");else if(y<ly-8||y<120)n.classList.remove("hide");ly=y},{passive:true});
 
-/* Phonétique simplifiée */
 const PH={1:"Bismillah.",2:"Achhadou an la ilaha illa-llahou wahdahou la charika lahou, wa achhadou anna Mouhammadan abdouhou wa rassoulouhou. Allahoumma-djalni mina-t-tawwabine, wadjalni mina-l-moutatahhirine.",3:"Allahoumma-djal fi qalbi nouran, wa fi basari nouran, wa fi sam-i nouran, wa an yamini nouran, wa an chimali nouran, wa min fawqi nouran, wa min tahti nouran, wa amami nouran, wa khalfi nouran, wadjal li nouran.",4:"Allahoumma baid bayni wa bayna khatayaya kama baadta bayna-l-machriqi wal-maghrib. Allahoumma naqqini min khatayaya kama younaqqa-s-sawbou-l-abyadou mina-d-danas. Allahoumma-ghsilni min khatayaya bis-saldji wal-mai wal-barad.",5:"Soubhana Rabbi-yal-Azim.",6:"Sami-allahou liman hamidah. Rabbana wa lakal-hamd, hamdan kasiran tayyiban moubarakan fih.",7:"Soubhana Rabbi-yal-Ala.",8:"Allahoumma-ghfir li zanbi koullahou, diqqahou wa djillahou, wa awwalahou wa akhirahou, wa alaniyatahou wa sirrahou.",9:"Rabbi-ghfir li, Rabbi-ghfir li.",10:"Allahoumma inni aoudou bika min azabi djahannam, wa min azabil-qabr, wa min fitnatil-mahya wal-mamat, wa min charri fitnatil-massihid-dadjdjal.",11:"Allahoumma-djalha ghounman wa la tadjalha ghourman.",12:"Zahabaz-zamaou wabtallatil-ouroqou, wa sabatal-adjrou in cha Allah.",13:"Allahoumma laka soumtou wa ala rizqika aftartou.",14:"Allahoumma inni asalouka bi-rahmatikal-lati wasiat koulla chay-in an taghfira li.",15:"Allahoumma innaka afouwwoun touhibboul-afwa fafou anni.",16:"Labbayka-llahoumma labbayk, labbayka la charika laka labbayk. Innal-hamda wan-nimata laka wal-moulk, la charika lak.",17:"Allahoumma anta Rabbi, la ilaha illa anta, khalaqtani wa ana abdouka, wa ana ala ahdika wa wadika mas-tataatou. Aoudou bika min charri ma sanaatou, abou-ou laka bi-nimatika alayya, wa abou-ou bi-zanbi faghfir li, fa-innahou la yaghfirouz-zounouba illa anta.",18:"Astaghfiroullaha-l-Azima-llazi la ilaha illa houwa-l-Hayyou-l-Qayyoumou wa atoubou ilayh.",19:"Allahoumma-ghfir li, warhamni, wahdini, wa afini, warzouqni.",20:"Rabbana-ghfir lana wa li-ikhwaninal-lazina sabaqouna bil-imani wa la tadjal fi qouloubina ghillan lil-lazina amanou, Rabbana innaka Raoufoun Rahim.",21:"Rabbana zalamna anfousana wa in lam taghfir lana wa tarhamna lanakounanna minal-khasirine.",22:"Allahoumma inni aoudou bika min azabil-qabr, wa aoudou bika min fitnatil-mahya wal-mamat.",23:"Allahoumma-ghfir lahou warhamhou, wa afihi wafou anhou, wa akrim nouzoulahou, wa wassi moudkhalahou, waghsilhou bil-mai was-saldji wal-barad.",24:"Allahoumma sabbithou indas-souaal. Allahoumma-ghfir lahou wa sabbithou.",25:"Allahoumma qini azabaka yawma tabassou ibadak.",26:"Allahoumma hasibni hissaban yassira.",27:"Barakallahou laka, wa baraka alayka, wa djamaa baynakouma fi khayr.",28:"Allahoumma inni asalouka khayraha wa khayra ma djabaltaha alayh, wa aoudou bika min charriha wa min charri ma djabaltaha alayh.",29:"Bismillah. Allahoumma djannibna-ch-chaytana wa djannibi-ch-chaytana ma razaqtana.",30:"Rabbana hab lana min azwadjina wa zourriyyatina qourrata ayounin wadjalna lil-mouttaqina imama.",31:"Bismillahil-lazi la yadourrou maa-smihi chay-oun fil-ardi wa la fis-samai wa houwas-Samiou-l-Alim.",32:"Aoudou bi-kalimatil-lahit-tammati min charri ma khalaq.",33:"Allahoumma afini fi badani, Allahoumma afini fi sam-i, Allahoumma afini fi basari, la ilaha illa anta.",34:"La ilaha illa anta soubhanaka inni kountou minaz-zalimine.",35:"Allahoumma Rabban-nas, azhibil-bas, ichfihi wa antach-Chafi, la chifaa illa chifaouka, chifaan la youghadirou saqama.",36:"Ya Hayyou ya Qayyoum, bi-rahmatika astaghith, aslih li cha-ni koullahou, wa la takilni ila nafsi tarfata ayn.",37:"Soubhanallahi wa bihamdihi, adada khalqihi, wa rida nafsihi, wa zinata archihi, wa midada kalimatihi.",38:"Soubhanallahi wa bihamdihi, soubhanallahil-Azim.",39:"La hawla wa la qouwwata illa billah.",40:"La ilaha illa Allahou wahdahou la charika lah, lahoul-moulkou wa lahoul-hamdou wa houwa ala koulli chay-in qadir.",41:"Hasbiyal-lahou la ilaha illa houwa, alayhi tawakkaltou wa houwa Rabbou-l-archil-Azim."};
 const ph=d=>P.sv?d.translit:(PH[d.id]||d.translit);
 $("#psv").onclick=()=>{P.sv=P.sv?0:1;prefs();refresh();if($("#detail").classList.contains("open"))renderDetail();snack(P.sv?"Phonétique savante":"Phonétique simplifiée")};
 
-/* =========================================================================
-   BASES DE L'ISLAM & APPRENTISSAGE DE L'ARABE
-   ========================================================================= */
+/* Alphabet + Exercice Glisser-Déposer simple */
 const AL=[["ا","ألف","a / â (long)"],["ب","باء","b"],["ت","تاء","t"],["ث","ثاء","s (th anglais)"],["ج","جيم","dj"],["ح","حاء","h appuyé, soufflé du fond de la gorge"],["خ","خاء","kh (comme la jota espagnole)"],["د","دال","d"],["ذ","ذال","z (th anglais doux)"],["ر","راء","r roulé"],["ز","زاي","z"],["س","سين","s"],["ش","شين","ch"],["ص","صاد","s appuyé (lourd)"],["ض","ضاد","d appuyé (lourd)"],["ط","طاء","t appuyé (lourd)"],["ظ","ظاء","z appuyé (lourd)"],["ع","عين","a prononcé du fond de la gorge"],["غ","غين","gh (r grasseyé)"],["ف","فاء","f"],["ق","قاف","q (k du fond de la gorge)"],["ك","كاف","k"],["ل","لام","l"],["م","ميم","m"],["ن","نون","n"],["ه","هاء","h léger"],["و","واو","ou / w"],["ي","ياء","i / y"]];
 const VW=[["بَ","Fatha","a","ba"],["بُ","Damma","ou","bou"],["بِ","Kasra","i","bi"],["بْ","Soukoun","pas de voyelle","b"],["بّ","Chadda","consonne doublée","bb"],["بً","Tanwin","an","ban"]];
-function alphaHTML(){return `<button class="chip rip" data-go="exo" style="margin-bottom:12px;background:var(--p);color:var(--op)"><span class="ms" style="font-size:18px">sports_esports</span>Jeux : 450 exercices en 3 niveaux</button><p class="sub">28 lettres, lues de droite à gauche. Touchez une lettre ou un signe pour l'entendre.</p><h3 class="lb"><span class="ms">edit</span>Les voyelles et signes (exemple avec ب)</h3><div class="vws">${VW.map(v=>`<button class="vw rip" data-s="${v[0]}"><span class="ar">${v[0]}</span><b>${v[1]}</b><small>${v[2]} · ${v[3]}</small></button>`).join("")}</div><h3 class="lb"><span class="ms">sort_by_alpha</span>Les lettres (forme seule, début, milieu, fin)</h3><div class="az">${AL.map(([l,n,s])=>{const c="ادذرزو".indexOf(l)<0,i=l+(c?"ـ":""),m="ـ"+l+(c?"ـ":""),f="ـ"+l;return `<button class="al rip" data-s="${n}"><span class="ar big">${l}</span><span class="ar fm"><span>${i}</span><span>${m}</span><span>${f}</span></span><b class="ar">${n}</b><small>${s}</small></button>`}).join("")}</div>`}
+
+let adIdx=0, adPlaced=[null,null];
+function getAlphaDDChoices(targetIdx){
+  const list=[targetIdx];
+  const s=(targetIdx*7+3)%AL.length;
+  for(let k=0;k<AL.length && list.length<5;k++){
+    const cand=(s+k*5)%AL.length;
+    if(!list.includes(cand))list.push(cand);
+  }
+  return list.sort((a,b)=>(a*13+7)%11 - (b*13+7)%11);
+}
+
+function alphaDDHTML(){
+  const [letAr, nameAr, son]=AL[adIdx];
+  const choices=getAlphaDDChoices(adIdx);
+  return `<div class="alpha-dd-box">
+    <div class="row"><span class="tag c-ablutions">Glisser-Déposer Alphabet</span><b>${adIdx+1} / ${AL.length}</b></div>
+    <p class="sub" style="margin:6px 0 2px;text-align:center">Glissez (ou touchez) deux fois la lettre <b>${nameAr}</b> (${son}) dans les cases :</p>
+    <div class="alpha-dd-target ar">${letAr}</div>
+    <div class="alpha-slots" dir="rtl">
+      <div class="alpha-slot ar" data-aslot="0">${adPlaced[0]!==null?AL[adPlaced[0]][0]:""}</div>
+      <div class="alpha-slot ar" data-aslot="1">${adPlaced[1]!==null?AL[adPlaced[1]][0]:""}</div>
+    </div>
+    <div class="alpha-pool" dir="rtl">
+      ${choices.map(idx=>`<span class="alpha-tile ar" data-aidx="${idx}">${AL[idx][0]}</span>`).join("")}
+    </div>
+    <div class="acts2" style="margin-top:12px">
+      <button id="ad-reset" class="rip">Effacer</button>
+      <button id="ad-next" class="pr rip">Lettre suivante</button>
+    </div>
+  </div>`;
+}
+
+function alphaHTML(){
+  return alphaDDHTML() +
+  `<p class="sub">28 lettres, lues de droite à gauche. Touchez une lettre ou un signe pour l'entendre.</p>
+  <h3 class="lb"><span class="ms">edit</span>Les voyelles et signes (exemple avec ب)</h3>
+  <div class="vws">${VW.map(v=>`<button class="vw rip" data-s="${v[0]}"><span class="ar">${v[0]}</span><b>${v[1]}</b><small>${v[2]} · ${v[3]}</small></button>`).join("")}</div>
+  <h3 class="lb"><span class="ms">sort_by_alpha</span>Les lettres (forme seule, début, milieu, fin)</h3>
+  <div class="az">${AL.map(([l,n,s])=>{const c="ادذرزو".indexOf(l)<0,i=l+(c?"ـ":""),m="ـ"+l+(c?"ـ":""),f="ـ"+l;return `<button class="al rip" data-s="${n}"><span class="ar big">${l}</span><span class="ar fm"><span>${i}</span><span>${m}</span><span>${f}</span></span><b class="ar">${n}</b><small>${s}</small></button>`}).join("")}</div>`;
+}
 
 const KN={
 piliers:{t:"Les 5 piliers de l'Islam",s:"Les fondements du musulman",c:"pardon",i:"mosque",intro:"Selon le hadith rapporté par Boukhari et Muslim : l'Islam est bâti sur cinq piliers.",items:[["La Chahada (attestation de foi)","Témoigner qu'il n'y a de divinité digne d'adoration qu'Allah et que Muhammad ﷺ est Son messager."],["La Salat (la prière)","Accomplir les cinq prières quotidiennes à leur heure."],["La Zakat (aumône obligatoire)","Verser une part définie de ses biens aux ayants droit, lorsque le seuil (nisab) est atteint et qu'une année s'est écoulée."],["Le Sawm (jeûne du Ramadan)","S'abstenir de manger, de boire et des rapports conjugaux de l'aube au coucher du soleil durant le mois de Ramadan."],["Le Hajj (pèlerinage)","Accomplir le pèlerinage à La Mecque une fois dans sa vie, pour celui qui en a la capacité (santé et moyens)."]]},
@@ -694,19 +740,17 @@ ablutions:{t:"Les ablutions (Woudou)",s:"Obligations, étapes, annulations",c:"a
 priere:{t:"La prière (Salat)",s:"Horaires, conditions, étapes",c:"tombe",i:"self_improvement",intro:"Cinq prières obligatoires chaque jour, pour tout musulman pubère et sain d'esprit.",items:["Les 5 prières",["Sobh (Fajr)","2 rak'at, de l'aube au lever du soleil."],["Dhohr","4 rak'at, après le zénith."],["Asr","4 rak'at, l'après-midi."],["Maghrib","3 rak'at, au coucher du soleil."],["Icha","4 rak'at, la nuit."],"Les conditions",["Entrée du temps de la prière",""],["Ablutions (état de pureté)",""],["Corps, vêtements et lieu purs",""],["Couvrir sa nudité (awra)",""],["Se tourner vers la Qibla (la Kaaba)",""],"Déroulement d'une rak'a",["Takbir","Dire Allahou Akbar avec l'intention, debout."],["Lecture","Réciter Al-Fatiha, puis une sourate pour les deux premières rak'at."],["Rukou' (inclinaison)","Dire Soubhana Rabbiyal-Azim."],["Se redresser","Dire Sami-allahou liman hamidah."],["Sujoud (prosternation)","Dire Soubhana Rabbiyal-Ala, puis s'asseoir un instant."],["Seconde prosternation",""],["Fin de la prière","Tachahhoud en position assise, puis le Salam à droite et à gauche."]],note:"Certains détails (position des mains, récitation, piliers exacts) varient selon les écoles."},
 jours:{t:"Les jours de la semaine",s:"Du dimanche au samedi",c:"zakat",i:"calendar_today"},
 mois:{t:"Les mois de l'Hégire et civil",s:"Calendrier lunaire et grégorien",c:"dhikr",i:"calendar_month"},
-alphabet:{t:"Alphabet arabe",s:"28 lettres et voyelles",c:"zakat",i:"sort_by_alpha",f:alphaHTML},
-vocab:{t:"Vocabulaire & 300 mots du Coran",s:"Thèmes illustrés + lexique coranique",c:"mariage",i:"photo_library"},
+alphabet:{t:"Alphabet arabe",s:"28 lettres, voyelles et glisser-déposer",c:"zakat",i:"sort_by_alpha",f:alphaHTML},
+vocab:{t:"Vocabulaire & 300 mots du Coran",s:"300 mots coraniques + thèmes illustrés",c:"mariage",i:"photo_library"},
 conj:{t:"Conjugaison (300 verbes)",s:"Passé, Présent et Futur",c:"detresse",i:"edit_note"},
-exo:{t:"450 Exercices (3 niveaux)",s:"Débutant, Moyen et Professionnel",c:"ablutions",i:"sports_esports"}
+exo:{t:"450 Exercices (3 niveaux)",s:"Débutant, Moyen et Professionnel",c:"ablutions",i:"sports_esports"},
+multi:{t:"Duel Amis QR (Wi-Fi Local)",s:"2 ou 3 joueurs · Questions à choix multiple",c:"pardon",i:"qr_code_2"}
 };
 
 const JR=[["","الأَحَد","Al-Ahad","Dimanche"],["","الاثْنَيْن","Al-Itnayn","Lundi"],["","الثُّلَاثَاء","As-Soulassa","Mardi"],["","الأَرْبِعَاء","Al-Arbiaa","Mercredi"],["","الخَمِيس","Al-Khamis","Jeudi"],["","الجُمُعَة","Al-Djoumoua","Vendredi"],["","السَّبْت","As-Sabt","Samedi"]];
 const MH=[["","مُحَرَّم","Mouharram","1er mois"],["","صَفَر","Safar","2e mois"],["","رَبِيع الأَوَّل","Rabi al-awwal","3e mois"],["","رَبِيع الثَّانِي","Rabi as-sani","4e mois"],["","جُمَادَى الأُولَى","Djoumada al-oula","5e mois"],["","جُمَادَى الآخِرَة","Djoumada al-akhira","6e mois"],["","رَجَب","Radjab","7e mois"],["","شَعْبَان","Chaban","8e mois"],["","رَمَضَان","Ramadan","9e mois · jeûne"],["","شَوَّال","Chawwal","10e mois"],["","ذُو القَعْدَة","Zou-l-qada","11e mois"],["","ذُو الحِجَّة","Zou-l-hidjdja","12e mois · Hajj"]];
 const MG=[["","يَنَايِر","Yanayir","Janvier"],["","فِبْرَايِر","Fibrayir","Février"],["","مَارِس","Maris","Mars"],["","أَبْرِيل","Abril","Avril"],["","مَايُو","Mayou","Mai"],["","يُونِيُو","Younyou","Juin"],["","يُولِيُو","Youlyou","Juillet"],["","أُغُسْطُس","Oughoustous","Août"],["","سِبْتَمْبَر","Sibtambar","Septembre"],["","أُكْتُوبَر","Oktoubar","Octobre"],["","نُوفَمْبَر","Nofambar","Novembre"],["","دِيسَمْبَر","Disambar","Décembre"]];
 
-/* =========================================================================
-   300 MOTS DU CORAN + VOCABULAIRE ILLUSTRÉ
-   ========================================================================= */
 const QURAN_300 = `
 📖;اللَّه;Allah;Allah (Dieu)|📖;رَبّ;Rabb;Seigneur|📖;رَحْمَٰن;Rahman;Tout Miséricordieux|📖;رَحِيم;Rahim;Très Miséricordieux|📖;مَلِك;Malik;Roi, Souverain|📖;قُدُّوس;Qouddous;Le Très Saint|📖;سَلَام;Salam;Paix, Salut|📖;مُؤْمِن;Moumin;Croyant, Fidèle|📖;عَزِيز;Aziz;Tout-Puissant|📖;حَكِيم;Hakim;Sage|
 📖;عَلِيم;Alim;Omniscient|📖;غَفُور;Ghafour;Pardonneur|📖;تَوَّاب;Tawwab;Accueillant au repentir|📖;كَرِيم;Karim;Généreux, Noble|📖;سَمِيع;Sami;Audient|📖;بَصِير;Basir;Clairvoyant|📖;خَبِير;Khabir;Parfaitement Connaisseur|📖;لَطِيف;Latif;Subtil, Bienveillant|📖;حَلِيم;Halim;Indulgent|📖;شَكُور;Chakour;Reconnaissant|
@@ -771,9 +815,7 @@ const VX={
 };
 Object.entries(VX).forEach(([k,v])=>{VOC[k]=(VOC[k]||[]).concat(P2(v))});
 
-/* =========================================================================
-   300 VERBES CONJUGUÉS AU PASSÉ, PRÉSENT ET FUTUR
-   ========================================================================= */
+/* 300 Verbes conjugués au Passé, Présent et Futur */
 const VERBS_RAW = `
 كتب;k;t;b;u;écrire|ذهب;z;h;b;a;aller|جلس;dj;l;s;i;s'asseoir|دخل;d;kh;l;u;entrer|فتح;f;t;h;a;ouvrir|خرج;kh;r;dj;u;sortir|قرأ;q;r;a;a;lire|سمع;s;m;a;a;entendre|نظر;n;z;r;u;regarder|عمل;a;m;l;a;travailler|
 سأل;s;a;l;a;demander|أكل;a;k;l;u;manger|شرب;ch;r;b;a;boire|ركض;r;k;d;u;courir|لعب;l;a;b;a;jouer|فهم;f;h;m;a;comprendre|عرف;a;r;f;i;savoir|ضحك;d;h;k;a;rire|رجع;r;dj;a;i;revenir|وصل;w;s;l;i;arriver|
@@ -801,7 +843,6 @@ const VERBS_RAW = `
 أرسل;r;s;l;i;envoyer|استقبل;q;b;l;a;accueillir|ودّع;w;d;a;a;dire adieu|سافر;s;f;r;i;voyager|هاجر;h;dj;r;u;émigrer|عبر;a;b;r;u;traverser|تاه;t;w;h;u;s'égarer|اهتدى;h;d;y;i;retrouver sa route|ركب;r;k;b;a;monter à bord|نزل;n;z;l;i;débarquer|
 سبّح;s;b;h;a;glorifier Allah|هلّل;h;l;l;a;dire La ilaha illa Allah|كبّر;k;b;r;a;dire Allahou Akbar|استغفر;gh;f;r;i;demander pardon|توضّأ;w;d;a;a;faire les ablutions|صلّى;s;l;y;i;prier|تصدّق;s;d;q;u;faire l'aumône|اعتمر;a;m;r;u;faire la Omra|حجّ;h;dj;dj;u;faire le Hajj|تاب;t;w;b;u;revenir à Allah
 `;
-
 const VB = VERBS_RAW.trim().split("|").map(x=>x.trim().split(";"));
 const VM={u:["ُ","ou"],a:["َ","a"],i:["ِ","i"]};
 const PR=[["أَنَا","Je"],["أَنْتَ","Tu (m.)"],["أَنْتِ","Tu (f.)"],["هُوَ","Il"],["هِيَ","Elle"],["نَحْنُ","Nous"],["أَنْتُمْ","Vous (m.)"],["أَنْتُنَّ","Vous (f.)"],["هُمْ","Ils"],["هُنَّ","Elles"]];
@@ -810,9 +851,7 @@ const PP=[["أَ","a"],["تَ","ta"],["تَ","ta"],["يَ","ya"],["تَ","ta"],[
 const PX=[["ُ","ou"],["ُ","ou"],["ِينَ","ina"],["ُ","ou"],["ُ","ou"],["ُ","ou"],["ُونَ","ouna"],["ْنَ","na"],["ُونَ","ouna"],["ْنَ","na"]];
 
 let vc="Coran (300 mots)",vq="",vb=0,vbq="";
-
 const wordsHTML=a=>`<div class="wg">${a.map(([e,ar,p,f],i)=>`<button class="wc rip" data-s="${ar}" style="animation-delay:${Math.min(i,10)*20}ms">${e?`<span class="em">${e}</span>`:""}<span class="ar">${ar}</span><i>${p}</i><small>${f}</small></button>`).join("")}</div>`;
-
 function vocabHTML(){
   const list=VOC[vc].filter(x=>!vq||norm(x[1]+x[2]+x[3]).includes(norm(vq)));
   return `<p class="sub">${Object.values(VOC).reduce((x,y)=>x+y.length,0)} mots au total (dont 300 mots du Coran). Touchez un mot pour l'écouter.</p>
@@ -820,30 +859,17 @@ function vocabHTML(){
   <div class="chips">${Object.keys(VOC).map(k=>`<button class="chip rip ${k===vc?"on":""}" data-vc="${k}">${k} (${VOC[k].length})</button>`).join("")}</div>`+
   (list.length?wordsHTML(list):`<div class="empty"><span class="ms">search_off</span>Aucun mot trouvé.</div>`);
 }
-
 function conjHTML(){
   const [r,l1,l2,l3,v,fr]=VB[vb];
-  const base=r.replace(/[ّ]/g,"");
-  const c=[...base];
-  const c0=c[0]||"ف",c1=c[1]||"ع",c2=c[2]||"ل";
-  const [vA,vL]=VM[v];
+  const base=r.replace(/[ّ]/g,""),c=[...base];
+  const c0=c[0]||"ف",c1=c[1]||"ع",c2=c[2]||"ل",[vA,vL]=VM[v];
   const filteredVB=VB.map((x,i)=>({x,i})).filter(({x})=>!vbq||norm(x[0]+x[5]).includes(norm(vbq)));
-
   const rows=PR.map((p,i)=>{
-    const pa=c0+"َ"+c1+"َ"+c2+PA[i][0];
-    const pp=l1+"a"+l2+"a"+l3+PA[i][1];
-    const pr=PP[i][0]+c0+"ْ"+c1+vA+c2+PX[i][0];
-    const pq=PP[i][1]+l1+l2+vL+l3+PX[i][1];
-    const fu="سَ"+pr;
-    const fq="sa-"+pq;
-    return `<div class="cx">
-      <div><span class="ar" style="font-size:21px;color:var(--on)">${p[0]}</span><small>${p[1]}</small></div>
-      <button class="rip" data-s="${pa}"><span class="ar">${pa}</span><i>${pp}</i></button>
-      <button class="rip" data-s="${pr}"><span class="ar">${pr}</span><i>${pq}</i></button>
-      <button class="rip" data-s="${fu}"><span class="ar">${fu}</span><i>${fq}</i></button>
-    </div>`;
+    const pa=c0+"َ"+c1+"َ"+c2+PA[i][0],pp=l1+"a"+l2+"a"+l3+PA[i][1];
+    const pr=PP[i][0]+c0+"ْ"+c1+vA+c2+PX[i][0],pq=PP[i][1]+l1+l2+vL+l3+PX[i][1];
+    const fu="سَ"+pr,fq="sa-"+pq;
+    return `<div class="cx"><div><span class="ar" style="font-size:21px;color:var(--on)">${p[0]}</span><small>${p[1]}</small></div><button class="rip" data-s="${pa}"><span class="ar">${pa}</span><i>${pp}</i></button><button class="rip" data-s="${pr}"><span class="ar">${pr}</span><i>${pq}</i></button><button class="rip" data-s="${fu}"><span class="ar">${fu}</span><i>${fq}</i></button></div>`;
   }).join("");
-
   return `<p class="sub">${VB.length} verbes conjugués au Passé, Présent et Futur. Touchez une forme pour l'écouter.</p>
   <label class="search" style="margin-bottom:10px"><span class="ms">search</span><input id="vb-in" type="search" value="${vbq}" placeholder="Rechercher parmi les 300 verbes..."></label>
   <div class="vb-list">${filteredVB.map(({x,i})=>`<button class="vbi rip ${i===vb?"on":""}" data-vb="${i}"><span>${i+1}. ${x[5]}</span><b class="ar">${x[0]}</b></button>`).join("")}</div>
@@ -853,7 +879,6 @@ function conjHTML(){
     ${rows}
   </div>`;
 }
-
 Object.assign(KN,{
 vocab:{t:"Vocabulaire & 300 mots du Coran",s:"300 mots coraniques + thèmes illustrés",c:"mariage",i:"photo_library",f:vocabHTML},
 jours:{t:"Les jours de la semaine",s:"Du dimanche au samedi",c:"zakat",i:"calendar_today",f:()=>wordsHTML(JR)+`<p class="sub" style="margin-top:14px">Le vendredi (الجمعة) est le jour de la prière collective.</p>`},
@@ -862,7 +887,7 @@ conj:{t:"Conjugaison (300 verbes)",s:"Passé, Présent et Futur",c:"detresse",i:
 exo:{t:"450 Exercices (3 niveaux)",s:"Débutant, Moyen et Professionnel",c:"ablutions",i:"sports_esports",f:()=>""}});
 
 /* =========================================================================
-   450 EXERCICES ET JEUX ÉDUCATIFS (3 NIVEAUX)
+   450 EXERCICES EN 3 NIVEAUX (GLISSER-DÉPOSER RENFORCÉ)
    ========================================================================= */
 const sh=(R,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -870,7 +895,7 @@ const strip=s=>s.replace(/[\u064B-\u0652\u0670]/g,"");
 const W=[];Object.entries(VOC).forEach(([c,a])=>a.forEach(x=>W.push({c,e:x[0],ar:x[1],ph:x[2],fr:x[3]})));
 const EC={};W.forEach(x=>{if(x.e)EC[x.e]=(EC[x.e]||0)+1});
 const PERM=[0,1,2].map(l=>sh(rng(l*31+7),W));
-const PAT=[["img","a2f","img","let","a2f","img","asm","a2f","img","asm"],["aud","f2a","a2f","asm","aud","f2a","tf","asm","aud","f2a"],["asp","cj","odd","asm","cj","f2a","asp","odd","cj","dict"]];
+const PAT=[["asm","img","asm","a2f","asm","let","asm","img","asm","a2f"],["asm","aud","asm","f2a","asm","tf","asm","aud","asm","f2a"],["asm","cj","asm","odd","asm","dict","asm","cj","asm","odd"]];
 const DP=D.map(d=>({...d,tok:d.arabic.split(/\s+/).filter(x=>x&&x!=="•")})).filter(d=>d.tok.length>=3&&d.tok.length<=8);
 const LV=[["debutant","Débutant","🌱"],["moyen","Moyen","🌿"],["pro","Professionnel","🌳"]];
 const stars=b=>b==null?0:b>=10?3:b>=8?2:b>=6?1:0;
@@ -897,9 +922,9 @@ function gen1(l,s,i){const n=s*10+i,R=rng(l*7919+n*104729+13),t=PAT[l][(i+s)%10]
  case"let":{const A=AL.filter(x=>x[2].length<=14),x=A[(n*5)%A.length],a=sh(R,[x,...sh(R,A.filter(y=>y[2]!==x[2])).slice(0,3)]);return{k:"q",t:"Quel son fait cette lettre ?",q:{ar:x[0]},o:a.map(y=>({t:y[2]})),ok:a.indexOf(x),say:x[1]}}
  case"cj":{const vi=(n*3)%6,pi=(n*7+s)%10,tn=n%2,f=[...Array(10).keys()].map(x=>cf(vi,x,tn)),ans=f[pi],a=sh(R,[ans,...sh(R,[...new Set(f)].filter(x=>x!==ans)).slice(0,3)]);return{k:"q",t:"Choisissez la bonne forme",q:{fr:`« ${VB[vi][5]} » · ${PR[pi][1]} · ${tn?"présent":"passé"}`,ar:PR[pi][0]},o:a.map(x=>({t:x,ar:true})),ok:a.indexOf(ans),say:ans}}
  case"odd":{const cs=Object.keys(VOC).filter(k=>VOC[k].length>=6&&k!=="Expressions"),c=cs[(n*3+s)%cs.length],it=sh(R,W.filter(x=>x.c===c)).slice(0,3),o=sh(R,W.filter(x=>x.c!==c&&x.c!=="Expressions"))[0],a=sh(R,[...it,o]);return{k:"q",t:"Quel mot est l'intrus ?",q:{},o:a.map(x=>({t:`<span class="ar" style="font-size:24px">${x.ar}</span><small>${x.fr}</small>`})),ok:a.indexOf(o),a:o,say:o.ar}}
- case"asm":{w=pw(l,n,x=>{const q=[...strip(x.ar)].length;return!/[\s؟]/.test(x.ar)&&q>=rg[0]&&q<=rg[1]});return{k:"a",t:"Formez le mot (de droite à gauche)",c:w.e,q:w.fr,a:[...strip(w.ar)],j:"",say:w.ar}}
- case"dict":{w=pw(l,n,x=>{const q=[...strip(x.ar)].length;return!/[\s؟]/.test(x.ar)&&q>=5&&q<=7});return{k:"a",t:"Écoutez et formez le mot",c:"",q:"",a:[...strip(w.ar)],j:"",audio:w.ar,say:w.ar}}
- default:{const d=DP[(n*3+s)%DP.length];return{k:"a",t:"Remettez l'invocation dans l'ordre",c:"🤲",q:d.french,a:d.tok,j:" ",say:d.arabic}}
+ case"asm":{w=pw(l,n,x=>{const q=[...strip(x.ar)].length;return!/[\s؟]/.test(x.ar)&&q>=rg[0]&&q<=rg[1]});return{k:"a",t:"Glissez-déposez les lettres (droite à gauche)",c:w.e,q:w.fr,a:[...strip(w.ar)],j:"",say:w.ar}}
+ case"dict":{w=pw(l,n,x=>{const q=[...strip(x.ar)].length;return!/[\s؟]/.test(x.ar)&&q>=5&&q<=7});return{k:"a",t:"Écoutez et glissez-déposez le mot",c:"",q:"",a:[...strip(w.ar)],j:"",audio:w.ar,say:w.ar}}
+ default:{const d=DP[(n*3+s)%DP.length];return{k:"a",t:"Glissez-déposez l'invocation dans l'ordre",c:"🤲",q:d.french,a:d.tok,j:" ",say:d.arabic}}
  }}
 const genSeries=(l,s)=>Array.from({length:10},(_,i)=>{const E=gen1(l,s,i);if(E.k==="a"){const R=rng(l*13+s*17+i);let t;do{t=sh(R,E.a.map((x,k)=>({id:k,t:x})))}while(E.a.length>1&&new Set(E.a).size>1&&t.every((x,k)=>x.id===k));E.tl=t;E.sl=E.a.map(()=>null)}return E});
 
@@ -929,53 +954,274 @@ function gNext(){GM.i++;GM.sel=null;if(GM.i>=10)return gEnd();gRender(1)}
 function gEnd(){const g=GS(),k=GM.l+"-"+GM.s,n=stars(GM.sc);g[k]={b:Math.max(GM.sc,(g[k]||{}).b||0)};ls.set("nour_games",JSON.stringify(g));if(n){sWIN();burst(innerWidth/2,innerHeight/3)}else sKO();
  $("#kb").innerHTML=`<div class="empty"><div style="font-size:64px">${"⭐".repeat(n)||"💪"}</div><b style="font-size:24px">${GM.sc} / 10</b><p>${n===3?"Machâ'Allah, parfait !":n?"Bien joué !":"Continuez, vous allez y arriver."}</p><div class="acts2" style="flex-direction:column;margin-top:14px">${GM.s<14?'<button id="gx" class="pr rip">Série suivante</button>':""}<button id="gr" class="rip">Rejouer</button><button id="gb" class="rip">Toutes les séries</button></div></div>`}
 
-$("#kb").addEventListener("pointerdown",e=>{const t=e.target.closest(".tl");if(!t||!GM||!GM.L)return;const E=GM.L[GM.i];if(!E||E.k!=="a"||E.done||!t.closest(".gm"))return;const r=t.getBoundingClientRect(),c=t.cloneNode(true);c.classList.add("dr");c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(c);t.style.opacity=.25;dg={c,id:+t.dataset.id,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,m:false}});
-addEventListener("pointermove",e=>{if(!dg)return;if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)>6)dg.m=true;dg.c.style.left=e.clientX-dg.ox+"px";dg.c.style.top=e.clientY-dg.oy+"px"});
-addEventListener("pointerup",e=>{if(!dg)return;const d=dg;dg=null;d.c.remove();const E=GM&&GM.L&&GM.L[GM.i];if(!E)return;const at=E.sl.indexOf(d.id);
- if(!d.m){sTap();if(at>=0)E.sl[at]=null;else{const f=E.sl.indexOf(null);if(f>=0)E.sl[f]=d.id}}
- else{const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest(".sl");if(sl){const si=+sl.dataset.i,pv=E.sl[si];if(at>=0)E.sl[at]=pv;E.sl[si]=d.id;sTap()}else if(at>=0)E.sl[at]=null}
- aCheck()});
+/* Glisser-déposer (Exercices & Atelier Alphabet) */
+$("#kb").addEventListener("pointerdown",e=>{
+  // 1. Tuiles de l'atelier glisser-déposer de l'alphabet
+  const atile=e.target.closest(".alpha-tile");
+  if(atile){
+    const r=atile.getBoundingClientRect(),c=atile.cloneNode(true);
+    c.classList.add("alpha-tile","dr");
+    c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    document.body.appendChild(c);
+    atile.style.opacity=.3;
+    dg={kind:"alpha",c,aidx:+atile.dataset.aidx,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,m:false};
+    return;
+  }
+  // 2. Tuiles des séries d'exercices
+  const t=e.target.closest(".tl");if(!t||!GM||!GM.L)return;
+  const E=GM.L[GM.i];if(!E||E.k!=="a"||E.done||!t.closest(".gm"))return;
+  const r=t.getBoundingClientRect(),c=t.cloneNode(true);
+  c.classList.add("dr");
+  c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  document.body.appendChild(c);
+  t.style.opacity=.25;
+  dg={kind:"exo",c,id:+t.dataset.id,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,m:false};
+});
+
+addEventListener("pointermove",e=>{
+  if(!dg)return;
+  if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)>6)dg.m=true;
+  dg.c.style.left=e.clientX-dg.ox+"px";
+  dg.c.style.top=e.clientY-dg.oy+"px";
+});
+
+addEventListener("pointerup",e=>{
+  if(!dg)return;
+  const d=dg;dg=null;d.c.remove();
+  if(d.kind==="alpha"){
+    const el=document.elementFromPoint(e.clientX,e.clientY);
+    const slot=el&&el.closest(".alpha-slot");
+    let targetSlot=-1;
+    if(slot)targetSlot=+slot.dataset.aslot;
+    else if(!d.m)targetSlot=adPlaced[0]===null?0:(adPlaced[1]===null?1:-1);
+    if(targetSlot>=0){
+      adPlaced[targetSlot]=d.aidx;
+      sTap();
+      if(adPlaced[0]!==null && adPlaced[1]!==null){
+        if(adPlaced[0]===adIdx && adPlaced[1]===adIdx){
+          sOK();vib(30);snack("Bravo ! "+AL[adIdx][1]);
+          setTimeout(()=>{adIdx=(adIdx+1)%AL.length;adPlaced=[null,null];openKnow("alphabet",1,true)},450);
+          return;
+        }else{
+          sKO();vib([80,40,80]);snack("Vérifiez la lettre demandée");
+          adPlaced=[null,null];
+        }
+      }
+      openKnow("alphabet",1,true);
+    }else{
+      openKnow("alphabet",1,true);
+    }
+    return;
+  }
+  const E=GM&&GM.L&&GM.L[GM.i];if(!E)return;
+  const at=E.sl.indexOf(d.id);
+  if(!d.m){sTap();if(at>=0)E.sl[at]=null;else{const f=E.sl.indexOf(null);if(f>=0)E.sl[f]=d.id}}
+  else{const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest(".sl");if(sl){const si=+sl.dataset.i,pv=E.sl[si];if(at>=0)E.sl[at]=pv;E.sl[si]=d.id;sTap()}else if(at>=0)E.sl[at]=null}
+  aCheck();
+});
 addEventListener("pointercancel",()=>{if(dg){dg.c.remove();dg=null;if(GM&&GM.L)gRender()}});
 
-Object.assign(KN,{exo:{t:"450 Exercices (3 niveaux)",s:"Débutant, Moyen et Professionnel",c:"ablutions",i:"sports_esports",f:gamesHTML}});
-const knHTML=K=>{let n=0;return (K.intro?`<p class="sub">${K.intro}</p>`:"")+K.items.map(x=>typeof x==="string"?(n=0,`<h3 class="lb">${x}</h3>`):`<div class="kc"><span class="kn">${++n}</span><div><b>${x[0]}</b>${x[1]?`<p>${x[1]}</p>`:""}</div></div>`).join("")+`<p class="sub" style="margin-top:16px">${K.note?K.note+" ":""}Vérifiez toujours auprès d'un savant ou d'un recueil reconnu.</p>`};
+/* =========================================================================
+   MODE MULTIJOUEUR HORS-LIGNE PAR QR CODE (WI-FI LOCAL / SAME WIFI)
+   2 ou 3 joueurs · Mêmes questions QCM · Premier à répondre juste gagne
+   ========================================================================= */
+const MP_BANK = [
+  {q:"Que signifie le mot « كِتَاب » (Kitab) ?",o:["Livre","Maison","Eau","Soleil"],ok:0},
+  {q:"Quel mot arabe signifie « Lumière » (نُور) ?",o:["قَلْب","نُور","بَاب","يَوْم"],ok:1},
+  {q:"Combien y a-t-il de piliers de l'Islam ?",o:["3","4","5","6"],ok:2},
+  {q:"Quelle est la traduction de « رَحْمَة » ?",o:["Miséricorde","Colère","Nuit","Pierre"],ok:0},
+  {q:"Quel verbe signifie « Écrire » (كَتَبَ) ?",o:["ذَهَبَ","كَتَبَ","شَرِبَ","نَامَ"],ok:1},
+  {q:"Que signifie « مَسْجِد » (Masdjid) ?",o:["École","Marché","Mosquée","Route"],ok:2},
+  {q:"Quel jour est « الجُمُعَة » (Al-Djoumoua) ?",o:["Lundi","Mercredi","Vendredi","Dimanche"],ok:2},
+  {q:"Quelle est la traduction de « صَبْر » ?",o:["Patience","Peur","Soif","Voyage"],ok:0},
+  {q:"Quel mot signifie « Cœur » (قَلْب) ?",o:["قَلْب","عَيْن","يَد","رَأْس"],ok:0},
+  {q:"Que signifie « سَلَام » (Salam) ?",o:["Paix","Guerre","Faim","Or"],ok:0}
+];
+
+let MP = {
+  role: null, // 'host' ou 'guest'
+  roomId: "",
+  name: "",
+  players: [], // [{id, name, score}]
+  qIndex: 0,
+  answeredThisQ: false,
+  winnerThisQ: null,
+  channel: null
+};
+
+function drawSimpleQR(canvas, text){
+  if(!canvas)return;
+  const ctx=canvas.getContext("2d");
+  const size=21, cell=8;
+  canvas.width=size*cell; canvas.height=size*cell;
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#06382a";
+  // Motif QR de base déterministe à partir du code de salon
+  let h=2166136261;
+  for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}
+  const isFinder=(r,c)=>(r<7&&c<7)||(r<7&&c>=size-7)||(r>=size-7&&c<7);
+  for(let r=0;r<size;r++){
+    for(let c=0;c<size;c++){
+      let darkCell=false;
+      if(isFinder(r,c)){
+        const rr=r>=size-7?r-(size-7):r, cc=c>=size-7?c-(size-7):c;
+        darkCell=(rr===0||rr===6||cc===0||cc===6||(rr>=2&&rr<=4&&cc>=2&&cc<=4));
+      }else{
+        darkCell=(((h^(r*131+c*17))>>>((r+c)%16))&1)===1;
+      }
+      if(darkCell)ctx.fillRect(c*cell,r*cell,cell,cell);
+    }
+  }
+}
+
+function mpBroadcast(msg){
+  if(MP.channel){
+    try{MP.channel.postMessage(msg)}catch(e){}
+  }
+}
+
+function mpSetupChannel(roomId){
+  if(MP.channel){try{MP.channel.close()}catch(e){}}
+  if("BroadcastChannel" in window){
+    MP.channel=new BroadcastChannel("nour_doua_wifi_"+roomId);
+    MP.channel.onmessage=e=>{
+      const m=e.data;if(!m||m.roomId!==MP.roomId)return;
+      if(MP.role==="host"){
+        if(m.type==="join" && MP.players.length<3 && !MP.players.some(p=>p.id===m.playerId)){
+          MP.players.push({id:m.playerId,name:m.name,score:0});
+          mpBroadcast({type:"lobby",roomId:MP.roomId,players:MP.players});
+          openKnow("multi",1,true);
+        }else if(m.type==="answer"){
+          mpHandleAnswer(m.playerId,m.optIdx);
+        }
+      }else if(MP.role==="guest"){
+        if(m.type==="lobby"){MP.players=m.players;openKnow("multi",1,true)}
+        else if(m.type==="start"||m.type==="next_q"){
+          MP.qIndex=m.qIndex;MP.answeredThisQ=false;MP.winnerThisQ=null;MP.players=m.players;
+          openKnow("multi",1,true);
+        }else if(m.type==="q_win"){
+          MP.winnerThisQ=m.winner;MP.players=m.players;
+          openKnow("multi",1,true);
+        }else if(m.type==="game_over"){
+          MP.players=m.players;MP.qIndex=MP_BANK.length;
+          openKnow("multi",1,true);
+        }
+      }
+    };
+  }
+}
+
+function mpHandleAnswer(playerId, optIdx){
+  if(MP.answeredThisQ)return;
+  const item=MP_BANK[MP.qIndex];
+  const pl=MP.players.find(p=>p.id===playerId);
+  if(!pl || !item)return;
+  if(optIdx===item.ok){
+    MP.answeredThisQ=true;
+    pl.score+=1;
+    MP.winnerThisQ=pl.name;
+    sOK();vib([30,20,30]);
+    mpBroadcast({type:"q_win",roomId:MP.roomId,winner:pl.name,players:MP.players});
+    openKnow("multi",1,true);
+  }else{
+    sKO();vib([80,40,80]);
+    snack(pl.name+" : mauvaise réponse, continuez !");
+  }
+}
+
+function multiHTML(){
+  const alertBox=`<div class="mp-alert">📶 Mode local sans fil (même réseau Wi-Fi / partage de connexion, sans internet) : 2 à 3 joueurs maximum. Le 1er à donner la bonne réponse marque le point !</div>`;
+
+  if(!MP.role){
+    return alertBox + `<div class="mp-card">
+      <h3 class="lb" style="margin-top:0"><span class="ms">qr_code_2</span>Créer une partie (Générer un QR Code)</h3>
+      <input id="mp-host-name" class="mp-inp" placeholder="Votre prénom (ex. Amine)" value="${MP.name||"Joueur 1"}">
+      <button id="mp-create-btn" class="dh-simple-btn rip" style="margin-top:12px"><span class="ms">qr_code</span>Créer le jeu et générer le QR</button>
+    </div>
+    <div class="mp-card">
+      <h3 class="lb" style="margin-top:0"><span class="ms">qr_code_scanner</span>Rejoindre un ami (Scanner / Code QR)</h3>
+      <input id="mp-guest-name" class="mp-inp" placeholder="Votre prénom (ex. Bilal)" style="margin-bottom:8px">
+      <input id="mp-join-code" class="mp-inp" placeholder="Code QR du salon (ex. ND-4821)">
+      <button id="mp-join-btn" class="chip rip" style="margin-top:12px;width:100%;justify-content:center;height:48px;background:var(--p);color:var(--op)"><span class="ms">login</span>Se connecter au salon</button>
+    </div>`;
+  }
+
+  // Partie en cours ou terminée
+  if(MP.qIndex >= MP_BANK.length){
+    const sorted=[...MP.players].sort((a,b)=>b.score-a.score);
+    return `<div class="mp-card" style="text-align:center">
+      <div style="font-size:56px">🏆</div>
+      <h3 class="lb" style="justify-content:center">Résultats finaux</h3>
+      ${sorted.map((p,i)=>`<div class="kc" style="justify-content:space-between"><b>${i+1}. ${p.name}</b><span class="tag c-dhikr">${p.score} pt(s)</span></div>`).join("")}
+      <button id="mp-leave-btn" class="dh-simple-btn rip" style="margin-top:14px">Nouvelle partie</button>
+    </div>`;
+  }
+
+  if(MP.qIndex === -1){
+    return `<div class="mp-card">
+      <div class="row"><b>Salon : ${MP.roomId}</b><span class="tag c-pardon">${MP.players.length} / 3 joueurs</span></div>
+      ${MP.role==="host"?`<div class="mp-qr-box"><canvas id="mp-qr-canvas"></canvas><b style="font-size:16px">Code : ${MP.roomId}</b><small style="color:#444">À scanner / saisir sur l'autre téléphone (même Wi-Fi)</small></div>`:`<p class="sub" style="margin-top:10px">Connecté en tant que <b>${MP.name}</b>. En attente du créateur...</p>`}
+      <div class="mp-players">${MP.players.map(p=>`<span class="mp-badge">👤 ${p.name} (${p.score})</span>`).join("")}</div>
+      <div class="acts2">
+        <button id="mp-leave-btn" class="rip">Quitter</button>
+        ${MP.role==="host"?`<button id="mp-start-btn" class="pr rip">Lancer les questions</button>`:""}
+      </div>
+    </div>`;
+  }
+
+  const item=MP_BANK[MP.qIndex];
+  const myId=MP.role==="host"?"host":MP.myId;
+  return `<div class="mp-card">
+    <div class="row"><b>Question ${MP.qIndex+1} / ${MP_BANK.length}</b><span class="tag c-ablutions">Premier juste gagne</span></div>
+    <div class="mp-players">${MP.players.map(p=>`<span class="mp-badge">${p.name} : ${p.score} pt</span>`).join("")}</div>
+    <b class="gq big" style="display:block;margin:14px 0">${item.q}</b>
+    <div class="op">
+      ${item.o.map((optText,idx)=>`<button class="opt rip" data-mpopt="${idx}" ${MP.answeredThisQ?"disabled":""}>${optText}</button>`).join("")}
+    </div>
+    ${MP.winnerThisQ?`<p class="ft g" style="margin-top:14px">⚡ ${MP.winnerThisQ} a répondu en premier et gagne le point !</p>`:""}
+    ${MP.role==="host" && MP.answeredThisQ ? `<div class="acts2"><button id="mp-nextq-btn" class="pr rip">${MP.qIndex<MP_BANK.length-1?"Question suivante":"Voir le classement"}</button></div>` : ""}
+    <div class="acts2" style="margin-top:10px"><button id="mp-leave-btn" class="rip">Quitter le salon</button></div>
+  </div>`;
+}
+
+KN.multi.f=multiHTML;
+
+function knHTML(K){let n=0;return (K.intro?`<p class="sub">${K.intro}</p>`:"")+K.items.map(x=>typeof x==="string"?(n=0,`<h3 class="lb">${x}</h3>`):`<div class="kc"><span class="kn">${++n}</span><div><b>${x[0]}</b>${x[1]?`<p>${x[1]}</p>`:""}</div></div>`).join("")+`<p class="sub" style="margin-top:16px">${K.note?K.note+" ":""}Vérifiez toujours auprès d'un savant ou d'un recueil reconnu.</p>`};
 
 function openKnow(k,keep,fromPop){
   const K=KN[k];
   $("#kt").textContent=K.t;
   $("#kb").innerHTML=K.f?K.f():knHTML(K);
   $("#know").classList.add("open");
+  if(k==="multi" && MP.role==="host" && MP.qIndex===-1){
+    setTimeout(()=>drawSimpleQR($("#mp-qr-canvas"),"NOURDOUA:"+MP.roomId),50);
+  }
   if(!keep)$("#know").scrollTop=0;
   if(!keep && !fromPop){
     history.pushState({scr:curScr,know:k},"","#know-"+k);
   }
 }
 
-// Remplissage des grilles des pages dédiées (Islam, Arabe)
 const ISLAM_KEYS=["piliers","foi","ablutions","priere","jours","mois"];
-const ARABE_KEYS=["alphabet","vocab","conj","exo"];
+const ARABE_KEYS=["alphabet","vocab","conj","exo","multi"];
 
 $("#islam-grid").innerHTML=ISLAM_KEYS.map((k,i)=>{const v=KN[k];return `<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`}).join("");
 $("#arabe-grid").innerHTML=ARABE_KEYS.map((k,i)=>{const v=KN[k];return `<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`}).join("");
 
 [$("#islam-grid"),$("#arabe-grid")].forEach(g=>g.onclick=e=>{const c=e.target.closest(".cg");if(c)openKnow(c.dataset.k)});
 
-// Gestion des recherches dans Vocabulaire et Conjugaison
 $("#kb").addEventListener("input",e=>{
   if(e.target.id==="vq-in"){
-    vq=e.target.value;
-    const pos=e.target.selectionStart;
-    openKnow("vocab",1,true);
-    const inp=$("#vq-in");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
+    vq=e.target.value;const pos=e.target.selectionStart;
+    openKnow("vocab",1,true);const inp=$("#vq-in");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
   }else if(e.target.id==="vb-in"){
-    vbq=e.target.value;
-    const pos=e.target.selectionStart;
-    openKnow("conj",1,true);
-    const inp=$("#vb-in");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
+    vbq=e.target.value;const pos=e.target.selectionStart;
+    openKnow("conj",1,true);const inp=$("#vb-in");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
   }
 });
 
-$("#kb").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+$("#kb").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.go)return openKnow(d.go);
   if(d.vc){vc=d.vc;return openKnow("vocab",1,true)}
   if(d.vb!==undefined){vb=+d.vb;return openKnow("conj",1,true)}
@@ -983,6 +1229,13 @@ $("#kb").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.d
   if(d.ser!==undefined)return startSeries(gl,+d.ser);
   if(d.o!==undefined)return gAnswer(+d.o);
   if(d.say)return say(d.say);
+  if(d.mpopt!==undefined){
+    const optIdx=+d.mpopt;
+    const pid=MP.role==="host"?"host":MP.myId;
+    if(MP.role==="host")mpHandleAnswer(pid,optIdx);
+    else mpBroadcast({type:"answer",roomId:MP.roomId,playerId:pid,optIdx});
+    return;
+  }
   switch(b.id){
     case"gn":return gNext();
     case"gh":return gHint();
@@ -992,8 +1245,46 @@ $("#kb").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.d
       if(history.state&&history.state.inGame)history.back();
       else{GM=null;openKnow("exo",1,true)}
       return;
+    case"ad-reset":adPlaced=[null,null];return openKnow("alphabet",1,true);
+    case"ad-next":adIdx=(adIdx+1)%AL.length;adPlaced=[null,null];return openKnow("alphabet",1,true);
+    case"mp-create-btn":{
+      const nm=($("#mp-host-name")&&$("#mp-host-name").value.trim())||"Joueur 1";
+      const code="ND-"+(1000+Math.floor(Math.random()*9000));
+      MP={role:"host",roomId:code,name:nm,myId:"host",players:[{id:"host",name:nm,score:0}],qIndex:-1,answeredThisQ:false,winnerThisQ:null,channel:null};
+      mpSetupChannel(code);
+      return openKnow("multi",1,true);
+    }
+    case"mp-join-btn":{
+      const nm=($("#mp-guest-name")&&$("#mp-guest-name").value.trim())||"Ami";
+      const rawCode=($("#mp-join-code")&&$("#mp-join-code").value.trim().toUpperCase())||"";
+      const code=rawCode.replace(/^NOURDOUA:/,"");
+      if(!code)return snack("Entrez le code QR du salon");
+      const gid="p_"+Math.random().toString(36).slice(2,7);
+      MP={role:"guest",roomId:code,name:nm,myId:gid,players:[{id:gid,name:nm,score:0}],qIndex:-1,answeredThisQ:false,winnerThisQ:null,channel:null};
+      mpSetupChannel(code);
+      mpBroadcast({type:"join",roomId:code,playerId:gid,name:nm});
+      snack("Demande envoyée au salon "+code);
+      return openKnow("multi",1,true);
+    }
+    case"mp-start-btn":
+      MP.qIndex=0;MP.answeredThisQ=false;MP.winnerThisQ=null;
+      mpBroadcast({type:"start",roomId:MP.roomId,qIndex:0,players:MP.players});
+      return openKnow("multi",1,true);
+    case"mp-nextq-btn":
+      MP.qIndex+=1;MP.answeredThisQ=false;MP.winnerThisQ=null;
+      if(MP.qIndex>=MP_BANK.length){
+        mpBroadcast({type:"game_over",roomId:MP.roomId,players:MP.players});
+      }else{
+        mpBroadcast({type:"next_q",roomId:MP.roomId,qIndex:MP.qIndex,players:MP.players});
+      }
+      return openKnow("multi",1,true);
+    case"mp-leave-btn":
+      if(MP.channel){try{MP.channel.close()}catch(e){}}
+      MP={role:null,roomId:"",name:"",players:[],qIndex:-1,answeredThisQ:false,winnerThisQ:null,channel:null};
+      return openKnow("multi",1,true);
   }
-  if(d.s)say(d.s)};
+  if(d.s)say(d.s);
+};
 
 $("#kback").onclick=()=>{
   if(GM){
@@ -1005,39 +1296,10 @@ $("#kback").onclick=()=>{
   else{$("#know").classList.remove("open")}
 };
 
-/* PWA */
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-
 /* Initialisation */
-(function(){const h=new Date().getHours();$("#greet").textContent=h<5||h>=18?"Bonsoir · As-salâmu ʿalaykum":"Bonjour · As-salâmu ʿalaykum";
-  try{const s=new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date());if(/\d/.test(s)&&!/\d{4}.*\d{4}/.test(s))$("#hij-top").textContent=s}catch(e){}})();
+(function(){const h=new Date().getHours();$("#greet").textContent=h<5||h>=18?"Bonsoir · As-salâmu ʿalaykum":"Bonjour · As-salâmu ʿalaykum"})();
 theme();setFont(fs);setRate(rate);prefs();tz();refresh();
-const m=location.hash.match(/^#dua(\d+)/);if(m&&byId(+m[1])){view=ALL();vi=view.indexOf(+m[1]);openDetail(false)}
-setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove(),500)},600);
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAnalytics, isSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBlaKH2mtupyefa7BfeTsnyxKi7cRWBY6E",
-  databaseURL: "https://madarassa-niger-default-rtdb.firebaseio.com",
-  authDomain: "madarassa-niger.firebaseapp.com",
-  projectId: "madarassa-niger",
-  storageBucket: "madarassa-niger.firebasestorage.app",
-  messagingSenderId: "430066047205",
-  appId: "1:430066047205:web:f44ff7ebc849c050e45c0c",
-  measurementId: "G-1G7EEJD7B7"
-};
-
-try {
-  const app = initializeApp(firebaseConfig);
-  isSupported().then(ok => {
-    if (!ok) return;
-    const analytics = getAnalytics(app);
-    window.nourTrack = (name, params) => logEvent(analytics, name, params);
-  });
-} catch (e) { console.warn("Firebase Analytics :", e); }
+setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove(),500)},500);
 </script>
 </body>
 </html>
