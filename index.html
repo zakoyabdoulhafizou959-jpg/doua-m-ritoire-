@@ -7,6 +7,7 @@
 window.__e=[];
 function __show(){if(!document.body)return;var b=document.getElementById("errbox");if(!b){b=document.createElement("div");b.id="errbox";b.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:9999;background:#b3261e;color:#fff;font:13px/1.4 monospace;padding:10px;border-radius:10px;white-space:pre-wrap";document.body.appendChild(b)}b.textContent="Erreur : "+__e.join("\n");var s=document.getElementById("splash");if(s)s.remove()}
 addEventListener("error",function(e){__e.push((e.message||"erreur")+" ("+String(e.filename||"").split("/").pop()+":"+e.lineno+")");__show()});
+addEventListener("unhandledrejection",function(e){var r=e&&e.reason;__e.push((r&&r.message)||String(r||"promesse rejetée"));__show()});
 addEventListener("DOMContentLoaded",function(){setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove();if(__e.length)__show()},3000)});
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -37,6 +38,7 @@ input{cursor:text;outline:0;font-weight:700}
 
 .scr{display:none;max-width:640px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(118px + env(safe-area-inset-bottom))}
 .scr.on{display:block;animation:up .32s cubic-bezier(.2,0,0,1)}
+#s-home.on{min-height:calc(100dvh - 110px);display:flex;flex-direction:column;justify-content:center}
 .top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .top .sp{flex:1}
 .logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#06382a,#1f9d6e);color:#f2d98a;display:grid;place-items:center;margin-right:6px;box-shadow:var(--sh)}
@@ -46,21 +48,18 @@ input{cursor:text;outline:0;font-weight:700}
 .ib{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--on);flex:none}
 h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .sub{color:var(--ov);font-size:15.5px;font-weight:700;margin-bottom:14px}
-.sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 12px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 12px}
 .sec h3{font:900 20px Roboto}
 .sec button{color:var(--p);font:700 15px Roboto}
 
-/* Centrage vertical confortable des 4 cartes d'accueil */
-.home-wrap{min-height:calc(100dvh - 170px);display:flex;flex-direction:column;justify-content:center;gap:8px}
-
-/* 4 Cartes principales pastel */
-.main4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
-.mcard{text-align:left;border-radius:26px;padding:18px 16px;box-shadow:var(--sh);border:1.5px solid transparent;display:flex;flex-direction:column;gap:8px;min-height:172px;transition:transform .16s cubic-bezier(.2,0,0,1),box-shadow .2s;animation:up .4s both;animation-delay:calc(var(--i)*60ms)}
+/* 4 Cartes principales pastel (Vert émeraude, Bleu doux, Violet, Beige doré) */
+.main4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.mcard{text-align:left;border-radius:26px;padding:18px 16px;box-shadow:var(--sh);border:1.5px solid transparent;display:flex;flex-direction:column;gap:8px;min-height:168px;transition:transform .16s cubic-bezier(.2,0,0,1),box-shadow .2s;animation:up .4s both;animation-delay:calc(var(--i)*60ms)}
 .mcard:active{transform:scale(.96)}
 .mcard .mi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;box-shadow:0 4px 12px #0001}
 .mcard .mi .ms{font-size:28px}
 .mcard b{font:900 18px/1.25 Roboto;margin-top:4px}
-.mcard small{font:700 13.5px/1.35 Roboto;opacity:.9}
+.mcard small{font:700 13.5px/1.35 Roboto;opacity:.88}
 
 .mc-emerald{background:#e4f6ee;border-color:#bce6d3;color:#08422f}
 .mc-emerald .mi{background:#157a57;color:#fff}
@@ -80,6 +79,12 @@ h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .dark .mc-gold{background:#292110;border-color:#4f3f1d;color:#f5e1b0}
 .dark .mc-gold .mi{background:#cfa036;color:#241902}
 
+/* Carte compacte Invocation du jour */
+.dh-compact{margin-top:18px;background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;padding:16px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dh-compact .pill{background:var(--pc);color:var(--opc);font-weight:900}
+.dh-btn{height:46px;padding:0 18px;border-radius:23px;background:linear-gradient(135deg,var(--p),var(--e));color:var(--op);font:900 14.5px Roboto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* Grille secondaire */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cg{text-align:left;background:var(--sf);border-radius:22px;padding:16px 14px;box-shadow:var(--sh);border:1.5px solid var(--ol);display:flex;flex-direction:column;gap:4px;animation:up .35s both;animation-delay:calc(var(--i)*40ms);transition:transform .15s}
 .cg:active{transform:scale(.97)}
@@ -90,12 +95,14 @@ h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .dark .ci{background:hsl(var(--h) 35% 20%);color:hsl(var(--h) 70% 78%)}
 .c-ablutions{--h:205}.c-zakat{--h:270}.c-pardon{--h:150}.c-tombe{--h:235}.c-mariage{--h:335}.c-protection{--h:172}.c-detresse{--h:6}.c-dhikr{--h:45}
 
+/* Recherche & filtres */
 .search{display:flex;align-items:center;gap:10px;background:var(--sf);border:1.5px solid var(--ol);border-radius:28px;height:56px;padding:0 8px 0 18px;color:var(--ov);box-shadow:var(--sh)}
 .search input{flex:1;min-width:0;font-size:16px;color:var(--on)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;margin:0 -16px;scrollbar-width:none}
 .chip{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1.5px solid var(--ol);font:700 14.5px Roboto;color:var(--on);background:var(--sf);display:flex;align-items:center;gap:6px;transition:background .2s}
 .chip.on{background:var(--p);color:var(--op);border-color:transparent}
 
+/* Cartes d'invocations */
 .card{background:var(--sf);border-radius:24px;padding:18px 16px 16px;margin-bottom:12px;cursor:pointer;box-shadow:var(--sh);border:1.5px solid var(--ol);transition:transform .15s;animation:up .35s both;animation-delay:calc(var(--i)*35ms)}
 .card:active{transform:scale(.985)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -106,9 +113,10 @@ h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .card p.ph{font-style:italic;color:var(--p);font-size:17px;font-weight:700;margin-bottom:6px}
 .fav{color:var(--ov)}.fav.on{color:var(--r)}.fav.pop .ms{animation:pop .45s}
 @keyframes pop{40%{transform:scale(1.5)}}
-.empty{text-align:center;color:var(--ov);padding:48px 20px;font-weight:700;font-size:16px}
+.empty{text-align:center;color:var(--ov);padding:44px 20px;font-weight:700;font-size:16px}
 .empty .ms{font-size:60px;color:var(--ol);display:block;margin-bottom:8px}
 
+/* Barre de navigation inférieure (4 onglets) */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(94vw,540px);z-index:20;display:flex;gap:4px;padding:8px;border-radius:34px;background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(18px);box-shadow:0 12px 36px #0004;border:1.5px solid var(--ol);transition:transform .45s cubic-bezier(.3,1.2,.4,1)}
 nav.hide{transform:translate(-50%,150%)}
 nav button{position:relative;flex:1;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;color:var(--ov);font:900 14px Roboto;transition:flex .45s cubic-bezier(.3,1.3,.4,1),background .3s,color .3s}
@@ -120,14 +128,10 @@ nav button.on .ms{animation:bn .55s}
 @keyframes bn{30%{transform:translateY(-7px) scale(1.3) rotate(-8deg)}65%{transform:translateY(0) scale(.92)}}
 .bd{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;border-radius:9px;background:var(--r);color:#fff;font:900 11px/18px Roboto;text-align:center;padding:0 4px;animation:pop .4s}
 
-/* Bloc Invocation du jour simplifié avec bouton Voir invocation du jour */
-.dh-compact{margin-top:16px;background:var(--sf);border:1.5px solid var(--ol);border-radius:26px;padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
-.dh-btn-main{width:100%;height:52px;border-radius:20px;background:linear-gradient(135deg,var(--p),var(--e));color:var(--op);font:900 16px Roboto;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px color-mix(in srgb,var(--e) 35%,transparent)}
-.dh-btn-main:active{transform:scale(.98)}
-.pill{display:inline-flex;align-items:center;gap:5px;background:var(--sc);color:var(--on);border-radius:20px;padding:6px 12px;font:700 13.5px Roboto}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#ffffff24;border-radius:20px;padding:6px 12px;font:700 13.5px Roboto;backdrop-filter:blur(6px)}
 .pill .ms{font-size:18px;color:#ffb347}
-.wk{display:flex;gap:6px}.wk i{flex:1;height:6px;border-radius:3px;background:var(--sc);transition:background .4s}.wk i.on{background:var(--e)}
 
+/* Mémorisation */
 .bar2{height:10px;border-radius:5px;background:var(--sc);overflow:hidden}
 .bar2 i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--e),#f2d98a);transition:width .9s cubic-bezier(.2,0,0,1)}
 .lp{background:linear-gradient(135deg,var(--pc),var(--gc));border-radius:28px;padding:20px;box-shadow:var(--sh)}
@@ -139,16 +143,17 @@ nav button.on .ms{animation:bn .55s}
 .lc.in{animation:up .4s}
 .lc .lar{direction:rtl;text-align:right;font-size:calc(29px*var(--fs,1));line-height:2.1;margin:10px 0}
 .lc p{color:var(--on);font-size:16px;font-weight:700}.lc p.ph{font-style:italic;color:var(--p);font-size:18px;font-weight:700;margin-bottom:6px}
-.lq{font:900 21px/1.5 Roboto!important;color:var(--on)!important;text-align:center;padding:22px 6px 8px}
+.lq{font:900 21px/1.5 Roboto!important;color:var(--on)!important;text-align:center;padding:26px 6px 8px}
 .dots{display:flex;gap:5px}.dots i{width:22px;height:8px;border-radius:4px;background:var(--sc)}.dots i.on{background:var(--e)}
-.acts2{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.acts2 button{flex:1;min-width:110px;height:50px;border-radius:25px;background:var(--sc);font:900 15px Roboto;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--on)}
+.acts2{display:flex;gap:8px;margin-top:18px}
+.acts2 button{flex:1;height:50px;border-radius:25px;background:var(--sc);font:900 15px Roboto;display:flex;align-items:center;justify-content:center;color:var(--on)}
 .acts2 button.pr{background:var(--p);color:var(--op)}
 .lrow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--ol);border-radius:20px;padding:14px;margin-bottom:10px}
 .lrow>div:last-child{flex:1}.lrow small{color:var(--ov);font-weight:700}.lrow .bar2{margin-top:8px}
 .cf{position:fixed;width:8px;height:12px;border-radius:2px;z-index:80;pointer-events:none;animation:cf 1s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 
+/* Modales & Détail */
 .ov{position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,0,0,1);visibility:hidden}
 .ov.open{transform:none;visibility:visible}
 .dw{max-width:640px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) 16px calc(130px + env(safe-area-inset-bottom))}
@@ -175,6 +180,7 @@ nav button.on .ms{animation:bn .55s}
 .rnd{width:50px;height:50px;border-radius:50%;background:var(--sf);border:1.5px solid var(--ol);display:grid;place-items:center;box-shadow:var(--sh)}
 .rnd:disabled{opacity:.35;pointer-events:none}
 
+/* Tasbih */
 .tz{display:flex;flex-direction:column;align-items:center;gap:24px;padding-top:6px}
 .ring{position:relative;width:min(300px,78vw);aspect-ratio:1}
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
@@ -184,6 +190,7 @@ nav button.on .ms{animation:bn .55s}
 @keyframes glow{30%{transform:scale(1.07);filter:drop-shadow(0 0 22px var(--g))}}
 .ring small{font:700 15px Roboto}
 
+/* Réglages & Listes */
 .lst{background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;overflow:hidden;margin-bottom:16px;box-shadow:var(--sh)}
 .li{display:flex;align-items:center;gap:16px;padding:16px;width:100%;text-align:left;font-weight:700}
 .li+.li{border-top:1.5px solid var(--ol)}
@@ -210,6 +217,7 @@ input[type=range]{accent-color:var(--p);width:100%}
 #splash h1{font:700 58px 'Amiri Quran',serif;animation:up .7s both}
 #splash p{color:#d6f2e4;font-size:16px;font-weight:700}
 
+/* Apprentissage Islam & Arabe */
 .kc{display:flex;gap:14px;background:var(--sf);border:1.5px solid var(--ol);border-radius:22px;padding:16px;margin-bottom:10px;box-shadow:var(--sh);animation:up .35s both}
 .kn{flex:none;width:36px;height:36px;border-radius:12px;background:var(--pc);color:var(--opc);display:grid;place-items:center;font:900 16px Roboto}
 .kc b{font:900 17px Roboto}.kc p{color:var(--ov);font-size:15.5px;font-weight:700;margin-top:3px}
@@ -222,6 +230,7 @@ input[type=range]{accent-color:var(--p);width:100%}
 .vws{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .vw .ar{font-size:38px;line-height:1.6}.vw b{font:900 14.5px Roboto}.vw small{color:var(--ov);font-size:12.5px;font-weight:700;text-align:center}
 
+/* Vocabulaire & Conjugaison */
 .wg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wc{background:var(--sf);border:1.5px solid var(--ol);border-radius:22px;padding:14px 10px;text-align:center;box-shadow:var(--sh);transition:transform .15s;animation:up .3s both}
 .wc:active{transform:scale(.96)}
@@ -244,6 +253,7 @@ input[type=range]{accent-color:var(--p);width:100%}
 .cx small{color:var(--ov);font-size:12.5px;font-weight:700;display:block}
 .cxh{font:900 13px Roboto;color:var(--p);text-align:center}
 
+/* Jeux & Exercices */
 .gm{display:flex;flex-direction:column;align-items:center;gap:10px}.gm .row,.gm .bar2,.gm .acts2{width:100%}
 .gc{font-size:76px;line-height:1.2;margin-top:6px}.gq{font:900 19px Roboto;text-align:center}
 .gs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:68px;margin:6px 0}
@@ -272,22 +282,13 @@ input[type=range]{accent-color:var(--p);width:100%}
 .gs.bad .sl{border-color:#d32f2f;background:#d32f2f33}.gs.bad .tl{background:#d32f2f}
 .ft{font:900 16px Roboto;margin:4px 0;text-align:center}.ft.g{color:var(--e)}.ft.r{color:#d32f2f}
 
-/* Styles Multijoueur QR Réel & Temps Réel */
-.mp-choose{display:grid;grid-template-columns:1fr;gap:12px;margin-top:6px}
-.mp-card{text-align:left;background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;padding:18px;box-shadow:var(--sh);display:flex;align-items:center;gap:14px;transition:transform .15s}
-.mp-card:active{transform:scale(.98)}
-.mp-card .mi{width:52px;height:52px;border-radius:16px;background:var(--pc);color:var(--opc);display:grid;place-items:center;flex:none}
-.mp-card b{display:block;font:900 17.5px Roboto;color:var(--on)}
-.mp-card small{display:block;color:var(--ov);font-size:13.5px;font-weight:700;margin-top:2px}
-.qr-box{background:var(--sf);border:1.5px solid var(--ol);border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:var(--sh)}
-.qr-box canvas,.qr-box img{width:220px;height:220px;border-radius:16px;background:#fff;padding:10px;border:1px solid var(--ol)}
-.code-pill{font:900 22px/1.2 monospace;letter-spacing:2px;background:var(--pc);color:var(--opc);padding:10px 18px;border-radius:16px;border:1.5px solid var(--e)}
-.cam-wrap{position:relative;width:100%;max-width:300px;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#09120e;border:2px solid var(--e)}
-.cam-wrap video{width:100%;height:100%;object-fit:cover}
-.cam-reticle{position:absolute;inset:18%;border:3px solid #f2d98a;border-radius:18px;box-shadow:0 0 0 999px #00000066;pointer-events:none}
-.p-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;background:var(--sc);border:1.5px solid var(--ol);font:900 13.5px Roboto}
-.p-badge.win{background:var(--pc);border-color:var(--e);color:var(--opc)}
-.p-badge.me{border-color:var(--p)}
+/* Duel Amis par Code Secret */
+.mp-box{background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;padding:18px;box-shadow:var(--sh);margin-bottom:14px}
+.code-badge{font:900 28px/1.2 monospace;letter-spacing:.12em;text-align:center;padding:14px 12px;border-radius:18px;background:var(--pc);color:var(--opc);border:2px dashed var(--p);margin:10px 0;user-select:all}
+.code-input{width:100%;height:54px;border-radius:16px;border:2px solid var(--ol);background:var(--sc);padding:0 16px;font:900 22px monospace;letter-spacing:.1em;text-align:center;color:var(--on);text-transform:uppercase}
+.p-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.p-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:16px;background:var(--sc);border:1.5px solid var(--ol);font-weight:900}
+.p-row.me{border-color:var(--e);background:var(--pc);color:var(--opc)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -295,7 +296,7 @@ input[type=range]{accent-color:var(--p);width:100%}
 <div id="splash"><div><h1>نور الدعاء</h1><p>Nour Dou'a</p></div></div>
 
 <main>
-  <!-- ÉCRAN D'ACCUEIL -->
+  <!-- 1. ÉCRAN D'ACCUEIL ÉPURÉ (4 GRANDES CARTES CENTRÉES + BOUTON INVOCATION DU JOUR) -->
   <section class="scr on" id="s-home">
     <header class="top">
       <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.4L20 5l-2.4 5.4L23 12l-5.4 2.6L20 19l-5.4-2.4L12 22l-2.6-5.4L4 19l2.4-5.4L1 12l5.4-2.6L4 5l5.4 2.4z" fill="currentColor"/></svg></div>
@@ -304,42 +305,32 @@ input[type=range]{accent-color:var(--p);width:100%}
       <button class="ib rip" id="hs" aria-label="Rechercher"><span class="ms">search</span></button>
     </header>
 
-    <div class="home-wrap">
-      <div class="main4" id="main4">
-        <button class="mcard mc-emerald rip" data-go="islam" style="--i:0">
-          <span class="mi"><span class="ms f">mosque</span></span>
-          <b>Apprendre l'Islam</b>
-          <small>5 piliers, 6 piliers de la foi, ablutions, prière, jours et mois</small>
-        </button>
-        <button class="mcard mc-blue rip" data-go="arabe" style="--i:1">
-          <span class="mi"><span class="ms f">translate</span></span>
-          <b>Apprendre l'Arabe</b>
-          <small>Alphabet, 300 mots du Coran, 300 verbes et 450 exercices</small>
-        </button>
-        <button class="mcard mc-purple rip" data-go="duas" style="--i:2">
-          <span class="mi"><span class="ms f">auto_stories</span></span>
-          <b>Invocations</b>
-          <small>Toutes les catégories, audio, phonétique et sources</small>
-        </button>
-        <button class="mcard mc-gold rip" data-go="memo" style="--i:3">
-          <span class="mi"><span class="ms f">psychology</span></span>
-          <b>Mémorisation</b>
-          <small>Mémoriser les invocations pas à pas</small>
-        </button>
-      </div>
+    <div class="main4" id="main4">
+      <button class="mcard mc-emerald rip" data-go="islam" style="--i:0">
+        <span class="mi"><span class="ms f">mosque</span></span>
+        <b>Apprendre l'Islam</b>
+        <small>Piliers, foi, ablutions, prière et calendrier</small>
+      </button>
+      <button class="mcard mc-blue rip" data-go="arabe" style="--i:1">
+        <span class="mi"><span class="ms f">translate</span></span>
+        <b>Apprendre l'Arabe</b>
+        <small>Alphabet, 300 mots du Coran, 300 verbes, 450 exercices</small>
+      </button>
+      <button class="mcard mc-purple rip" data-go="duas" style="--i:2">
+        <span class="mi"><span class="ms f">auto_stories</span></span>
+        <b>Invocations</b>
+        <small>Dou'as authentiques, audio et sources</small>
+      </button>
+      <button class="mcard mc-gold rip" data-go="memorization" style="--i:3">
+        <span class="mi"><span class="ms f">psychology</span></span>
+        <b>Mémorisation</b>
+        <small>Mémoriser les invocations pas à pas</small>
+      </button>
+    </div>
 
-      <!-- INVOCATION DU JOUR SIMPLIFIÉE -->
-      <div class="dh-compact" id="dh">
-        <div class="row">
-          <span class="pill"><span class="ms f">local_fire_department</span><b id="stk">0</b>&nbsp;jour(s)</span>
-          <span class="pill" id="cd">--:--:--</span>
-        </div>
-        <div class="wk" id="wk"></div>
-        <button id="dh-view" class="dh-btn-main rip">
-          <span class="ms f">visibility</span>
-          <span>Voir invocation du jour</span>
-        </button>
-      </div>
+    <div class="dh-compact">
+      <span class="pill"><span class="ms f" style="color:var(--p)">local_fire_department</span><b id="stk">0</b>&nbsp;j</span>
+      <button class="dh-btn rip" id="dhl"><span class="ms">menu_book</span>Voir invocation du jour</button>
     </div>
   </section>
 
@@ -353,7 +344,7 @@ input[type=range]{accent-color:var(--p);width:100%}
   <!-- PAGE DÉDIÉE 2 : APPRENDRE L'ARABE -->
   <section class="scr" id="s-arabe">
     <div class="bar"><button class="ib rip back-btn" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" style="font-size:25px;margin:0 0 0 6px">Apprendre l'Arabe</h2></div>
-    <p class="sub">Alphabet, 300 mots du Coran, 300 verbes et 450 exercices</p>
+    <p class="sub">Alphabet, 300 mots du Coran, 300 verbes, 450 exercices et Duel</p>
     <div class="grid" id="arabe-grid"></div>
   </section>
 
@@ -367,9 +358,9 @@ input[type=range]{accent-color:var(--p);width:100%}
   </section>
 
   <!-- PAGE DÉDIÉE 4 : MÉMORISATION DES INVOCATIONS -->
-  <section class="scr" id="s-memo">
+  <section class="scr" id="s-memorization">
     <div class="bar"><button class="ib rip back-btn" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" style="font-size:25px;margin:0 0 0 6px">Mémorisation</h2></div>
-    <p class="sub">Mémorisez une invocation à la fois</p>
+    <p class="sub">Mémorisez les invocations une à la fois</p>
     <div class="lp"><div class="row"><b id="lpt">0%</b><span id="lpc" style="font-weight:700"></span></div><div class="bar2" style="background:#fff5"><i id="lpb"></i></div></div>
     <div id="lst"></div><div class="lc in" id="lc"></div>
     <div class="sec"><h3>Progression par catégorie</h3></div><div id="lcat"></div>
@@ -411,11 +402,11 @@ input[type=range]{accent-color:var(--p);width:100%}
       <h3>Moments propices</h3><ul><li>Le dernier tiers de la nuit.</li><li>Pendant la prosternation (sujood).</li><li>Entre l'adhan et l'iqama.</li><li>Le vendredi, surtout la dernière heure avant le coucher du soleil.</li><li>À la rupture du jeûne et en voyage.</li></ul>
       <h3>À propos</h3><p>Nour Dou'a (نور الدعاء) · Vos invocations au quotidien. Invocations tirées du Coran et de la Sunna. La voix arabe dépend de votre appareil.</p>
     </div>
-    <p class="sub" style="text-align:center">Nour Dou'a v11.0</p>
+    <p class="sub" style="text-align:center">Nour Dou'a v10.0</p>
   </section>
 </main>
 
-<!-- MODALE SOUS-MODULES -->
+<!-- MODALE SOUS-MODULES (Islam, Arabe, Jeux, Duel Code Secret) -->
 <div id="know" class="ov" role="dialog" aria-modal="true"><div class="dw"><div class="bar"><button class="ib rip" id="kback" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" id="kt" style="font-size:24px;margin:0 0 0 8px"></h2></div><div id="kb"></div></div></div>
 
 <!-- MODALE LECTURE D'UNE INVOCATION -->
@@ -501,9 +492,10 @@ const byId=id=>D.find(d=>d.id===id);
 const synth=window.speechSynthesis;
 const evt=(n,p)=>{try{window.nourTrack&&window.nourTrack(n,p)}catch(e){}};
 const ALL=()=>D.map(d=>d.id);
+const DEVICE_ID=ls.get("nour_dev_id")||(()=>{const id="dev_"+Math.random().toString(36).slice(2,10);ls.set("nour_dev_id",id);return id})();
 
 document.addEventListener("pointerdown",e=>{const el=e.target.closest(".rip");if(!el)return;const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,w=document.createElement("span");w.className="w";w.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.appendChild(w);setTimeout(()=>w.remove(),500)});
-let st;function snack(m){const s=$("#snack");s.textContent=m;s.classList.add("on");clearTimeout(st);st=setTimeout(()=>s.classList.remove("on"),2400)}
+let st;function snack(m){const s=$("#snack");s.textContent=m;s.classList.add("on");clearTimeout(st);st=setTimeout(()=>s.classList.remove("on"),2600)}
 
 /* Thème & préférences */
 function theme(){document.documentElement.classList.toggle("dark",dark);$("#tl").classList.toggle("on",!dark);$("#td").classList.toggle("on",dark);$('meta[name=theme-color]').content=dark?"#0a0f0c":"#faf8f1"}
@@ -517,23 +509,12 @@ function prefs(){ls.set("nour_prefs",JSON.stringify(P));$("#pph .sw").classList.
 $("#pph").onclick=$("#tph").onclick=()=>{P.ph=P.ph?0:1;prefs()};
 $("#pfr").onclick=$("#tfr").onclick=()=>{P.fr=P.fr?0:1;prefs()};
 
-/* Navigation avec pile d'historique pour le bouton Retour Android */
+/* Navigation & Bouton Retour Android */
 const TABS=["home","favs","tasbih","settings"];
-const ALL_SCR=["home","islam","arabe","list","memo","favs","tasbih","settings"];
+const ALL_SCR=["home","islam","arabe","list","memorization","favs","tasbih","settings"];
 let curScr="home";
 
-function stopCam(){
-  if(window.__camStream){
-    window.__camStream.getTracks().forEach(t=>t.stop());
-    window.__camStream=null;
-  }
-  if(window.__camTimer){
-    cancelAnimationFrame(window.__camTimer);
-    window.__camTimer=null;
-  }
-}
-
-function renderScreen(s, fromPop=false){
+function renderScreen(s,fromPop=false){
   stopSpeech();
   curScr=s;
   ALL_SCR.forEach(n=>$("#s-"+n).classList.toggle("on",n===s));
@@ -544,7 +525,7 @@ function renderScreen(s, fromPop=false){
     b.querySelector(".ms").classList.toggle("f",on);
   });
   $("nav").classList.remove("hide");
-  if(s==="memo")renderLearn();
+  if(s==="memorization")renderLearn();
   if(s==="favs")renderFavs();
   if(s==="home")renderDaily();
   if(!fromPop)scrollTo(0,0);
@@ -571,11 +552,6 @@ window.addEventListener("popstate",e=>{
       openKnow("exo",true,true);
       return;
     }
-    if(MP && MP.active && !st.inDuel){
-      leaveDuelRoom();
-      openKnow("multi",true,true);
-      return;
-    }
     if(!st.know){
       stopSpeech();
       leaveDuelRoom();
@@ -595,7 +571,7 @@ $("#main4").onclick=e=>{
   if(g==="islam")navTo("islam");
   else if(g==="arabe")navTo("arabe");
   else if(g==="duas"){setCat("all");navTo("list")}
-  else if(g==="memo")navTo("memo");
+  else if(g==="memorization")navTo("memorization");
 };
 $("#hs").onclick=()=>{setCat("all");navTo("list");setTimeout(()=>$("#q").focus(),300)};
 
@@ -616,7 +592,7 @@ let ft;$("#fq").oninput=e=>{clearTimeout(ft);ft=setTimeout(()=>{fq=e.target.valu
 function toggleFav(id){evt(favs.includes(id)?'remove_favorite':'add_favorite',{dua_id:id});favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];ls.set("nour_doua_favs",JSON.stringify(favs));lastFav=id;setTimeout(()=>lastFav=0,500);snack(favs.includes(id)?"Ajouté aux favoris":"Retiré des favoris")}
 [$("#list"),$("#favlist")].forEach(el=>el.onclick=e=>{const c=e.target.closest(".card");if(!c)return;const id=+c.dataset.id;if(e.target.closest(".fav")){toggleFav(id);refresh();return}view=el._ids;vi=view.indexOf(id);openDetail(true)});
 
-/* Détail */
+/* Détail d'une invocation */
 function renderDetail(){const d=byId(view[vi]);stopSpeech();evt('view_dua',{dua_id:d.id,category:d.category});$("#dar").style.opacity=0;setTimeout(()=>{$("#dar").textContent=d.arabic;$("#dar").classList.add("ar");$("#dar").style.opacity=1},120);
   $("#dcat").textContent=cn(d.category);$("#dcat").className="tag c-"+d.category;$("#dcnt").textContent=`${vi+1} / ${view.length}`;$("#dvirt").textContent=d.virtue;$("#dsrc").textContent="Source : "+d.source;
   $("#ph").textContent=ph(d);$("#fr").textContent=d.french;const f=favs.includes(d.id);$("#dfav").style.color=f?"var(--r)":"";$("#dfav .ms").classList.toggle("f",f);
@@ -628,7 +604,7 @@ const go=n=>{const i=vi+n;if(i>=0&&i<view.length){vi=i;renderDetail();$("#detail
 $("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);
 $("#dfav").onclick=()=>{toggleFav(view[vi]);renderDetail()};
 const full=d=>`${d.arabic}\n\n${ph(d)}\n\n"${d.french}"\n\n— Source : ${d.source}\nNour Dou'a`;
-function copy(t){if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(()=>snack("Invocation copiée"),()=>snack("Copie impossible"));else{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");snack("Invocation copiée")}catch(e){snack("Copie impossible")}a.remove()}}
+function copy(t){if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(()=>snack("Copié !"),()=>snack("Copie impossible"));else{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");snack("Copié !")}catch(e){snack("Copie impossible")}a.remove()}}
 $("#dcopy").onclick=()=>copy(full(byId(view[vi])));
 $("#dshare").onclick=()=>{const d=byId(view[vi]);navigator.share?navigator.share({title:"Nour Dou'a",text:`${d.arabic}\n\n${d.french}\n— ${d.source}`,url:location.origin+location.pathname+"#dua"+d.id}).catch(()=>{}):copy(location.origin+location.pathname+"#dua"+d.id)};
 let tx=null;$("#hero").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
@@ -662,25 +638,8 @@ const saveL=()=>{ls.set("nour_learn",JSON.stringify(L));ls.set("nour_lcur",lcur)
 function say(t){if(!synth)return snack("Lecture audio non supportée");synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";const v=synth.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("ar"));if(v)u.voice=v;else snack("Aucune voix arabe installée");u.rate=rate;u.onerror=()=>snack("Lecture audio indisponible");synth.speak(u)}
 function burst(x,y){for(let i=0;i<18;i++){const c=document.createElement("i");c.className="cf";const a=Math.random()*6.28,r=60+Math.random()*90;c.style.cssText=`left:${x}px;top:${y}px;background:${["#f2d98a","#34c08a","#fff","#ffb347"][i%4]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r+40}px`;document.body.appendChild(c);setTimeout(()=>c.remove(),1000)}}
 function badges(){const set=(i,n)=>{const b=$$("nav button")[i];let e=b.querySelector(".bd");if(!n){e&&e.remove();return}if(!e){e=document.createElement("span");e.className="bd";b.appendChild(e)}e.textContent=n};set(0,days.includes(today())?0:"!");set(1,favs.length)}
-
-function renderDH(){
-  if(!D.length)return;
-  $("#stk").textContent=streak();
-  $("#wk").innerHTML=[6,5,4,3,2,1,0].map(o=>`<i class="${days.includes(dkey(o))?"on":""}"></i>`).join("");
-  badges();
-}
-$("#dh-view").onclick=()=>{
-  view=ALL();
-  vi=dayIdx();
-  if(!days.includes(today())){
-    days.push(today());
-    days=days.slice(-60);
-    ls.set("nour_days",JSON.stringify(days));
-    renderDH();
-  }
-  openDetail(true);
-};
-setInterval(()=>{if(!$("#s-home").classList.contains("on"))return;const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1e3),p=x=>String(x).padStart(2,"0");$("#cd").textContent="Prochaine dans "+p(s/3600|0)+":"+p(s/60%60|0)+":"+p(s%60);if(s>86398)renderDH()},1000);
+function renderDH(){if(!D.length)return;$("#stk").textContent=streak();badges()}
+$("#dhl").onclick=()=>{view=ALL();vi=dayIdx();openDetail(true)};
 
 function nextL(from){for(let i=1;i<=D.length;i++){const k=(from+i)%D.length;if(lv(D[k].id)<3)return k}return -1}
 function renderLearn(){if(!D.length)return;const tot=D.length,sum=D.reduce((x,d)=>x+lv(d.id),0),pct=Math.round(sum/(tot*3)*100),m=D.filter(d=>lv(d.id)===3).length,n=D.filter(d=>!lv(d.id)).length;
@@ -707,55 +666,58 @@ const PH={1:"Bismillah.",2:"Achhadou an la ilaha illa-llahou wahdahou la charika
 const ph=d=>P.sv?d.translit:(PH[d.id]||d.translit);
 $("#psv").onclick=()=>{P.sv=P.sv?0:1;prefs();refresh();if($("#detail").classList.contains("open"))renderDetail();snack(P.sv?"Phonétique savante":"Phonétique simplifiée")};
 
-/* =========================================================================
-   ALPHABET ARABE (AVEC ATELIER SIMPLE GLISSER-DÉPOSER) + 300 MOTS + 300 VERBES
-   ========================================================================= */
+/* Bases de l'Islam & Alphabet arabe avec glisser-déposer */
 const AL=[["ا","ألف","a / â (long)"],["ب","باء","b"],["ت","تاء","t"],["ث","ثاء","s (th anglais)"],["ج","جيم","dj"],["ح","حاء","h appuyé, soufflé du fond de la gorge"],["خ","خاء","kh (comme la jota espagnole)"],["د","دال","d"],["ذ","ذال","z (th anglais doux)"],["ر","راء","r roulé"],["ز","زاي","z"],["س","سين","s"],["ش","شين","ch"],["ص","صاد","s appuyé (lourd)"],["ض","ضاد","d appuyé (lourd)"],["ط","طاء","t appuyé (lourd)"],["ظ","ظاء","z appuyé (lourd)"],["ع","عين","a prononcé du fond de la gorge"],["غ","غين","gh (r grasseyé)"],["ف","فاء","f"],["ق","قاف","q (k du fond de la gorge)"],["ك","كاف","k"],["ل","لام","l"],["م","ميم","m"],["ن","نون","n"],["ه","هاء","h léger"],["و","واو","ou / w"],["ي","ياء","i / y"]];
 const VW=[["بَ","Fatha","a","ba"],["بُ","Damma","ou","bou"],["بِ","Kasra","i","bi"],["بْ","Soukoun","pas de voyelle","b"],["بّ","Chadda","consonne doublée","bb"],["بً","Tanwin","an","ban"]];
 
-let alphaDragIdx=0, alphaDropFilled=[null,null], alphaChoices=[];
-function setupAlphaDrag(){
-  const target=AL[alphaDragIdx%AL.length];
-  alphaDropFilled=[null,null];
-  const others=AL.filter((_,i)=>i!==(alphaDragIdx%AL.length));
-  const pool=[target[0],others[(alphaDragIdx*3)%others.length][0],others[(alphaDragIdx*7+1)%others.length][0]];
-  alphaChoices=pool.map((ch,idx)=>({id:idx,t:ch}));
+let alphaDragIdx=0,alphaSlots=[null,null],alphaPool=[],alphaDone=false,alphaDrag=null;
+function initAlphaDrop(idx){
+  alphaDragIdx=((idx%AL.length)+AL.length)%AL.length;
+  alphaSlots=[null,null];
+  alphaDone=false;
+  const target=AL[alphaDragIdx][0];
+  const others=AL.map(x=>x[0]).filter(x=>x!==target);
+  const picks=[target,target];
+  while(picks.length<5){picks.push(others[Math.floor(Math.random()*others.length)])}
+  for(let i=picks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picks[i],picks[j]]=[picks[j],picks[i]]}
+  alphaPool=picks.map((ch,i)=>({id:i,ch}));
 }
-setupAlphaDrag();
+initAlphaDrop(0);
 
 function alphaHTML(){
-  const target=AL[alphaDragIdx%AL.length];
-  const usedIds=new Set(alphaDropFilled.filter(x=>x!==null));
-  const okBoth=alphaDropFilled[0]!==null && alphaDropFilled[1]!==null &&
-    alphaChoices.find(x=>x.id===alphaDropFilled[0])?.t===target[0] &&
-    alphaChoices.find(x=>x.id===alphaDropFilled[1])?.t===target[0];
-
-  return `
-  <div class="lc" style="margin-bottom:16px">
-    <div class="row"><span class="tag c-zakat">Atelier Glisser-Déposer</span><small>Lettre ${(alphaDragIdx%AL.length)+1} / ${AL.length}</small></div>
-    <p class="lq" style="padding:12px 0 4px">Glissez (ou touchez) la lettre <span class="ar" style="font-size:34px;color:var(--p)">${target[0]}</span> (${target[1]}) dans les 2 cases</p>
-    <div class="gs" dir="rtl" id="alpha-slots">
-      ${[0,1].map(i=>{
-        const sid=alphaDropFilled[i];
-        const ch=sid!==null?alphaChoices.find(x=>x.id===sid):null;
-        return `<div class="sl" data-aslot="${i}">${ch?`<span class="tl ar" data-aid="${ch.id}">${ch.t}</span>`:""}</div>`;
-      }).join("")}
-    </div>
-    <div class="gp" dir="rtl" id="alpha-pool">
-      ${alphaChoices.filter(x=>!usedIds.has(x.id)).map(x=>`<span class="tl ar" data-aid="${x.id}">${x.t}</span>`).join("")}
-    </div>
-    ${okBoth
-      ? `<p class="ft g">Machâ'Allah ! Bien joué !</p><div class="acts2"><button class="pr rip" id="alpha-next-drag">Lettre suivante</button></div>`
-      : `<div class="acts2"><button class="rip" id="alpha-clear-drag">Effacer</button></div>`
-    }
+  const cur=AL[alphaDragIdx];
+  const used=new Set(alphaSlots.filter(x=>x!==null));
+  return `<p class="sub">28 lettres, lues de droite à gauche. Touchez une lettre pour l'entendre.</p>
+  <div class="mp-box" id="alpha-dd" style="margin-bottom:14px">
+    <div class="row"><b style="color:var(--p)">Exercice glisser-déposer · Lettre ${alphaDragIdx+1}/28</b><button class="chip rip" id="ad-next">Suivante</button></div>
+    <p class="sub" style="margin:6px 0 4px">Glissez ou touchez deux fois la lettre <b>${cur[1]}</b> (${cur[2]}) :</p>
+    <div class="gs" dir="rtl" id="ad-slots">${alphaSlots.map((id,i)=>`<div class="sl" data-asi="${i}">${id!==null?`<span class="tl ar ad-tl" data-aid="${id}">${alphaPool[id].ch}</span>`:""}</div>`).join("")}</div>
+    <div class="gp" dir="rtl" id="ad-pool">${alphaPool.filter(x=>!used.has(x.id)).map(x=>`<span class="tl ar ad-tl" data-aid="${x.id}">${x.ch}</span>`).join("")}</div>
+    <div class="ft ${alphaDone?"g":""}" id="ad-msg">${alphaDone?"Machâ'Allah ! Lettre validée.":""}</div>
   </div>
-  <p class="sub">28 lettres, lues de droite à gauche. Touchez une lettre ou un signe pour l'entendre.</p>
-  <h3 class="lb"><span class="ms">edit</span>Les voyelles et signes (exemple avec ب)</h3>
-  <div class="vws">${VW.map(v=>`<button class="vw rip" data-s="${v[0]}"><span class="ar">${v[0]}</span><b>${v[1]}</b><small>${v[2]} · ${v[3]}</small></button>`).join("")}</div>
-  <h3 class="lb"><span class="ms">sort_by_alpha</span>Les lettres (forme seule, début, milieu, fin)</h3>
-  <div class="az">${AL.map(([l,n,s])=>{const c="ادذرزو".indexOf(l)<0,i=l+(c?"ـ":""),m="ـ"+l+(c?"ـ":""),f="ـ"+l;return `<button class="al rip" data-s="${n}"><span class="ar big">${l}</span><span class="ar fm"><span>${i}</span><span>${m}</span><span>${f}</span></span><b class="ar">${n}</b><small>${s}</small></button>`}).join("")}</div>`;
+  <h3 class="lb"><span class="ms">edit</span>Les voyelles et signes (exemple avec ب)</h3><div class="vws">${VW.map(v=>`<button class="vw rip" data-s="${v[0]}"><span class="ar">${v[0]}</span><b>${v[1]}</b><small>${v[2]} · ${v[3]}</small></button>`).join("")}</div>
+  <h3 class="lb"><span class="ms">sort_by_alpha</span>Les lettres (forme seule, début, milieu, fin)</h3><div class="az">${AL.map(([l,n,s])=>{const c="ادذرزو".indexOf(l)<0,i=l+(c?"ـ":""),m="ـ"+l+(c?"ـ":""),f="ـ"+l;return `<button class="al rip" data-s="${n}"><span class="ar big">${l}</span><span class="ar fm"><span>${i}</span><span>${m}</span><span>${f}</span></span><b class="ar">${n}</b><small>${s}</small></button>`}).join("")}</div>`;
 }
 
+const KN={
+piliers:{t:"Les 5 piliers de l'Islam",s:"Les fondements du musulman",c:"pardon",i:"mosque",intro:"Selon le hadith rapporté par Boukhari et Muslim : l'Islam est bâti sur cinq piliers.",items:[["La Chahada (attestation de foi)","Témoigner qu'il n'y a de divinité digne d'adoration qu'Allah et que Muhammad ﷺ est Son messager."],["La Salat (la prière)","Accomplir les cinq prières quotidiennes à leur heure."],["La Zakat (aumône obligatoire)","Verser une part définie de ses biens aux ayants droit, lorsque le seuil (nisab) est atteint et qu'une année s'est écoulée."],["Le Sawm (jeûne du Ramadan)","S'abstenir de manger, de boire et des rapports conjugaux de l'aube au coucher du soleil durant le mois de Ramadan."],["Le Hajj (pèlerinage)","Accomplir le pèlerinage à La Mecque une fois dans sa vie, pour celui qui en a la capacité (santé et moyens)."]]},
+foi:{t:"Les 6 piliers de la foi",s:"Les 6 croyances et l'Ihsan",c:"protection",i:"auto_awesome",intro:"Réponse du Prophète ﷺ à l'ange Jibril dans le hadith rapporté par Muslim.",items:[["Croire en Allah","Croire en Son existence, Son unicité, et qu'Il est le seul digne d'adoration, avec Ses plus beaux Noms et attributs."],["Croire aux anges","Des créatures de lumière qui obéissent à Allah et exécutent Ses ordres."],["Croire aux Livres révélés","Le Coran, ainsi que les révélations antérieures comme la Torah, les Psaumes et l'Évangile, tels qu'ils ont été révélés à l'origine."],["Croire aux messagers","D'Adam jusqu'à Muhammad ﷺ, le dernier des prophètes."],["Croire au Jour Dernier","La résurrection, le jugement, le Paradis et l'Enfer."],["Croire au destin (Qadar)","Le bien comme le mal adviennent selon la science et le décret d'Allah, tout en gardant la responsabilité de nos actes."],"L'Ihsan (l'excellence)",["Adorer Allah comme si on Le voyait","Car si l'on ne Le voit pas, Lui nous voit."]]},
+ablutions:{t:"Les ablutions (Woudou)",s:"Obligations, étapes, annulations",c:"ablutions",i:"water_drop",intro:"Les ablutions sont nécessaires pour prier. Voir les invocations « Ablutions et prière » pour les paroles à dire.",items:["Les obligations (Coran 5:6)",["Laver le visage",""],["Laver les mains et les avant-bras jusqu'aux coudes",""],["Passer la main mouillée sur la tête",""],["Laver les pieds jusqu'aux chevilles","Selon les écoles, on ajoute l'intention (niyya), l'enchaînement sans interruption et le frottement des membres, notamment dans l'école malikite."],"Les étapes recommandées (sunna)",["Dire Bismillah",""],["Laver les mains 3 fois",""],["Se rincer la bouche, puis aspirer l'eau par le nez et se moucher",""],["Laver le visage 3 fois",""],["Laver le bras droit puis le gauche jusqu'aux coudes",""],["Essuyer la tête et les oreilles",""],["Laver le pied droit puis le gauche jusqu'aux chevilles",""],"Ce qui annule les ablutions",["Urine, selles ou gaz",""],["Sommeil profond",""],["Perte de conscience (évanouissement, ivresse)","Certains détails (contact, vomissement…) diffèrent selon les écoles."]]},
+priere:{t:"La prière (Salat)",s:"Horaires, conditions, étapes",c:"tombe",i:"self_improvement",intro:"Cinq prières obligatoires chaque jour, pour tout musulman pubère et sain d'esprit.",items:["Les 5 prières",["Sobh (Fajr)","2 rak'at, de l'aube au lever du soleil."],["Dhohr","4 rak'at, après le zénith."],["Asr","4 rak'at, l'après-midi."],["Maghrib","3 rak'at, au coucher du soleil."],["Icha","4 rak'at, la nuit."],"Les conditions",["Entrée du temps de la prière",""],["Ablutions (état de pureté)",""],["Corps, vêtements et lieu purs",""],["Couvrir sa nudité (awra)",""],["Se tourner vers la Qibla (la Kaaba)",""],"Déroulement d'une rak'a",["Takbir","Dire Allahou Akbar avec l'intention, debout."],["Lecture","Réciter Al-Fatiha, puis une sourate pour les deux premières rak'at."],["Rukou' (inclinaison)","Dire Soubhana Rabbiyal-Azim."],["Se redresser","Dire Sami-allahou liman hamidah."],["Sujoud (prosternation)","Dire Soubhana Rabbiyal-Ala, puis s'asseoir un instant."],["Seconde prosternation",""],["Fin de la prière","Tachahhoud en position assise, puis le Salam à droite et à gauche."]],note:"Certains détails (position des mains, récitation, piliers exacts) varient selon les écoles."},
+jours:{t:"Les jours de la semaine",s:"Du dimanche au samedi",c:"zakat",i:"calendar_today"},
+mois:{t:"Les mois de l'Hégire et civil",s:"Calendrier lunaire et grégorien",c:"dhikr",i:"calendar_month"},
+alphabet:{t:"Alphabet arabe",s:"28 lettres, voyelles & glisser-déposer",c:"zakat",i:"sort_by_alpha",f:alphaHTML},
+vocab:{t:"Vocabulaire & 300 mots du Coran",s:"300 mots coraniques + thèmes illustrés",c:"mariage",i:"photo_library"},
+conj:{t:"Conjugaison (300 verbes)",s:"Passé, Présent et Futur",c:"detresse",i:"edit_note"},
+exo:{t:"450 Exercices (3 niveaux)",s:"Débutant, Moyen et Professionnel",c:"ablutions",i:"sports_esports"},
+multi:{t:"Duel Amis (Code Secret)",s:"2 ou 3 joueurs en ligne",c:"pardon",i:"groups"}
+};
+
+const JR=[["","الأَحَد","Al-Ahad","Dimanche"],["","الاثْنَيْن","Al-Itnayn","Lundi"],["","الثُّلَاثَاء","As-Soulassa","Mardi"],["","الأَرْبِعَاء","Al-Arbiaa","Mercredi"],["","الخَمِيس","Al-Khamis","Jeudi"],["","الجُمُعَة","Al-Djoumoua","Vendredi"],["","السَّبْت","As-Sabt","Samedi"]];
+const MH=[["","مُحَرَّم","Mouharram","1er mois"],["","صَفَر","Safar","2e mois"],["","رَبِيع الأَوَّل","Rabi al-awwal","3e mois"],["","رَبِيع الثَّانِي","Rabi as-sani","4e mois"],["","جُمَادَى الأُولَى","Djoumada al-oula","5e mois"],["","جُمَادَى الآخِرَة","Djoumada al-akhira","6e mois"],["","رَجَب","Radjab","7e mois"],["","شَعْبَان","Chaban","8e mois"],["","رَمَضَان","Ramadan","9e mois · jeûne"],["","شَوَّال","Chawwal","10e mois"],["","ذُو القَعْدَة","Zou-l-qada","11e mois"],["","ذُو الحِجَّة","Zou-l-hidjdja","12e mois · Hajj"]];
+const MG=[["","يَنَايِر","Yanayir","Janvier"],["","فِبْرَايِر","Fibrayir","Février"],["","مَارِس","Maris","Mars"],["","أَبْرِيل","Abril","Avril"],["","مَايُو","Mayou","Mai"],["","يُونِيُو","Younyou","Juin"],["","يُولِيُو","Youlyou","Juillet"],["","أُغُسْطُس","Oughoustous","Août"],["","سِبْتَمْبَر","Sibtambar","Septembre"],["","أُكْتُوبَر","Oktoubar","Octobre"],["","نُوفَمْبَر","Nofambar","Novembre"],["","دِيسَمْبَر","Disambar","Décembre"]];
+
+/* 300 MOTS DU CORAN + VOCABULAIRE ILLUSTRÉ */
 const QURAN_300 = `
 📖;اللَّه;Allah;Allah (Dieu)|📖;رَبّ;Rabb;Seigneur|📖;رَحْمَٰن;Rahman;Tout Miséricordieux|📖;رَحِيم;Rahim;Très Miséricordieux|📖;مَلِك;Malik;Roi, Souverain|📖;قُدُّوس;Qouddous;Le Très Saint|📖;سَلَام;Salam;Paix, Salut|📖;مُؤْمِن;Moumin;Croyant, Fidèle|📖;عَزِيز;Aziz;Tout-Puissant|📖;حَكِيم;Hakim;Sage|
 📖;عَلِيم;Alim;Omniscient|📖;غَفُور;Ghafour;Pardonneur|📖;تَوَّاب;Tawwab;Accueillant au repentir|📖;كَرِيم;Karim;Généreux, Noble|📖;سَمِيع;Sami;Audient|📖;بَصِير;Basir;Clairvoyant|📖;خَبِير;Khabir;Parfaitement Connaisseur|📖;لَطِيف;Latif;Subtil, Bienveillant|📖;حَلِيم;Halim;Indulgent|📖;شَكُور;Chakour;Reconnaissant|
@@ -778,7 +740,7 @@ const QURAN_300 = `
 📖;ابْن;Ibn;Fils|📖;بِنْت;Bint;Fille|📖;أَخ;Akh;Frère|📖;أُخْت;Oukht;Sœur|📖;زَوْج;Zawdj;Époux, Paire|📖;ذُرِّيَّة;Zourriyya;Descendance|📖;أَهْل;Ahl;Famille, Gens|📖;قَوْم;Qawm;Peuple|📖;أُمَّة;Oumma;Communauté|📖;يَتِيم;Yatim;Orphelin|
 📖;مِسْكِين;Miskin;Pauvre, Nécessiteux|📖;فَقِير;Faqir;Indigent|📖;غَنِيّ;Ghani;Riche|📖;عَبْد;Abd;Serviteur|📖;عِبَاد;Ibad;Serviteurs|📖;مُتَّقِين;Mouttaqin;Les pieux|📖;صَالِحِين;Salihin;Les vertueux|📖;صَادِقِين;Sadiqin;Les véridiques|📖;صَابِرِين;Sabirin;Les patients|📖;مُحْسِنِين;Mouhsinin;Les bienfaisants|
 📖;كَافِرُون;Kafiroun;Les mécréants|📖;مُشْرِكُون;Mouchrikoun;Les associateurs|📖;مُنَافِقُون;Mounafiqoun;Les hypocrites|📖;ظَالِمُون;Zalimoun;Les injustes|📖;فَاسِقُون;Fasiqoun;Les pervers|📖;مُجْرِمُون;Moudjrimoun;Les criminels|📖;سَمَاء;Sama;Ciel|📖;سَمَاوَات;Samawat;Cieux|📖;أَرْض;Ard;Terre|📖;شَمْس;Chams;Soleil|
-📖;قَمَر;Qamar;Lune|📖;نَجْم;Nadjm;Étoile|📖;كَوْكَب;Kawkab;Planète, Astre|📖;لَيْل;Layl;Nuit|📖;نَهَار;Nahar;Jour (clérte)|📖;فَجْر;Fadjr;Aube|📖;ضُحَى;Douha;Matinée|📖;عَصْر;Asr;Temps, Après-midi|📖;مَغْرِب;Maghrib;Coucher du soleil|📖;عِشَاء;Icha;Soirée, Nuit|
+📖;قَمَر;Qamar;Lune|📖;نَجْم;Nadjm;Étoile|📖;كَوْكَب;Kawkab;Planète, Astre|📖;لَيْل;Layl;Nuit|📖;نَهَار;Nahar;Jour (clarté)|📖;فَجْر;Fadjr;Aube|📖;ضُحَى;Douha;Matinée|📖;عَصْر;Asr;Temps, Après-midi|📖;مَغْرِب;Maghrib;Coucher du soleil|📖;عِشَاء;Icha;Soirée, Nuit|
 📖;مَاء;Ma;Eau|📖;بَحْر;Bahr;Mer|📖;نَهْر;Nahr;Fleuve, Rivière|📖;مَطَر;Matar;Pluie|📖;غَيْث;Ghays;Pluie bienfaisante|📖;سَحَاب;Sahab;Nuage|📖;رِيح;Rih;Vent|📖;رَعْد;Rad;Tonnerre|📖;بَرْق;Barq;Éclair|📖;جَبَل;Djabal;Montagne|
 📖;شَجَرَة;Chadjara;Arbre|📖;نَخْل;Nakhl;Palmiers|📖;زَيْتُون;Zaytoun;Olivier|📖;عِنَب;Inab;Raisin|📖;رُمَّان;Roumman;Grenade|📖;تِين;Tin;Figue|📖;عَسَل;Asal;Miel|📖;لَبَن;Laban;Lait|📖;خُبْز;Khoubz;Pain|📖;طَعَام;Taam;Nourriture|
 📖;رِزْق;Rizq;Subsistance|📖;مَال;Mal;Biens, Richesse|📖;ذَهَب;Zahab;Or|📖;فِضَّة;Fidda;Argent (métal)|📖;حَدِيد;Hadid;Fer|📖;حِجَارَة;Hidjara;Pierres|📖;تُرَاب;Tourab;Terre, Poussière|📖;طِين;Tin;Argile|📖;دَابَّة;Dabba;Être vivant|📖;طَيْر;Tayr;Oiseaux|
@@ -820,6 +782,7 @@ const VX={
 };
 Object.entries(VX).forEach(([k,v])=>{VOC[k]=(VOC[k]||[]).concat(P2(v))});
 
+/* 300 VERBES CONJUGUÉS AU PASSÉ, PRÉSENT ET FUTUR */
 const VERBS_RAW = `
 كتب;k;t;b;u;écrire|ذهب;z;h;b;a;aller|جلس;dj;l;s;i;s'asseoir|دخل;d;kh;l;u;entrer|فتح;f;t;h;a;ouvrir|خرج;kh;r;dj;u;sortir|قرأ;q;r;a;a;lire|سمع;s;m;a;a;entendre|نظر;n;z;r;u;regarder|عمل;a;m;l;a;travailler|
 سأل;s;a;l;a;demander|أكل;a;k;l;u;manger|شرب;ch;r;b;a;boire|ركض;r;k;d;u;courir|لعب;l;a;b;a;jouer|فهم;f;h;m;a;comprendre|عرف;a;r;f;i;savoir|ضحك;d;h;k;a;rire|رجع;r;dj;a;i;revenir|وصل;w;s;l;i;arriver|
@@ -854,79 +817,6 @@ const PR=[["أَنَا","Je"],["أَنْتَ","Tu (m.)"],["أَنْتِ","Tu (f.
 const PA=[["ْتُ","tou"],["ْتَ","ta"],["ْتِ","ti"],["َ","a"],["َتْ","at"],["ْنَا","na"],["ْتُمْ","toum"],["ْتُنَّ","tounna"],["ُوا","ou"],["ْنَ","na"]];
 const PP=[["أَ","a"],["تَ","ta"],["تَ","ta"],["يَ","ya"],["تَ","ta"],["نَ","na"],["تَ","ta"],["تَ","ta"],["يَ","ya"],["يَ","ya"]];
 const PX=[["ُ","ou"],["ُ","ou"],["ِينَ","ina"],["ُ","ou"],["ُ","ou"],["ُ","ou"],["ُونَ","ouna"],["ْنَ","na"],["ُونَ","ouna"],["ْنَ","na"]];
-
-const JR=[["🕯️","الأَحَد","Al-Ahad","Dimanche"],["🌙","الإِثْنَيْن","Al-Ithnayn","Lundi"],["🔥","الثُّلَاثَاء","Ath-Thoulatha","Mardi"],["💧","الأَرْبِعَاء","Al-Arbia","Mercredi"],["⚡","الخَمِيس","Al-Khamis","Jeudi"],["🕌","الجُمْعَة","Al-Djomo'a","Vendredi"],["✨","السَّبْت","As-Sabt","Samedi"]];
-const MH=[["🌙","مُحَرَّم","Mouharram","1er mois de l'Hégire"],["🌙","صَفَر","Safar","2e mois"],["🌙","رَبِيع الأَوَّل","Rabi' al-Awwal","3e mois"],["🌙","رَبِيع الثَّانِي","Rabi' ath-Thani","4e mois"],["🌙","جُمَادَى الأُولَى","Djoumada al-Oula","5e mois"],["🌙","جُمَادَى الآخِرَة","Djoumada al-Akhira","6e mois"],["🌙","رَجَب","Radjab","7e mois"],["🌙","شَعْبَان","Cha'ban","8e mois"],["🌙","رَمَضَان","Ramadan","9e mois (jeûne)"],["🌙","شَوَّال","Chawwal","10e mois (Aïd al-Fitr)"],["🌙","ذُو القَعْدَة","Dhou al-Qi'da","11e mois"],["🌙","ذُو الحِجَّة","Dhou al-Hidjdja","12e mois (Hajj & Aïd al-Adha)"]];
-const MG=[["📅","يَنَايِر","Yanayir","Janvier"],["📅","فِبْرَايِر","Fibrayir","Février"],["📅","مَارِس","Maris","Mars"],["📅","أَبْرِيل","Abril","Avril"],["📅","مَايُو","Mayou","Mai"],["📅","يُونْيُو","Youniyou","Juin"],["📅","يُولْيُو","Youliyou","Juillet"],["📅","أَغُسْطُس","Aghoustous","Août"],["📅","سِبْتَمْبِر","Sibtimbir","Septembre"],["📅","أُكْتُوبِر","Ouktoubir","Octobre"],["📅","نُوفَمْبِر","Noufambir","Novembre"],["📅","دِيسَمْبِر","Disambir","Décembre"]];
-
-const KN={
-  piliers:{
-    t:"Les 5 piliers de l'Islam",
-    s:"Les fondements pratiques du croyant",
-    c:"ablutions",
-    i:"mosque",
-    intro:"Les cinq piliers sur lesquels repose la pratique de l'Islam.",
-    items:[
-      ["La Chahada (الشَّهَادَة)","Attester qu'il n'y a de divinité digne d'adoration qu'Allah et que Mouhammad ﷺ est Son messager."],
-      ["La Salat (الصَّلَاة)","Accomplir les cinq prières quotidiennes à leurs heures."],
-      ["La Zakat (الزَّكَاة)","Verser l'aumône obligatoire purificatrice aux ayants droit."],
-      ["Le Sawm (الصَّوْم)","Jeûner le mois béni de Ramadan de l'aube au coucher du soleil."],
-      ["Le Hajj (الحَجّ)","Effectuer le pèlerinage à La Mecque au moins une fois si l'on en a les moyens."]
-    ]
-  },
-  foi:{
-    t:"Les 6 piliers de la foi",
-    s:"Les fondements de la croyance (Al-Iman)",
-    c:"pardon",
-    i:"favorite",
-    intro:"Les six articles essentiels de la foi authentique.",
-    items:[
-      ["La foi en Allah","Croire en Son unicité absolue dans Sa seigneurie, Sa divinité et Ses plus beaux noms."],
-      ["La foi en Ses anges","Croire en l'existence des anges, créatures de lumière obéissant à Allah."],
-      ["La foi en Ses livres","Croire aux Écritures révélées, dont le Coran est la parole finale préservée."],
-      ["La foi en Ses messagers","Croire en tous les prophètes et messagers, d'Adam à Mouhammad ﷺ."],
-      ["La foi au Jour Dernier","Croire à la résurrection, au jugement, au Paradis et à l'Enfer."],
-      ["La foi au destin (Al-Qadar)","Croire que tout ce qui arrive se produit par la science et la volonté d'Allah."]
-    ]
-  },
-  ablutions:{
-    t:"Les ablutions (Al-Woudou)",
-    s:"Se purifier avant la prière",
-    c:"ablutions",
-    i:"water_drop",
-    intro:"Étapes essentielles des ablutions rituelles.",
-    items:[
-      ["L'intention et Bismillah","Formuler l'intention dans son cœur et dire « Bismillâh »."],
-      ["Laver les mains","Laver les mains jusqu'aux poignets trois fois."],
-      ["Rinçage de la bouche et du nez","Rincer la bouche et aspirer/rejeter l'eau dans le nez trois fois."],
-      ["Laver le visage","Laver tout le visage de l'oreille à l'oreille et du front au menton trois fois."],
-      ["Laver les bras","Laver les bras jusqu'aux coudes, en commençant par la droite, trois fois."],
-      ["Essuyer la tête et les oreilles","Passer les mains mouillées sur la tête puis l'intérieur et l'extérieur des oreilles."],
-      ["Laver les pieds","Laver les pieds jusqu'aux chevilles, droite puis gauche, trois fois."]
-    ]
-  },
-  priere:{
-    t:"La prière (As-Salat)",
-    s:"Repères des cinq prières quotidiennes",
-    c:"dhikr",
-    i:"self_improvement",
-    intro:"Les cinq prières prescrites jour et nuit.",
-    items:[
-      ["Al-Fajr (2 rak'at)","À l'aube, avant le lever du soleil."],
-      ["Az-Zohr (4 rak'at)","Après le zénith, au milieu de la journée."],
-      ["Al-'Asr (4 rak'at)","Dans l'après-midi."],
-      ["Al-Maghrib (3 rak'at)","Aussitôt après le coucher du soleil."],
-      ["Al-'Icha (4 rak'at)","À la tombée de la nuit."]
-    ]
-  },
-  alphabet:{
-    t:"Alphabet arabe",
-    s:"28 lettres, voyelles et glisser-déposer",
-    c:"zakat",
-    i:"sort_by_alpha",
-    f:alphaHTML
-  }
-};
 
 let vc="Coran (300 mots)",vq="",vb=0,vbq="";
 
@@ -973,20 +863,17 @@ function conjHTML(){
   </div>`;
 }
 
-/* =========================================================================
-   450 EXERCICES (3 NIVEAUX)
-   ========================================================================= */
-const rng=s=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const mkRng=seed=>{let cur=seed|0;return()=>{cur=(cur+0x6D2B79F5)|0;return rng(cur)}};
-const sh=(R,arr)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=(R()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* 450 EXERCICES ET JEUX ÉDUCATIFS (3 NIVEAUX) */
+const sh=(R,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mkRng=s=>{let st=s|0;return ()=>{st|=0;st=st+0x6D2B79F5|0;let t=Math.imul(st^st>>>15,1|st);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const strip=s=>s.replace(/[\u064B-\u0652\u0670]/g,"");
 const W=[];Object.entries(VOC).forEach(([c,a])=>a.forEach(x=>W.push({c,e:x[0],ar:x[1],ph:x[2],fr:x[3]})));
 const EC={};W.forEach(x=>{if(x.e)EC[x.e]=(EC[x.e]||0)+1});
 const PERM=[0,1,2].map(l=>sh(mkRng(l*31+7),W));
 const PAT=[
-  ["asm","img","asm","let","asm","img","asm","a2f","asm","a2f"],
-  ["asm","aud","asm","f2a","asm","tf","asm","a2f","asm","aud"],
-  ["asm","cj","odd","asm","cj","f2a","asm","odd","cj","dict"]
+  ["asm","img","asm","let","asm","a2f","asm","img","asm","a2f"],
+  ["asm","aud","asm","f2a","asm","tf","asm","aud","asm","f2a"],
+  ["asm","cj","asm","odd","asm","dict","asm","asp","asm","f2a"]
 ];
 const DP=D.map(d=>({...d,tok:d.arabic.split(/\s+/).filter(x=>x&&x!=="•")})).filter(d=>d.tok.length>=3&&d.tok.length<=8);
 const LV=[["debutant","Débutant","🌱"],["moyen","Moyen","🌿"],["pro","Professionnel","🌳"]];
@@ -1012,29 +899,16 @@ function gen1(l,s,i){const n=s*10+i,R=mkRng(l*7919+n*104729+13),t=PAT[l][(i+s)%1
  case"aud":{w=pw(l,n,x=>1);return qa(R,w,dis(R,w,3,true),"ar",{audio:w.ar},"Écoutez et choisissez le mot")}
  case"tf":{w=pw(l,n,x=>1);const ok=R()<.5,o=ok?w:dis(R,w,1,true)[0];return{k:"q",t:"Cette traduction est-elle juste ?",q:{ar:w.ar,fr:o.fr},o:[{t:"Vrai"},{t:"Faux"}],ok:ok?0:1,a:w,say:w.ar}}
  case"let":{const A=AL.filter(x=>x[2].length<=14),x=A[(n*5)%A.length],a=sh(R,[x,...sh(R,A.filter(y=>y[2]!==x[2])).slice(0,3)]);return{k:"q",t:"Quel son fait cette lettre ?",q:{ar:x[0]},o:a.map(y=>({t:y[2]})),ok:a.indexOf(x),say:x[1]}}
- case"cj":{const vi=(n*3)%VB.length,pi=(n*7+s)%10,tn=n%2,f=[...Array(10).keys()].map(x=>cf(vi,x,tn)),ans=f[pi],a=sh(R,[ans,...sh(R,[...new Set(f)].filter(x=>x!==ans)).slice(0,3)]);return{k:"q",t:"Choisissez la bonne forme",q:{fr:`« ${VB[vi][5]} » · ${PR[pi][1]} · ${tn?"présent":"passé"}`,ar:PR[pi][0]},o:a.map(x=>({t:x,ar:true})),ok:a.indexOf(ans),say:ans}}
+ case"cj":{const vi=(n*3)%6,pi=(n*7+s)%10,tn=n%2,f=[...Array(10).keys()].map(x=>cf(vi,x,tn)),ans=f[pi],a=sh(R,[ans,...sh(R,[...new Set(f)].filter(x=>x!==ans)).slice(0,3)]);return{k:"q",t:"Choisissez la bonne forme",q:{fr:`« ${VB[vi][5]} » · ${PR[pi][1]} · ${tn?"présent":"passé"}`,ar:PR[pi][0]},o:a.map(x=>({t:x,ar:true})),ok:a.indexOf(ans),say:ans}}
  case"odd":{const cs=Object.keys(VOC).filter(k=>VOC[k].length>=6&&k!=="Expressions"),c=cs[(n*3+s)%cs.length],it=sh(R,W.filter(x=>x.c===c)).slice(0,3),o=sh(R,W.filter(x=>x.c!==c&&x.c!=="Expressions"))[0],a=sh(R,[...it,o]);return{k:"q",t:"Quel mot est l'intrus ?",q:{},o:a.map(x=>({t:`<span class="ar" style="font-size:24px">${x.ar}</span><small>${x.fr}</small>`})),ok:a.indexOf(o),a:o,say:o.ar}}
- case"asm":{w=pw(l,n,x=>{const q=[...strip(x.ar)].length;return!/[\s؟]/.test(x.ar)&&q>=rg[0]&&q<=rg[1]});return{k:"a",t:"Glissez ou touchez les lettres (droite à gauche)",c:w.e,q:w.fr,a:[...strip(w.ar)],j:"",say:w.ar}}
+ case"asm":{w=pw(l,n,x=>{const q=[...strip(x.ar)].length;return!/[\s؟]/.test(x.ar)&&q>=rg[0]&&q<=rg[1]});return{k:"a",t:"Glissez ou touchez les lettres (droite → gauche)",c:w.e,q:w.fr,a:[...strip(w.ar)],j:"",say:w.ar}}
  case"dict":{w=pw(l,n,x=>{const q=[...strip(x.ar)].length;return!/[\s؟]/.test(x.ar)&&q>=5&&q<=7});return{k:"a",t:"Écoutez et formez le mot",c:"",q:"",a:[...strip(w.ar)],j:"",audio:w.ar,say:w.ar}}
  default:{const d=DP[(n*3+s)%DP.length];return{k:"a",t:"Remettez l'invocation dans l'ordre",c:"🤲",q:d.french,a:d.tok,j:" ",say:d.arabic}}
  }}
 const genSeries=(l,s)=>Array.from({length:10},(_,i)=>{const E=gen1(l,s,i);if(E.k==="a"){const R=mkRng(l*13+s*17+i);let t;do{t=sh(R,E.a.map((x,k)=>({id:k,t:x})))}while(E.a.length>1&&new Set(E.a).size>1&&t.every((x,k)=>x.id===k));E.tl=t;E.sl=E.a.map(()=>null)}return E});
 
 let GM=null,dg=null,gl=0;
-function gamesHTML(){
-  const g=GS(),tot=Object.values(g).reduce((a,x)=>a+stars(x.b),0);
-  return `
-  <div class="lc" style="margin-bottom:16px;background:linear-gradient(135deg,var(--pc),var(--gc))">
-    <div class="row"><b style="font-size:19px;color:var(--p)">Duel Amis · Code Secret</b><span class="ms f" style="color:var(--p)">key</span></div>
-    <p class="sub" style="margin:6px 0 12px">Jouez à 2 ou 3 téléphones en temps réel avec un code secret : recevez les mêmes questions et le plus rapide avec la bonne réponse gagne !</p>
-    <div class="acts2" style="margin-top:0">
-      <button class="pr rip" data-go="multi"><span class="ms">key</span>Créer ou Entrer un Code</button>
-    </div>
-  </div>
-  <p class="sub">450 exercices : 3 niveaux, 15 séries de 10 jeux. ⭐ ${tot} / 135</p>
-  <div class="chips">${LV.map((x,i)=>`<button class="chip rip ${i===gl?"on":""}" data-gl="${i}">${x[2]} ${x[1]}</button>`).join("")}</div>
-  <div class="sg">${Array.from({length:15},(_,s)=>{const b=(g[gl+"-"+s]||{}).b;return `<button class="st rip" data-ser="${s}"><b>${s+1}</b><span>${b==null?"Série":b+" / 10"}</span><i>${"⭐".repeat(stars(b))||"☆"}</i></button>`}).join("")}</div>`;
-}
+function gamesHTML(){const g=GS(),tot=Object.values(g).reduce((a,x)=>a+stars(x.b),0);return `<p class="sub">450 exercices : 3 niveaux, 15 séries de 10 jeux. ⭐ ${tot} / 135</p><div class="chips">${LV.map((x,i)=>`<button class="chip rip ${i===gl?"on":""}" data-gl="${i}">${x[2]} ${x[1]}</button>`).join("")}</div><div class="sg">${Array.from({length:15},(_,s)=>{const b=(g[gl+"-"+s]||{}).b;return `<button class="st rip" data-ser="${s}"><b>${s+1}</b><span>${b==null?"Série":b+" / 10"}</span><i>${"⭐".repeat(stars(b))||"☆"}</i></button>`}).join("")}</div>`}
 
 function startSeries(l,s){
   GM={l,s,L:genSeries(l,s),i:0,sc:0,sel:null};
@@ -1059,379 +933,307 @@ function gNext(){GM.i++;GM.sel=null;if(GM.i>=10)return gEnd();gRender(1)}
 function gEnd(){const g=GS(),k=GM.l+"-"+GM.s,n=stars(GM.sc);g[k]={b:Math.max(GM.sc,(g[k]||{}).b||0)};ls.set("nour_games",JSON.stringify(g));if(n){sWIN();burst(innerWidth/2,innerHeight/3)}else sKO();
  $("#kb").innerHTML=`<div class="empty"><div style="font-size:64px">${"⭐".repeat(n)||"💪"}</div><b style="font-size:24px">${GM.sc} / 10</b><p>${n===3?"Machâ'Allah, parfait !":n?"Bien joué !":"Continuez, vous allez y arriver."}</p><div class="acts2" style="flex-direction:column;margin-top:14px">${GM.s<14?'<button id="gx" class="pr rip">Série suivante</button>':""}<button id="gr" class="rip">Rejouer</button><button id="gb" class="rip">Toutes les séries</button></div></div>`}
 
-addEventListener("pointermove",e=>{
-  if(!dg)return;
-  if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)>6)dg.m=true;
-  dg.c.style.left=e.clientX-dg.ox+"px";
-  dg.c.style.top=e.clientY-dg.oy+"px";
-});
-
-addEventListener("pointerup",e=>{
-  if(!dg)return;
-  const d=dg;dg=null;d.c.remove();
-  if(d.mode==="exo"){
-    const E=GM&&GM.L&&GM.L[GM.i];if(!E)return;
-    const at=E.sl.indexOf(d.id);
-    if(!d.m){sTap();if(at>=0)E.sl[at]=null;else{const f=E.sl.indexOf(null);if(f>=0)E.sl[f]=d.id}}
-    else{const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest(".sl");if(sl){const si=+sl.dataset.i,pv=E.sl[si];if(at>=0)E.sl[at]=pv;E.sl[si]=d.id;sTap()}else if(at>=0)E.sl[at]=null}
-    aCheck();
-  }else if(d.mode==="alpha"){
-    const at=alphaDropFilled.indexOf(d.id);
-    if(!d.m){
-      sTap();
-      if(at>=0)alphaDropFilled[at]=null;
-      else{const f=alphaDropFilled.indexOf(null);if(f>=0)alphaDropFilled[f]=d.id}
-    }else{
-      const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest(".sl[data-aslot]");
-      if(sl){const si=+sl.dataset.aslot,pv=alphaDropFilled[si];if(at>=0)alphaDropFilled[at]=pv;alphaDropFilled[si]=d.id;sTap()}
-      else if(at>=0)alphaDropFilled[at]=null;
-    }
-    openKnow("alphabet",1,true);
-  }
-});
-
-addEventListener("pointercancel",()=>{
-  if(dg){dg.c.remove();dg=null;if(GM&&GM.L)gRender()}
-});
-
 /* =========================================================================
-   MULTIJOUEUR RÉEL ENTRE TÉLÉPHONES PAR CODE SECRET + FIREBASE RTDB
+   MODE DUEL AMIS PAR CODE SECRET EN LIGNE (2 OU 3 JOUEURS)
    ========================================================================= */
-const DEVICE_ID = ls.get("nour_dev_id","") || (()=>{const id="DEV_"+Math.random().toString(36).slice(2,10);ls.set("nour_dev_id",id);return id})();
-
-let MP={
-  view:"menu",     // "menu" | "host" | "join" | "wait_join"
-  role:null,       // "host" | "join"
-  mySlot:1,        // 1, 2 ou 3
-  count:2,         // 2 ou 3 joueurs
+const MP={
+  view:"menu", // menu | host | join | wait_join | play | end
+  count:2,
   code:"",
-  players:{},      // { p1: {id, name, joinedAt}, p2: ..., p3: ... }
-  active:false,
+  role:null, // host | join
+  mySlot:1,
+  players:{},
+  scores:[0,0],
   qIndex:0,
-  startTime:0,
-  answeredBy:null, // {player: 1|2|3, ms: number, ok: boolean}
-  scores:[0,0,0],
+  answeredBy:null,
   questions:[],
-  unsub:null
+  unsub:null,
+  lastRoomData:null,
+  pendingNextTimer:null
 };
 
 function genSecretCode(){
   const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let r="";
-  for(let i=0;i<6;i++)r+=chars[Math.floor(Math.random()*chars.length)];
-  return r;
+  let out="ND-";
+  for(let i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+  return out;
 }
 
 function parseSecretCode(raw){
-  if(!raw)return null;
-  const cleaned = String(raw).trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");
-  if(cleaned.length < 4)return null;
-  return cleaned;
+  return (raw||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").trim();
 }
 
-function buildDuelQuestions(seedStr){
-  let h=2166136261;
-  for(let i=0;i<seedStr.length;i++){h^=seedStr.charCodeAt(i);h=Math.imul(h,16777619)}
-  const R=mkRng(h);
+function buildDuelQuestions(code){
+  let seed=0;
+  for(let i=0;i<code.length;i++)seed=(seed*31+code.charCodeAt(i))|0;
+  const R=mkRng(seed||2026);
   const qs=[];
-  for(let k=0;k<8;k++){
-    const w=W[(Math.floor(R()*W.length)+k)%W.length];
-    const ds=dis(R,w,3,false);
-    qs.push(qa(R,w,ds,"fr",{ar:w.ar,ph:w.ph},"Que signifie ce mot arabe ?"));
+  for(let i=0;i<10;i++){
+    const target=W[Math.floor(R()*W.length)];
+    const distractors=dis(R,target,3,false);
+    const opts=sh(R,[target,...distractors]);
+    qs.push({
+      promptAr:target.ar,
+      promptFr:target.fr,
+      options:opts.map(o=>o.fr),
+      okIndex:opts.indexOf(target)
+    });
   }
   return qs;
 }
 
 function leaveDuelRoom(){
-  if(MP.unsub){
-    try{MP.unsub()}catch(e){}
-    MP.unsub=null;
-  }
+  if(MP.pendingNextTimer){clearTimeout(MP.pendingNextTimer);MP.pendingNextTimer=null}
+  if(typeof MP.unsub==="function"){try{MP.unsub()}catch(_){}}
+  MP.unsub=null;
+  MP.lastRoomData=null;
 }
 
-function hostCreateRoom(){
-  leaveDuelRoom();
-  MP.code = genSecretCode();
-  MP.role = "host";
-  MP.mySlot = 1;
-  MP.active = false;
-  MP.qIndex = 0;
-  MP.answeredBy = null;
-  MP.scores = Array(MP.count).fill(0);
-  MP.players = { p1: { id: DEVICE_ID, name: "Joueur 1 (Hôte)", joinedAt: Date.now() } };
-  MP.questions = buildDuelQuestions(MP.code);
-
-  if(window.nourRTDB){
-    window.nourRTDB.createRoom(MP.code, {
-      code: MP.code,
-      count: MP.count,
-      status: "waiting",
-      qIndex: 0,
-      scores: MP.scores,
-      answeredBy: null,
-      players: MP.players,
-      updatedAt: Date.now()
-    });
-    MP.unsub = window.nourRTDB.listenRoom(MP.code, onRemoteRoomUpdate);
-  }
-}
-
-function joinRoomWithCode(rawCode){
-  const valid = parseSecretCode(rawCode);
-  if(!valid){
-    snack("Entrez un code secret valide (au moins 4 caractères).");
-    return;
-  }
-  leaveDuelRoom();
-  MP.code = valid;
-  MP.role = "join";
-  MP.questions = buildDuelQuestions(MP.code);
-  MP.view = "wait_join";
-
-  if(!window.nourRTDB){
-    snack("Connexion réseau requise pour rejoindre un autre téléphone.");
-    openKnow("multi",1,true);
-    return;
-  }
-
-  window.nourRTDB.joinRoom(MP.code, DEVICE_ID, MP.count).then(res=>{
-    if(!res || !res.ok){
-      snack(res && res.reason ? res.reason : "Code secret introuvable ou salon complet.");
-      MP.view = "join";
-      openKnow("multi",1,true);
-      return;
-    }
-    MP.mySlot = res.slot;
-    if(res.count) MP.count = res.count;
-    MP.unsub = window.nourRTDB.listenRoom(MP.code, onRemoteRoomUpdate);
-    snack("Connecté en tant que Joueur " + MP.mySlot + " !");
-    openKnow("multi",1,true);
+function waitForRTDB(timeoutMs=3500){
+  return new Promise(resolve=>{
+    if(window.nourRTDB)return resolve(window.nourRTDB);
+    const start=Date.now();
+    const t=setInterval(()=>{
+      if(window.nourRTDB){clearInterval(t);resolve(window.nourRTDB)}
+      else if(Date.now()-start>=timeoutMs){clearInterval(t);resolve(null)}
+    },80);
   });
 }
 
-function onRemoteRoomUpdate(data){
-  if(!data || data.code !== MP.code)return;
-  const wasActive = MP.active;
-  const prevQ = MP.qIndex;
-
-  MP.count = data.count || MP.count;
-  MP.players = data.players || {};
-  MP.scores = Array.isArray(data.scores) ? data.scores : Array(MP.count).fill(0);
-  MP.qIndex = typeof data.qIndex === "number" ? data.qIndex : 0;
-  MP.answeredBy = data.answeredBy || null;
-  MP.active = (data.status === "playing");
-
-  if(!MP.questions.length) MP.questions = buildDuelQuestions(MP.code);
-
-  if((!wasActive && MP.active) || prevQ !== MP.qIndex){
-    MP.startTime = performance.now();
-  }
-  if(data.status === "finished"){
-    MP.active = false;
-    MP.qIndex = MP.questions.length;
-  }
-
-  if($("#know").classList.contains("open") && $("#kt").textContent.includes("Duel")){
-    openKnow("multi",1,true);
-  }
-}
-
-function startHostDuel(){
-  if(!MP.code)return;
-  MP.active = true;
-  MP.qIndex = 0;
-  MP.answeredBy = null;
-  MP.scores = Array(MP.count).fill(0);
-  MP.startTime = performance.now();
-  if(window.nourRTDB){
-    window.nourRTDB.updateRoom(MP.code, {
-      status: "playing",
-      qIndex: 0,
-      answeredBy: null,
-      scores: MP.scores,
-      updatedAt: Date.now()
-    });
-  }
-  history.pushState({scr:curScr,know:"multi",inDuel:true},"","#duel-play");
+async function hostCreateRoom(){
+  leaveDuelRoom();
+  MP.code=genSecretCode();
+  MP.role="host";
+  MP.mySlot=1;
+  MP.qIndex=0;
+  MP.answeredBy=null;
+  MP.scores=Array(MP.count).fill(0);
+  MP.players={p1:{id:DEVICE_ID,name:"Joueur 1 (Hôte)",joinedAt:Date.now()}};
+  MP.questions=buildDuelQuestions(MP.code);
+  MP.view="host";
   openKnow("multi",1,true);
-}
 
-function submitDuelAnswer(optIdx){
-  if(!MP.active || MP.answeredBy !== null)return;
-  const q = MP.questions[MP.qIndex];
-  const elapsed = Math.max(120, Math.round(performance.now() - MP.startTime));
-  if(optIdx === q.ok){
-    const winnerObj = { player: MP.mySlot, ms: elapsed, ok: true };
-    const newScores = [...MP.scores];
-    newScores[MP.mySlot - 1] = (newScores[MP.mySlot - 1] || 0) + 1;
-    sOK(); vib(30);
-    if(window.nourRTDB){
-      window.nourRTDB.claimAnswer(MP.code, MP.qIndex, winnerObj, newScores);
-    }else{
-      MP.answeredBy = winnerObj;
-      MP.scores = newScores;
-      openKnow("multi",1,true);
-    }
-  }else{
-    sKO(); vib([80,40,80]); flash();
-    snack("Mauvaise réponse ! Attendez la prochaine question.");
+  const rtdb=await waitForRTDB();
+  if(!rtdb){snack("Connexion Internet indisponible.");return}
+  try{
+    await rtdb.createRoom(MP.code,{
+      code:MP.code,
+      count:MP.count,
+      status:"waiting",
+      qIndex:0,
+      scores:MP.scores,
+      answeredBy:null,
+      players:MP.players,
+      updatedAt:Date.now()
+    });
+    MP.unsub=rtdb.listenRoom(MP.code,onRemoteRoomUpdate);
+    snack("Salon créé ! Code secret : "+MP.code);
+  }catch(e){
+    snack("Erreur en ligne : "+(e&&e.message?e.message:"réseau indisponible"));
   }
 }
 
-function nextDuelQuestion(){
-  const nextIdx = MP.qIndex + 1;
-  const finished = nextIdx >= MP.questions.length;
-  if(window.nourRTDB){
-    window.nourRTDB.updateRoom(MP.code, {
-      status: finished ? "finished" : "playing",
-      qIndex: nextIdx,
-      answeredBy: null,
-      updatedAt: Date.now()
-    });
-  }else{
-    MP.qIndex = nextIdx;
-    MP.answeredBy = null;
-    if(finished)MP.active = false;
+async function joinRoomWithCode(rawCode){
+  const valid=parseSecretCode(rawCode);
+  if(valid.length<4){snack("Entrez un code secret valide.");return}
+  leaveDuelRoom();
+  MP.code=valid;
+  MP.role="join";
+  MP.questions=buildDuelQuestions(MP.code);
+  MP.view="wait_join";
+  openKnow("multi",1,true);
+
+  const rtdb=await waitForRTDB();
+  if(!rtdb){
+    snack("Connexion Internet indisponible.");
+    MP.view="join";
+    openKnow("multi",1,true);
+    return;
+  }
+  try{
+    const res=await rtdb.joinRoom(MP.code,DEVICE_ID,MP.count);
+    if(!res||!res.ok){
+      snack(res&&res.reason?res.reason:"Code secret introuvable ou salon complet.");
+      MP.view="join";
+      openKnow("multi",1,true);
+      return;
+    }
+    MP.mySlot=res.slot;
+    if(res.count)MP.count=res.count;
+    MP.unsub=rtdb.listenRoom(MP.code,onRemoteRoomUpdate);
+    snack("Connecté en tant que Joueur "+MP.mySlot);
+    openKnow("multi",1,true);
+  }catch(e){
+    snack("Erreur de connexion : "+(e&&e.message?e.message:"vérifiez le code"));
+    MP.view="join";
     openKnow("multi",1,true);
   }
+}
+
+function onRemoteRoomUpdate(room){
+  if(!room||typeof room!=="object")return;
+  MP.lastRoomData=room;
+  if(room.count)MP.count=room.count;
+  MP.players=room.players||{};
+  MP.scores=Array.isArray(room.scores)?room.scores:Array(MP.count).fill(0);
+  const prevQ=MP.qIndex;
+  const prevAns=MP.answeredBy;
+  MP.qIndex=typeof room.qIndex==="number"?room.qIndex:0;
+  MP.answeredBy=room.answeredBy||null;
+
+  if(room.status==="playing" && MP.view!=="play"){
+    MP.view="play";
+  }else if(room.status==="finished" && MP.view!=="end"){
+    MP.view="end";
+  }
+
+  // Si l'hôte est connecté et qu'une première bonne réponse est enregistrée, passer à la question suivante après 1.4s
+  if(MP.role==="host" && room.status==="playing" && room.answeredBy && (!prevAns || prevQ!==MP.qIndex) && !MP.pendingNextTimer){
+    MP.pendingNextTimer=setTimeout(async ()=>{
+      MP.pendingNextTimer=null;
+      const rtdb=window.nourRTDB;
+      if(!rtdb||!MP.code)return;
+      const nextIdx=MP.qIndex+1;
+      if(nextIdx>=MP.questions.length){
+        await rtdb.updateRoom(MP.code,{status:"finished",answeredBy:null,updatedAt:Date.now()});
+      }else{
+        await rtdb.updateRoom(MP.code,{qIndex:nextIdx,answeredBy:null,updatedAt:Date.now()});
+      }
+    },1400);
+  }
+
+  if($("#know").classList.contains("open") && $("#kt").textContent===KN.multi.t){
+    openKnow("multi",1,true);
+  }
+}
+
+async function startHostDuel(){
+  const rtdb=await waitForRTDB();
+  if(!rtdb)return snack("Connexion Internet indisponible.");
+  const maxP=MP.count;
+  const sc=Array(maxP).fill(0);
+  await rtdb.updateRoom(MP.code,{
+    status:"playing",
+    qIndex:0,
+    answeredBy:null,
+    scores:sc,
+    updatedAt:Date.now()
+  });
+}
+
+async function submitDuelChoice(optIdx){
+  if(MP.view!=="play"||MP.answeredBy)return;
+  const q=MP.questions[MP.qIndex];
+  if(!q)return;
+  if(optIdx!==q.okIndex){
+    sKO();vib([80,40,80]);flash();
+    snack("Mauvaise réponse, réessayez vite !");
+    return;
+  }
+  sOK();vib(35);
+  const rtdb=await waitForRTDB();
+  if(!rtdb)return snack("Connexion Internet indisponible.");
+  const newScores=[...MP.scores];
+  while(newScores.length<MP.count)newScores.push(0);
+  const idx=Math.max(0,MP.mySlot-1);
+  newScores[idx]=(newScores[idx]||0)+1;
+  const winnerObj={slot:MP.mySlot,id:DEVICE_ID,name:"Joueur "+MP.mySlot,at:Date.now()};
+  MP.answeredBy=winnerObj;
+  MP.scores=newScores;
+  openKnow("multi",1,true);
+  await rtdb.claimAnswer(MP.code,MP.qIndex,winnerObj,newScores);
+}
+
+function playersHTML(){
+  const arr=[];
+  for(let s=1;s<=MP.count;s++){
+    const p=MP.players["p"+s];
+    const isMe=s===MP.mySlot;
+    arr.push(`<div class="p-row ${isMe?"me":""}">
+      <span>${p?("✓ "+p.name):"⏳ En attente du Joueur "+s+"..."}</span>
+      <b>${MP.scores[s-1]||0} pt(s)</b>
+    </div>`);
+  }
+  return `<div class="p-list">${arr.join("")}</div>`;
 }
 
 function multiHTML(){
-  const joinedKeys = Object.keys(MP.players || {});
-  const joinedCount = joinedKeys.length;
-
-  // 1) Partie en cours (synchronisée sur tous les téléphones)
-  if(MP.active){
-    const q = MP.questions[MP.qIndex];
-    const locked = MP.answeredBy !== null;
-    const badgesHTML = Array.from({length:MP.count},(_,idx)=>{
-      const pNum = idx+1;
-      const isWinner = locked && MP.answeredBy.player === pNum;
-      const isMe = MP.mySlot === pNum;
-      return `<span class="p-badge ${isWinner?"win":""} ${isMe?"me":""}">J${pNum}${isMe?" (Moi)":""} : ${MP.scores[idx]||0} pt</span>`;
-    }).join("");
-
-    return `
-    <div class="gm">
-      <div class="row"><small>Code ${MP.code} · Joueur ${MP.mySlot}</small><small>Question ${MP.qIndex+1} / ${MP.questions.length}</small></div>
-      <div class="bar2"><i style="width:${(MP.qIndex/MP.questions.length)*100}%"></i></div>
-      <div class="row" style="flex-wrap:wrap;gap:6px;margin:4px 0">${badgesHTML}</div>
-      ${q.q.ar?`<div class="gc ar" style="font-size:48px">${q.q.ar}</div>`:""}
-      <b class="gq big">${q.t}</b>
-      <div class="op">
-        ${q.o.map((o,j)=>`<button class="opt rip ${locked?(j===q.ok?"good":""):""}" data-mp-o="${j}" ${locked?"disabled":""}>${o.t}</button>`).join("")}
-      </div>
-      ${locked
-        ? `<p class="ft g">Joueur ${MP.answeredBy.player} a répondu en premier (${(MP.answeredBy.ms/1000).toFixed(2)}s) ! Réponse : ${q.o[q.ok].t}</p>
-           ${MP.role==="host"
-             ? `<div class="acts2"><button class="pr rip" id="mp-next">${MP.qIndex<MP.questions.length-1?"Question suivante":"Voir le classement"}</button></div>`
-             : `<p class="sub" style="text-align:center;margin-top:8px">En attente de l'hôte pour la suite...</p>`}`
-        : `<p class="sub" style="margin-top:8px;text-align:center">Touchez la bonne réponse le plus vite possible !</p>`
-      }
+  if(MP.view==="host"){
+    return `<div class="mp-box">
+      <div class="row"><b style="color:var(--p)">Salon créé (${MP.count} joueurs)</b><span class="tag c-pardon">En ligne</span></div>
+      <p class="sub" style="margin:8px 0 4px">Partagez ce code secret à vos amis :</p>
+      <div class="code-badge" id="mp-secret-code">${MP.code}</div>
+      <div class="acts2" style="margin-top:8px"><button class="rip" id="mp-copy-code"><span class="ms" style="font-size:18px">content_copy</span>Copier le code</button></div>
+      <h3 class="lb" style="margin-top:16px">Joueurs connectés</h3>
+      ${playersHTML()}
+      <div class="acts2"><button class="pr rip" id="mp-start-btn">Démarrer le duel</button><button class="rip" id="mp-quit-btn">Quitter</button></div>
     </div>`;
   }
 
-  // 2) Fin de partie : classement final
-  if(MP.questions.length && MP.qIndex >= MP.questions.length){
-    const maxSc = Math.max(...MP.scores);
-    const winners = MP.scores.map((sc,i)=>sc===maxSc?`Joueur ${i+1}`:null).filter(Boolean);
-    return `
-    <div class="empty">
-      <div style="font-size:60px">🏆</div>
-      <b style="font-size:24px;color:var(--p)">Gagnant : ${winners.join(" & ")}</b>
-      <div style="margin:14px 0;display:flex;flex-direction:column;gap:8px">
-        ${MP.scores.map((sc,i)=>`<div class="kc" style="justify-content:space-between"><b>Joueur ${i+1}${MP.mySlot===i+1?" (Moi)":""}</b><b>${sc} / ${MP.questions.length} pts</b></div>`).join("")}
-      </div>
-      <div class="acts2">
-        ${MP.role==="host"?`<button class="pr rip" id="mp-replay">Rejouer</button>`:""}
-        <button class="rip" id="mp-lobby">Quitter le salon</button>
-      </div>
+  if(MP.view==="join"){
+    return `<div class="mp-box">
+      <b style="font-size:18px;color:var(--p)">Rejoindre avec un code secret</b>
+      <p class="sub" style="margin:8px 0 12px">Entrez le code secret donné par l'hôte :</p>
+      <input id="mp-join-input" class="code-input" type="text" maxlength="12" placeholder="EX : ND-A7K2" value="${MP.code}">
+      <div class="acts2"><button class="pr rip" id="mp-join-submit">Se connecter</button><button class="rip" id="mp-back-menu">Retour</button></div>
     </div>`;
   }
 
-  // 3) Salle d'attente Hôte (Code secret à partager + copier)
-  if(MP.view === "host"){
-    const readyToStart = joinedCount >= 2;
-    return `
-    <div class="chips" style="margin:0 0 12px;padding:0">
+  if(MP.view==="wait_join"){
+    return `<div class="mp-box">
+      <div class="row"><b style="color:var(--p)">Connecté · Code ${MP.code}</b><span class="tag c-ablutions">Joueur ${MP.mySlot}</span></div>
+      <p class="sub" style="margin:10px 0">En attente du lancement de la partie par l'hôte...</p>
+      ${playersHTML()}
+      <div class="acts2"><button class="rip" id="mp-quit-btn">Quitter</button></div>
+    </div>`;
+  }
+
+  if(MP.view==="play"){
+    const q=MP.questions[MP.qIndex]||MP.questions[0];
+    const locked=!!MP.answeredBy;
+    const iWon=locked && MP.answeredBy.id===DEVICE_ID;
+    return `<div class="mp-box">
+      <div class="row"><small>Question ${MP.qIndex+1} / ${MP.questions.length}</small><small>Vous : Joueur ${MP.mySlot}</small></div>
+      <div class="bar2" style="margin:8px 0 12px"><i style="width:${(MP.qIndex/MP.questions.length)*100}%"></i></div>
+      <div class="gc ar" style="font-size:48px;text-align:center;margin:4px 0">${q.promptAr}</div>
+      <p class="sub" style="text-align:center;margin-bottom:10px">Premier à trouver la bonne traduction gagne le point !</p>
+      <div class="op">${q.options.map((opt,j)=>`<button class="opt rip ${locked && j===q.okIndex?"good":""}" data-mp-o="${j}" ${locked?"disabled":""}>${opt}</button>`).join("")}</div>
+      ${locked?`<p class="ft ${iWon?"g":"r"}" style="margin-top:12px">${iWon?"Bravo ! Vous avez répondu en premier !":"Point remporté par "+MP.answeredBy.name}</p>`:""}
+      ${playersHTML()}
+    </div>`;
+  }
+
+  if(MP.view==="end"){
+    let bestScore=-1,winnerLabel="";
+    for(let s=1;s<=MP.count;s++){
+      const sc=MP.scores[s-1]||0;
+      if(sc>bestScore){bestScore=sc;winnerLabel="Joueur "+s}
+    }
+    return `<div class="mp-box" style="text-align:center">
+      <div style="font-size:56px">🏆</div>
+      <h3 class="lb" style="justify-content:center;font-size:22px;margin:8px 0">Vainqueur : ${winnerLabel} (${bestScore} pt(s))</h3>
+      ${playersHTML()}
+      <div class="acts2"><button class="pr rip" id="mp-back-menu">Nouveau duel</button><button class="rip" id="mp-quit-btn">Quitter</button></div>
+    </div>`;
+  }
+
+  return `<div class="mp-box">
+    <b style="font-size:18px;color:var(--p)">Duel à 2 ou 3 joueurs par code secret</b>
+    <p class="sub" style="margin:8px 0 12px">Mêmes questions pour tous : le premier à bien répondre gagne le point.</p>
+    <div class="chips" style="margin:0 0 14px;padding:0">
       <button class="chip rip ${MP.count===2?"on":""}" data-mp-cnt="2">2 Joueurs</button>
       <button class="chip rip ${MP.count===3?"on":""}" data-mp-cnt="3">3 Joueurs</button>
-      <button class="chip rip" id="mp-new-code"><span class="ms" style="font-size:18px">refresh</span>Nouveau code</button>
     </div>
-    <div class="qr-box">
-      <span class="sub" style="margin:0">Votre code secret à partager :</span>
-      <span class="code-pill">${MP.code}</span>
-      <button class="chip rip" id="mp-copy-code"><span class="ms" style="font-size:18px">content_copy</span>Copier le code secret</button>
-      <p class="sub" style="margin:4px 0 0;text-align:center">Joueurs connectés : <b>${joinedCount} / ${MP.count}</b></p>
-      <div class="row" style="flex-wrap:wrap;gap:6px;justify-content:center">
-        ${Array.from({length:MP.count},(_,i)=>{
-          const p = MP.players["p"+(i+1)];
-          return `<span class="p-badge ${p?"win":""}">${p ? "✓ Joueur "+(i+1) : "⏳ En attente J"+(i+1)}</span>`;
-        }).join("")}
-      </div>
-      <div class="acts2" style="width:100%;margin-top:6px">
-        <button class="pr rip" id="mp-start" ${readyToStart?"":"disabled"} style="${readyToStart?"":"opacity:.45"}"><span class="ms">play_arrow</span>${readyToStart?"Démarrer le duel":"En attente d'un ami..."}</button>
-        <button class="rip" id="mp-back-menu">Annuler</button>
-      </div>
-    </div>`;
-  }
-
-  // 4) Salle d'attente Joueur invité après saisie du code secret
-  if(MP.view === "wait_join"){
-    return `
-    <div class="qr-box">
-      <span class="ms f" style="font-size:48px;color:var(--e)">check_circle</span>
-      <b style="font-size:19px;color:var(--p)">Connecté avec le code ${MP.code}</b>
-      <p class="sub" style="margin:0;text-align:center">Vous êtes le <b>Joueur ${MP.mySlot}</b>. En attente du lancement par l'hôte...</p>
-      <div class="acts2" style="width:100%">
-        <button class="rip" id="mp-back-menu">Quitter</button>
-      </div>
-    </div>`;
-  }
-
-  // 5) Vue Rejoindre avec un code secret
-  if(MP.view === "join"){
-    return `
-    <div class="qr-box">
-      <span class="ms f" style="font-size:42px;color:var(--p)">key</span>
-      <b style="font-size:18px;color:var(--p)">Entrer le code secret de l'hôte</b>
-      <p class="sub" style="margin:0;text-align:center">Demandez le code secret à votre ami puis validez pour rejoindre la partie.</p>
-      <label class="search" style="width:100%;height:54px"><span class="ms">lock</span><input id="mp-manual-code" type="text" maxlength="12" autocomplete="off" placeholder="Code secret (ex. K7M9P2)" style="text-transform:uppercase;letter-spacing:2px;font-weight:900"></label>
-      <div class="acts2" style="width:100%;margin-top:4px">
-        <button class="pr rip" id="mp-confirm-join"><span class="ms">login</span>Rejoindre</button>
-        <button class="rip" id="mp-back-menu">Retour</button>
-      </div>
-    </div>`;
-  }
-
-  // 6) Écran d'accueil du Duel par Code Secret
-  return `
-  <p class="sub">Affrontez 1 ou 2 amis depuis leurs téléphones grâce à un code secret : même question simultanée, le premier avec la bonne réponse gagne le point.</p>
-  <div class="mp-choose">
-    <button class="mp-card rip" id="mp-go-host">
-      <span class="mi"><span class="ms f">key</span></span>
-      <div>
-        <b>Créer un code secret</b>
-        <small>Générer un code pour 2 ou 3 joueurs et attendre vos amis</small>
-      </div>
-    </button>
-    <button class="mp-card rip" id="mp-go-join">
-      <span class="mi"><span class="ms f">login</span></span>
-      <div>
-        <b>Rejoindre avec un code secret</b>
-        <small>Saisir le code secret partagé par l'hôte</small>
-      </div>
-    </button>
+    <div class="acts2" style="flex-direction:column;gap:10px">
+      <button class="pr rip" id="mp-host-btn"><span class="ms" style="font-size:20px;margin-right:6px">vpn_key</span>Créer un salon (Code secret)</button>
+      <button class="rip" id="mp-open-join-btn"><span class="ms" style="font-size:20px;margin-right:6px">login</span>Rejoindre avec un code secret</button>
+    </div>
   </div>`;
 }
 
 Object.assign(KN,{
-vocab:{t:"Vocabulaire & 300 mots du Coran",s:"300 mots coraniques + thèmes illustrés",c:"mariage",i:"photo_library",f:vocabHTML},
-jours:{t:"Les jours de la semaine",s:"Du dimanche au samedi",c:"zakat",i:"calendar_today",f:()=>wordsHTML(JR)+`<p class="sub" style="margin-top:14px">Le vendredi (الجمعة) est le jour de la prière collective.</p>`},
-mois:{t:"Les mois de l'Hégire et civil",s:"Calendrier lunaire et grégorien",c:"dhikr",i:"calendar_month",f:()=>`<h3 class="lb">Mois islamiques (Hégire)</h3>${wordsHTML(MH)}<h3 class="lb">Mois du calendrier civil</h3>${wordsHTML(MG)}<p class="sub" style="margin-top:14px">Les noms des mois civils varient selon les pays arabes.</p>`},
-conj:{t:"Conjugaison (300 verbes)",s:"Passé, Présent et Futur",c:"detresse",i:"edit_note",f:conjHTML},
-exo:{t:"450 Exercices (3 niveaux)",s:"Débutant, Moyen et Professionnel",c:"ablutions",i:"sports_esports",f:gamesHTML},
-multi:{t:"Duel Amis · Code Secret",s:"2 ou 3 téléphones · Choix multiple rapide",c:"pardon",i:"key",f:multiHTML}
+  exo:{t:"450 Exercices (3 niveaux)",s:"Débutant, Moyen et Professionnel",c:"ablutions",i:"sports_esports",f:gamesHTML},
+  multi:{t:"Duel Amis (Code Secret)",s:"2 ou 3 joueurs en ligne",c:"pardon",i:"groups",f:multiHTML}
 });
 
 const knHTML=K=>{let n=0;return (K.intro?`<p class="sub">${K.intro}</p>`:"")+K.items.map(x=>typeof x==="string"?(n=0,`<h3 class="lb">${x}</h3>`):`<div class="kc"><span class="kn">${++n}</span><div><b>${x[0]}</b>${x[1]?`<p>${x[1]}</p>`:""}</div></div>`).join("")+`<p class="sub" style="margin-top:16px">${K.note?K.note+" ":""}Vérifiez toujours auprès d'un savant ou d'un recueil reconnu.</p>`};
@@ -1441,9 +1243,6 @@ function openKnow(k,keep,fromPop){
   $("#kt").textContent=K.t;
   $("#kb").innerHTML=K.f?K.f():knHTML(K);
   $("#know").classList.add("open");
-  if(k==="multi" && MP.view==="join"){
-    setTimeout(()=>{const inp=$("#mp-manual-code");if(inp)inp.focus()},50);
-  }
   if(!keep)$("#know").scrollTop=0;
   if(!keep && !fromPop){
     history.pushState({scr:curScr,know:k},"","#know-"+k);
@@ -1451,49 +1250,100 @@ function openKnow(k,keep,fromPop){
 }
 
 const ISLAM_KEYS=["piliers","foi","ablutions","priere","jours","mois"];
-const ARABE_KEYS=["alphabet","vocab","conj","exo"];
+const ARABE_KEYS=["alphabet","vocab","conj","exo","multi"];
 
 $("#islam-grid").innerHTML=ISLAM_KEYS.map((k,i)=>{const v=KN[k];return `<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`}).join("");
 $("#arabe-grid").innerHTML=ARABE_KEYS.map((k,i)=>{const v=KN[k];return `<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`}).join("");
 
 [$("#islam-grid"),$("#arabe-grid")].forEach(g=>g.onclick=e=>{const c=e.target.closest(".cg");if(c)openKnow(c.dataset.k)});
 
+/* Glisser-déposer Alphabet */
+function checkAlphaDrop(){
+  const target=AL[alphaDragIdx][0];
+  if(alphaSlots.every(x=>x!==null)){
+    if(alphaSlots.every(x=>alphaPool[x].ch===target)){
+      alphaDone=true;
+      sOK();vib([20,30,20]);
+    }else{
+      sKO();vib([80,40,80]);flash();
+      alphaSlots=[null,null];
+      snack("Mauvaise lettre, réessayez !");
+    }
+    openKnow("alphabet",1,true);
+  }
+}
+
+$("#kb").addEventListener("pointerdown",e=>{
+  const at=e.target.closest(".ad-tl");
+  if(at && !alphaDone){
+    const r=at.getBoundingClientRect(),c=at.cloneNode(true);
+    c.classList.add("dr");c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    document.body.appendChild(c);at.style.opacity=.25;
+    alphaDrag={c,id:+at.dataset.aid,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,m:false};
+    return;
+  }
+  const t=e.target.closest(".tl");if(!t||!GM||!GM.L)return;const E=GM.L[GM.i];if(!E||E.k!=="a"||E.done||!t.closest(".gm"))return;const r=t.getBoundingClientRect(),c=t.cloneNode(true);c.classList.add("dr");c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(c);t.style.opacity=.25;dg={c,id:+t.dataset.id,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,m:false}});
+
+addEventListener("pointermove",e=>{
+  if(alphaDrag){
+    if(Math.hypot(e.clientX-alphaDrag.x,e.clientY-alphaDrag.y)>6)alphaDrag.m=true;
+    alphaDrag.c.style.left=e.clientX-alphaDrag.ox+"px";alphaDrag.c.style.top=e.clientY-alphaDrag.oy+"px";
+    return;
+  }
+  if(!dg)return;if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)>6)dg.m=true;dg.c.style.left=e.clientX-dg.ox+"px";dg.c.style.top=e.clientY-dg.oy+"px"});
+
+addEventListener("pointerup",e=>{
+  if(alphaDrag){
+    const d=alphaDrag;alphaDrag=null;d.c.remove();
+    if(alphaDone)return;
+    const at=alphaSlots.indexOf(d.id);
+    if(!d.m){
+      sTap();
+      if(at>=0)alphaSlots[at]=null;
+      else{const f=alphaSlots.indexOf(null);if(f>=0)alphaSlots[f]=d.id}
+    }else{
+      const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest(".sl");
+      if(sl){const si=+sl.dataset.asi,pv=alphaSlots[si];if(at>=0)alphaSlots[at]=pv;alphaSlots[si]=d.id;sTap()}
+      else if(at>=0)alphaSlots[at]=null;
+    }
+    openKnow("alphabet",1,true);
+    checkAlphaDrop();
+    return;
+  }
+  if(!dg)return;const d=dg;dg=null;d.c.remove();const E=GM&&GM.L&&GM.L[GM.i];if(!E)return;const at=E.sl.indexOf(d.id);
+ if(!d.m){sTap();if(at>=0)E.sl[at]=null;else{const f=E.sl.indexOf(null);if(f>=0)E.sl[f]=d.id}}
+ else{const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest(".sl");if(sl){const si=+sl.dataset.i,pv=E.sl[si];if(at>=0)E.sl[at]=pv;E.sl[si]=d.id;sTap()}else if(at>=0)E.sl[at]=null}
+ aCheck()});
+
+addEventListener("pointercancel",()=>{
+  if(alphaDrag){alphaDrag.c.remove();alphaDrag=null}
+  if(dg){dg.c.remove();dg=null;if(GM&&GM.L)gRender()}
+});
+
 $("#kb").addEventListener("input",e=>{
   if(e.target.id==="vq-in"){
-    vq=e.target.value;
-    const pos=e.target.selectionStart;
-    openKnow("vocab",1,true);
+    vq=e.target.value;const pos=e.target.selectionStart;openKnow("vocab",1,true);
     const inp=$("#vq-in");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
   }else if(e.target.id==="vb-in"){
-    vbq=e.target.value;
-    const pos=e.target.selectionStart;
-    openKnow("conj",1,true);
+    vbq=e.target.value;const pos=e.target.selectionStart;openKnow("conj",1,true);
     const inp=$("#vb-in");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
   }
 });
 
 $("#kb").onclick=e=>{
-  const b=e.target.closest("button");if(!b)return;
-  const d=b.dataset;
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.go)return openKnow(d.go);
   if(d.vc){vc=d.vc;return openKnow("vocab",1,true)}
   if(d.vb!==undefined){vb=+d.vb;return openKnow("conj",1,true)}
   if(d.gl!==undefined){gl=+d.gl;return openKnow("exo",1,true)}
   if(d.ser!==undefined)return startSeries(gl,+d.ser);
   if(d.o!==undefined)return gAnswer(+d.o);
+  if(d.mpCnt!==undefined){MP.count=+d.mpCnt;return openKnow("multi",1,true)}
+  if(d.mpO!==undefined)return submitDuelChoice(+d.mpO);
   if(d.say)return say(d.say);
 
-  // Multijoueur Code Secret
-  if(d.mpCnt!==undefined){
-    MP.count=+d.mpCnt;
-    hostCreateRoom();
-    return openKnow("multi",1,true);
-  }
-  if(d.mpO!==undefined){
-    return submitDuelAnswer(+d.mpO);
-  }
-
   switch(b.id){
+    case"ad-next":initAlphaDrop(alphaDragIdx+1);return openKnow("alphabet",1,true);
     case"gn":return gNext();
     case"gh":return gHint();
     case"gr":return startSeries(GM.l,GM.s);
@@ -1502,48 +1352,16 @@ $("#kb").onclick=e=>{
       if(history.state&&history.state.inGame)history.back();
       else{GM=null;openKnow("exo",1,true)}
       return;
-    case"alpha-next-drag":
-      alphaDragIdx++;
-      setupAlphaDrag();
-      return openKnow("alphabet",1,true);
-    case"alpha-clear-drag":
-      alphaDropFilled=[null,null];
-      return openKnow("alphabet",1,true);
-    case"mp-go-host":
-      MP.view="host";
-      hostCreateRoom();
-      return openKnow("multi",1,true);
-    case"mp-go-join":
-      MP.view="join";
-      return openKnow("multi",1,true);
-    case"mp-copy-code":
-      return copy(MP.code);
-    case"mp-back-menu":
-      leaveDuelRoom();
-      MP.view="menu";
-      MP.active=false;
-      return openKnow("multi",1,true);
-    case"mp-new-code":
-      hostCreateRoom();
-      return openKnow("multi",1,true);
-    case"mp-start":
-      return startHostDuel();
-    case"mp-confirm-join":{
-      const inp=$("#mp-manual-code");
+    case"mp-host-btn":return hostCreateRoom();
+    case"mp-open-join-btn":MP.view="join";return openKnow("multi",1,true);
+    case"mp-back-menu":leaveDuelRoom();MP.view="menu";return openKnow("multi",1,true);
+    case"mp-quit-btn":leaveDuelRoom();MP.view="menu";return openKnow("multi",1,true);
+    case"mp-copy-code":return copy(MP.code);
+    case"mp-join-submit":{
+      const inp=$("#mp-join-input");
       return joinRoomWithCode(inp?inp.value:"");
     }
-    case"mp-next":
-      return nextDuelQuestion();
-    case"mp-replay":
-      return startHostDuel();
-    case"mp-lobby":
-      leaveDuelRoom();
-      MP.questions=[];
-      MP.qIndex=0;
-      MP.active=false;
-      MP.view="menu";
-      if(history.state&&history.state.inDuel)history.back();
-      else return openKnow("multi",1,true);
+    case"mp-start-btn":return startHostDuel();
   }
   if(d.s)say(d.s);
 };
@@ -1554,14 +1372,7 @@ $("#kback").onclick=()=>{
     else{GM=null;openKnow("exo",1,true)}
     return;
   }
-  if(MP && (MP.active || MP.view!=="menu")){
-    leaveDuelRoom();
-    MP.active=false;
-    MP.view="menu";
-    if(history.state&&history.state.inDuel)history.back();
-    else openKnow("multi",1,true);
-    return;
-  }
+  leaveDuelRoom();
   if(history.state&&history.state.know)history.back();
   else{$("#know").classList.remove("open")}
 };
@@ -1575,10 +1386,18 @@ theme();setFont(fs);setRate(rate);prefs();tz();refresh();
 const m=location.hash.match(/^#dua(\d+)/);if(m&&byId(+m[1])){view=ALL();vi=view.indexOf(+m[1]);openDetail(false)}
 setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove(),500)},600);
 </script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAnalytics, isSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
-import { getDatabase, ref, set, get, update, onValue, off, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {
+  getDatabase,
+  ref,
+  set,
+  update,
+  onValue,
+  runTransaction
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBlaKH2mtupyefa7BfeTsnyxKi7cRWBY6E",
@@ -1591,68 +1410,204 @@ const firebaseConfig = {
   measurementId: "G-1G7EEJD7B7"
 };
 
-try {
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
+const DB_REST_BASE = firebaseConfig.databaseURL.replace(/\/+$/, "") + "/duel_rooms";
 
-  window.nourRTDB = {
-    createRoom(code, payload) {
-      return set(ref(db, "duels/" + code), payload);
-    },
-    async joinRoom(code, deviceId, expectedCount) {
-      const roomRef = ref(db, "duels/" + code);
-      const snap = await get(roomRef);
-      if (!snap.exists()) {
-        return { ok: false, reason: "Ce salon n'existe pas ou a expiré." };
-      }
-      const room = snap.val();
-      const maxP = room.count || expectedCount || 2;
-      const players = room.players || {};
-      for (let i = 1; i <= maxP; i++) {
-        if (players["p" + i] && players["p" + i].id === deviceId) {
-          return { ok: true, slot: i };
+async function restGet(code) {
+  const res = await fetch(`${DB_REST_BASE}/${encodeURIComponent(code)}.json`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function restPut(code, payload) {
+  const res = await fetch(`${DB_REST_BASE}/${encodeURIComponent(code)}.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function restPatch(code, patch) {
+  const res = await fetch(`${DB_REST_BASE}/${encodeURIComponent(code)}.json`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(patch)
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+function startRestPoll(code, cb) {
+  let stopped = false;
+  let lastJson = "";
+  const tick = async () => {
+    if (stopped) return;
+    try {
+      const val = await restGet(code);
+      if (val && typeof val === "object") {
+        const snapJson = JSON.stringify(val);
+        if (snapJson !== lastJson) {
+          lastJson = snapJson;
+          cb(val);
         }
       }
+    } catch (_) {}
+    if (!stopped) setTimeout(tick, 900);
+  };
+  tick();
+  return () => { stopped = true; };
+}
+
+(function initOnlineDuelTransport() {
+  let sdkDb = null;
+  try {
+    const app = initializeApp(firebaseConfig);
+    sdkDb = getDatabase(app, firebaseConfig.databaseURL);
+    isSupported().then((ok) => {
+      if (!ok) return;
+      const analytics = getAnalytics(app);
+      window.nourTrack = (name, params) => logEvent(analytics, name, params);
+    }).catch(() => {});
+  } catch (e) {
+    console.warn("Firebase SDK init :", e);
+  }
+
+  const roomRef = (code) => sdkDb ? ref(sdkDb, "duel_rooms/" + code) : null;
+
+  window.nourRTDB = {
+    async createRoom(code, payload) {
+      if (sdkDb) {
+        try {
+          await set(roomRef(code), payload);
+          return;
+        } catch (_) {}
+      }
+      await restPut(code, payload);
+    },
+
+    async joinRoom(code, deviceId, defaultCount) {
+      if (sdkDb) {
+        try {
+          const r = roomRef(code);
+          let outcome = { ok: false, reason: "Code secret introuvable." };
+          await runTransaction(r, (cur) => {
+            if (!cur) {
+              outcome = { ok: false, reason: "Salon introuvable. Vérifiez le code secret." };
+              return cur;
+            }
+            const maxP = cur.count || defaultCount || 2;
+            const players = Object.assign({}, cur.players || {});
+            const existingKey = Object.keys(players).find((k) => players[k] && players[k].id === deviceId);
+            if (existingKey) {
+              const slotNum = parseInt(existingKey.replace("p", ""), 10) || 1;
+              outcome = { ok: true, slot: slotNum, count: maxP };
+              return cur;
+            }
+            let freeSlot = 0;
+            for (let s = 2; s <= maxP; s++) {
+              if (!players["p" + s]) {
+                freeSlot = s;
+                break;
+              }
+            }
+            if (!freeSlot) {
+              outcome = { ok: false, reason: "Ce salon est déjà complet." };
+              return cur;
+            }
+            players["p" + freeSlot] = {
+              id: deviceId,
+              name: "Joueur " + freeSlot,
+              joinedAt: Date.now()
+            };
+            const scores = Array.isArray(cur.scores) ? [...cur.scores] : Array(maxP).fill(0);
+            while (scores.length < maxP) scores.push(0);
+            outcome = { ok: true, slot: freeSlot, count: maxP };
+            return Object.assign({}, cur, {
+              players,
+              scores,
+              updatedAt: Date.now()
+            });
+          });
+          if (outcome.ok || outcome.reason !== "Code secret introuvable.") {
+            return outcome;
+          }
+        } catch (_) {}
+      }
+
+      const cur = await restGet(code);
+      if (!cur) return { ok: false, reason: "Salon introuvable. Vérifiez le code secret." };
+      const maxP = cur.count || defaultCount || 2;
+      const players = Object.assign({}, cur.players || {});
+      const existingKey = Object.keys(players).find((k) => players[k] && players[k].id === deviceId);
+      if (existingKey) {
+        return { ok: true, slot: parseInt(existingKey.replace("p", ""), 10) || 1, count: maxP };
+      }
       let freeSlot = 0;
-      for (let i = 1; i <= maxP; i++) {
-        if (!players["p" + i]) { freeSlot = i; break; }
+      for (let s = 2; s <= maxP; s++) {
+        if (!players["p" + s]) {
+          freeSlot = s;
+          break;
+        }
       }
-      if (!freeSlot) {
-        return { ok: false, reason: "Ce salon est déjà complet (" + maxP + " joueurs)." };
-      }
-      await update(ref(db, "duels/" + code + "/players"), {
-        ["p" + freeSlot]: { id: deviceId, name: "Joueur " + freeSlot, joinedAt: Date.now() }
-      });
-      return { ok: true, slot: freeSlot };
+      if (!freeSlot) return { ok: false, reason: "Ce salon est déjà complet." };
+      players["p" + freeSlot] = { id: deviceId, name: "Joueur " + freeSlot, joinedAt: Date.now() };
+      const scores = Array.isArray(cur.scores) ? [...cur.scores] : Array(maxP).fill(0);
+      while (scores.length < maxP) scores.push(0);
+      await restPatch(code, { players, scores, updatedAt: Date.now() });
+      return { ok: true, slot: freeSlot, count: maxP };
     },
+
+    async updateRoom(code, patch) {
+      if (sdkDb) {
+        try {
+          await update(roomRef(code), patch);
+          return;
+        } catch (_) {}
+      }
+      await restPatch(code, patch);
+    },
+
+    async claimAnswer(code, qIndex, winnerObj, newScores) {
+      if (sdkDb) {
+        try {
+          const r = roomRef(code);
+          let claimed = false;
+          await runTransaction(r, (cur) => {
+            if (!cur || cur.qIndex !== qIndex || cur.answeredBy) return cur;
+            claimed = true;
+            return Object.assign({}, cur, {
+              answeredBy: winnerObj,
+              scores: newScores,
+              updatedAt: Date.now()
+            });
+          });
+          if (claimed) return;
+        } catch (_) {}
+      }
+      const cur = await restGet(code);
+      if (cur && cur.qIndex === qIndex && !cur.answeredBy) {
+        await restPatch(code, { answeredBy: winnerObj, scores: newScores, updatedAt: Date.now() });
+      }
+    },
+
     listenRoom(code, cb) {
-      const r = ref(db, "duels/" + code);
-      const handler = (snap) => { if (snap.exists()) cb(snap.val()); };
-      onValue(r, handler);
-      return () => off(r, "value", handler);
-    },
-    updateRoom(code, patch) {
-      return update(ref(db, "duels/" + code), patch);
-    },
-    claimAnswer(code, qIndex, winnerObj, newScores) {
-      const r = ref(db, "duels/" + code);
-      return runTransaction(r, (current) => {
-        if (!current) return current;
-        if (current.qIndex !== qIndex || current.answeredBy) return;
-        current.answeredBy = winnerObj;
-        current.scores = newScores;
-        current.updatedAt = Date.now();
-        return current;
-      });
+      const stopRest = startRestPoll(code, cb);
+      let unsubSdk = null;
+      if (sdkDb) {
+        try {
+          unsubSdk = onValue(roomRef(code), (snap) => {
+            if (snap.exists()) cb(snap.val());
+          });
+        } catch (_) {}
+      }
+      return () => {
+        stopRest();
+        if (typeof unsubSdk === "function") unsubSdk();
+      };
     }
   };
-
-  isSupported().then(ok => {
-    if (!ok) return;
-    const analytics = getAnalytics(app);
-    window.nourTrack = (name, params) => logEvent(analytics, name, params);
-  });
-} catch (e) { console.warn("Firebase :", e); }
+})();
 </script>
 </body>
 </html>
