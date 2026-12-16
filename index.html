@@ -11,7 +11,7 @@ addEventListener("DOMContentLoaded",function(){setTimeout(function(){var s=docum
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نور الدعاء · Nour Dou'a</title>
-<meta name="description" content="Nour Dou'a (نور الدعاء) : invocations islamiques en arabe avec phonétique, traduction française, apprentissage de l'Islam et de l'arabe, 300 verbes conjugués, 300 mots du Coran, 450 exercices et duel QR.">
+<meta name="description" content="Nour Dou'a (نور الدعاء) : invocations islamiques en arabe avec phonétique, traduction française, apprentissage de l'Islam et de l'arabe, 300 verbes conjugués, 300 mots du Coran, 450 exercices et duel par code secret.">
 <meta name="theme-color" content="#faf8f1">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -272,14 +272,22 @@ input[type=range]{accent-color:var(--p);width:100%}
 .gs.bad .sl{border-color:#d32f2f;background:#d32f2f33}.gs.bad .tl{background:#d32f2f}
 .ft{font:900 16px Roboto;margin:4px 0;text-align:center}.ft.g{color:var(--e)}.ft.r{color:#d32f2f}
 
-/* Styles Multijoueur QR Hors-Ligne / Wi-Fi Local */
-.qr-box{background:var(--sf);border:2px solid var(--ol);border-radius:24px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:var(--sh)}
-.qr-box canvas{width:220px;height:220px;border-radius:16px;background:#fff;padding:8px}
-.cam-wrap{position:relative;width:100%;max-width:340px;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#000;border:2px solid var(--p)}
+/* Styles Multijoueur QR Réel & Temps Réel */
+.mp-choose{display:grid;grid-template-columns:1fr;gap:12px;margin-top:6px}
+.mp-card{text-align:left;background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;padding:18px;box-shadow:var(--sh);display:flex;align-items:center;gap:14px;transition:transform .15s}
+.mp-card:active{transform:scale(.98)}
+.mp-card .mi{width:52px;height:52px;border-radius:16px;background:var(--pc);color:var(--opc);display:grid;place-items:center;flex:none}
+.mp-card b{display:block;font:900 17.5px Roboto;color:var(--on)}
+.mp-card small{display:block;color:var(--ov);font-size:13.5px;font-weight:700;margin-top:2px}
+.qr-box{background:var(--sf);border:1.5px solid var(--ol);border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:var(--sh)}
+.qr-box canvas,.qr-box img{width:220px;height:220px;border-radius:16px;background:#fff;padding:10px;border:1px solid var(--ol)}
+.code-pill{font:900 22px/1.2 monospace;letter-spacing:2px;background:var(--pc);color:var(--opc);padding:10px 18px;border-radius:16px;border:1.5px solid var(--e)}
+.cam-wrap{position:relative;width:100%;max-width:300px;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#09120e;border:2px solid var(--e)}
 .cam-wrap video{width:100%;height:100%;object-fit:cover}
 .cam-reticle{position:absolute;inset:18%;border:3px solid #f2d98a;border-radius:18px;box-shadow:0 0 0 999px #00000066;pointer-events:none}
 .p-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;background:var(--sc);border:1.5px solid var(--ol);font:900 13.5px Roboto}
 .p-badge.win{background:var(--pc);border-color:var(--e);color:var(--opc)}
+.p-badge.me{border-color:var(--p)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -403,7 +411,7 @@ input[type=range]{accent-color:var(--p);width:100%}
       <h3>Moments propices</h3><ul><li>Le dernier tiers de la nuit.</li><li>Pendant la prosternation (sujood).</li><li>Entre l'adhan et l'iqama.</li><li>Le vendredi, surtout la dernière heure avant le coucher du soleil.</li><li>À la rupture du jeûne et en voyage.</li></ul>
       <h3>À propos</h3><p>Nour Dou'a (نور الدعاء) · Vos invocations au quotidien. Invocations tirées du Coran et de la Sunna. La voix arabe dépend de votre appareil.</p>
     </div>
-    <p class="sub" style="text-align:center">Nour Dou'a v10.0</p>
+    <p class="sub" style="text-align:center">Nour Dou'a v11.0</p>
   </section>
 </main>
 
@@ -520,14 +528,13 @@ function stopCam(){
     window.__camStream=null;
   }
   if(window.__camTimer){
-    clearInterval(window.__camTimer);
+    cancelAnimationFrame(window.__camTimer);
     window.__camTimer=null;
   }
 }
 
 function renderScreen(s, fromPop=false){
   stopSpeech();
-  stopCam();
   curScr=s;
   ALL_SCR.forEach(n=>$("#s-"+n).classList.toggle("on",n===s));
   const activeTab=TABS.includes(s)?s:"home";
@@ -565,13 +572,13 @@ window.addEventListener("popstate",e=>{
       return;
     }
     if(MP && MP.active && !st.inDuel){
-      MP.active=false;
+      leaveDuelRoom();
       openKnow("multi",true,true);
       return;
     }
     if(!st.know){
       stopSpeech();
-      stopCam();
+      leaveDuelRoom();
       $("#know").classList.remove("open");
       return;
     }
@@ -771,7 +778,7 @@ const QURAN_300 = `
 📖;ابْن;Ibn;Fils|📖;بِنْت;Bint;Fille|📖;أَخ;Akh;Frère|📖;أُخْت;Oukht;Sœur|📖;زَوْج;Zawdj;Époux, Paire|📖;ذُرِّيَّة;Zourriyya;Descendance|📖;أَهْل;Ahl;Famille, Gens|📖;قَوْم;Qawm;Peuple|📖;أُمَّة;Oumma;Communauté|📖;يَتِيم;Yatim;Orphelin|
 📖;مِسْكِين;Miskin;Pauvre, Nécessiteux|📖;فَقِير;Faqir;Indigent|📖;غَنِيّ;Ghani;Riche|📖;عَبْد;Abd;Serviteur|📖;عِبَاد;Ibad;Serviteurs|📖;مُتَّقِين;Mouttaqin;Les pieux|📖;صَالِحِين;Salihin;Les vertueux|📖;صَادِقِين;Sadiqin;Les véridiques|📖;صَابِرِين;Sabirin;Les patients|📖;مُحْسِنِين;Mouhsinin;Les bienfaisants|
 📖;كَافِرُون;Kafiroun;Les mécréants|📖;مُشْرِكُون;Mouchrikoun;Les associateurs|📖;مُنَافِقُون;Mounafiqoun;Les hypocrites|📖;ظَالِمُون;Zalimoun;Les injustes|📖;فَاسِقُون;Fasiqoun;Les pervers|📖;مُجْرِمُون;Moudjrimoun;Les criminels|📖;سَمَاء;Sama;Ciel|📖;سَمَاوَات;Samawat;Cieux|📖;أَرْض;Ard;Terre|📖;شَمْس;Chams;Soleil|
-📖;قَمَر;Qamar;Lune|📖;نَجْم;Nadjm;Étoile|📖;كَوْكَب;Kawkab;Planète, Astre|📖;لَيْل;Layl;Nuit|📖;نَهَار;Nahar;Jour (clarté)|📖;فَجْر;Fadjr;Aube|📖;ضُحَى;Douha;Matinée|📖;عَصْر;Asr;Temps, Après-midi|📖;مَغْرِب;Maghrib;Coucher du soleil|📖;عِشَاء;Icha;Soirée, Nuit|
+📖;قَمَر;Qamar;Lune|📖;نَجْم;Nadjm;Étoile|📖;كَوْكَب;Kawkab;Planète, Astre|📖;لَيْل;Layl;Nuit|📖;نَهَار;Nahar;Jour (clérte)|📖;فَجْر;Fadjr;Aube|📖;ضُحَى;Douha;Matinée|📖;عَصْر;Asr;Temps, Après-midi|📖;مَغْرِب;Maghrib;Coucher du soleil|📖;عِشَاء;Icha;Soirée, Nuit|
 📖;مَاء;Ma;Eau|📖;بَحْر;Bahr;Mer|📖;نَهْر;Nahr;Fleuve, Rivière|📖;مَطَر;Matar;Pluie|📖;غَيْث;Ghays;Pluie bienfaisante|📖;سَحَاب;Sahab;Nuage|📖;رِيح;Rih;Vent|📖;رَعْد;Rad;Tonnerre|📖;بَرْق;Barq;Éclair|📖;جَبَل;Djabal;Montagne|
 📖;شَجَرَة;Chadjara;Arbre|📖;نَخْل;Nakhl;Palmiers|📖;زَيْتُون;Zaytoun;Olivier|📖;عِنَب;Inab;Raisin|📖;رُمَّان;Roumman;Grenade|📖;تِين;Tin;Figue|📖;عَسَل;Asal;Miel|📖;لَبَن;Laban;Lait|📖;خُبْز;Khoubz;Pain|📖;طَعَام;Taam;Nourriture|
 📖;رِزْق;Rizq;Subsistance|📖;مَال;Mal;Biens, Richesse|📖;ذَهَب;Zahab;Or|📖;فِضَّة;Fidda;Argent (métal)|📖;حَدِيد;Hadid;Fer|📖;حِجَارَة;Hidjara;Pierres|📖;تُرَاب;Tourab;Terre, Poussière|📖;طِين;Tin;Argile|📖;دَابَّة;Dabba;Être vivant|📖;طَيْر;Tayr;Oiseaux|
@@ -850,7 +857,7 @@ const PX=[["ُ","ou"],["ُ","ou"],["ِينَ","ina"],["ُ","ou"],["ُ","ou"],["�
 
 const JR=[["🕯️","الأَحَد","Al-Ahad","Dimanche"],["🌙","الإِثْنَيْن","Al-Ithnayn","Lundi"],["🔥","الثُّلَاثَاء","Ath-Thoulatha","Mardi"],["💧","الأَرْبِعَاء","Al-Arbia","Mercredi"],["⚡","الخَمِيس","Al-Khamis","Jeudi"],["🕌","الجُمْعَة","Al-Djomo'a","Vendredi"],["✨","السَّبْت","As-Sabt","Samedi"]];
 const MH=[["🌙","مُحَرَّم","Mouharram","1er mois de l'Hégire"],["🌙","صَفَر","Safar","2e mois"],["🌙","رَبِيع الأَوَّل","Rabi' al-Awwal","3e mois"],["🌙","رَبِيع الثَّانِي","Rabi' ath-Thani","4e mois"],["🌙","جُمَادَى الأُولَى","Djoumada al-Oula","5e mois"],["🌙","جُمَادَى الآخِرَة","Djoumada al-Akhira","6e mois"],["🌙","رَجَب","Radjab","7e mois"],["🌙","شَعْبَان","Cha'ban","8e mois"],["🌙","رَمَضَان","Ramadan","9e mois (jeûne)"],["🌙","شَوَّال","Chawwal","10e mois (Aïd al-Fitr)"],["🌙","ذُو القَعْدَة","Dhou al-Qi'da","11e mois"],["🌙","ذُو الحِجَّة","Dhou al-Hidjdja","12e mois (Hajj & Aïd al-Adha)"]];
-const MG=[["📅","يَنَايِر","Yanayir","Janvier"],["📅","فِبْرَايِر","Fibrayir","Février"],["📅","مَارِس","Maris","Mars"],["📅","أَبْرِيل","Abril","Avril"],["📅","مَايُو","Mayou","Mai"],["📅","يُونْيُو","Youniyou","Juillet"],["📅","يُولْيُو","Youliyou","Juillet"],["📅","أَغُسْطُس","Aghoustous","Août"],["📅","سِبْتَمْبِر","Sibtimbir","Septembre"],["📅","أُكْتُوبِر","Ouktoubir","Octobre"],["📅","نُوفَمْبِر","Noufambir","Novembre"],["📅","دِيسَمْبِر","Disambir","Décembre"]];
+const MG=[["📅","يَنَايِر","Yanayir","Janvier"],["📅","فِبْرَايِر","Fibrayir","Février"],["📅","مَارِس","Maris","Mars"],["📅","أَبْرِيل","Abril","Avril"],["📅","مَايُو","Mayou","Mai"],["📅","يُونْيُو","Youniyou","Juin"],["📅","يُولْيُو","Youliyou","Juillet"],["📅","أَغُسْطُس","Aghoustous","Août"],["📅","سِبْتَمْبِر","Sibtimbir","Septembre"],["📅","أُكْتُوبِر","Ouktoubir","Octobre"],["📅","نُوفَمْبِر","Noufambir","Novembre"],["📅","دِيسَمْبِر","Disambir","Décembre"]];
 
 const KN={
   piliers:{
@@ -967,7 +974,7 @@ function conjHTML(){
 }
 
 /* =========================================================================
-   450 EXERCICES (3 NIVEAUX) + MULTIJOUEUR QR HORS-LIGNE / WI-FI LOCAL
+   450 EXERCICES (3 NIVEAUX)
    ========================================================================= */
 const rng=s=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const mkRng=seed=>{let cur=seed|0;return()=>{cur=(cur+0x6D2B79F5)|0;return rng(cur)}};
@@ -1018,10 +1025,10 @@ function gamesHTML(){
   const g=GS(),tot=Object.values(g).reduce((a,x)=>a+stars(x.b),0);
   return `
   <div class="lc" style="margin-bottom:16px;background:linear-gradient(135deg,var(--pc),var(--gc))">
-    <div class="row"><b style="font-size:19px;color:var(--p)">Duel Amis · QR Hors-Ligne / Wi-Fi Local</b><span class="ms f" style="color:var(--p)">qr_code_2</span></div>
-    <p class="sub" style="margin:6px 0 12px">Jouez à 2 ou 3 amis : mêmes questions à choix multiple, le plus rapide avec la bonne réponse gagne !</p>
+    <div class="row"><b style="font-size:19px;color:var(--p)">Duel Amis · Code Secret</b><span class="ms f" style="color:var(--p)">key</span></div>
+    <p class="sub" style="margin:6px 0 12px">Jouez à 2 ou 3 téléphones en temps réel avec un code secret : recevez les mêmes questions et le plus rapide avec la bonne réponse gagne !</p>
     <div class="acts2" style="margin-top:0">
-      <button class="pr rip" data-go="multi"><span class="ms">qr_code_2</span>Créer ou Scanner un QR</button>
+      <button class="pr rip" data-go="multi"><span class="ms">key</span>Créer ou Entrer un Code</button>
     </div>
   </div>
   <p class="sub">450 exercices : 3 niveaux, 15 séries de 10 jeux. ⭐ ${tot} / 135</p>
@@ -1051,29 +1058,6 @@ function gHint(){const E=GM.L[GM.i],f=E.sl.indexOf(null);if(f<0)return;const u=n
 function gNext(){GM.i++;GM.sel=null;if(GM.i>=10)return gEnd();gRender(1)}
 function gEnd(){const g=GS(),k=GM.l+"-"+GM.s,n=stars(GM.sc);g[k]={b:Math.max(GM.sc,(g[k]||{}).b||0)};ls.set("nour_games",JSON.stringify(g));if(n){sWIN();burst(innerWidth/2,innerHeight/3)}else sKO();
  $("#kb").innerHTML=`<div class="empty"><div style="font-size:64px">${"⭐".repeat(n)||"💪"}</div><b style="font-size:24px">${GM.sc} / 10</b><p>${n===3?"Machâ'Allah, parfait !":n?"Bien joué !":"Continuez, vous allez y arriver."}</p><div class="acts2" style="flex-direction:column;margin-top:14px">${GM.s<14?'<button id="gx" class="pr rip">Série suivante</button>':""}<button id="gr" class="rip">Rejouer</button><button id="gb" class="rip">Toutes les séries</button></div></div>`}
-
-/* Glisser-déposer unifié pour Exercices & Atelier Alphabet */
-$("#kb").addEventListener("pointerdown",e=>{
-  // 1) Exercices d'assemblage
-  const t=e.target.closest(".tl");
-  if(t && !t.dataset.aid && GM && GM.L){
-    const E=GM.L[GM.i];
-    if(!E||E.k!=="a"||E.done||!t.closest(".gm"))return;
-    const r=t.getBoundingClientRect(),c=t.cloneNode(true);
-    c.classList.add("dr");c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-    document.body.appendChild(c);t.style.opacity=.25;
-    dg={mode:"exo",c,id:+t.dataset.id,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,m:false};
-    return;
-  }
-  // 2) Atelier alphabet glisser-déposer
-  const atile=e.target.closest(".tl[data-aid]");
-  if(atile){
-    const r=atile.getBoundingClientRect(),c=atile.cloneNode(true);
-    c.classList.add("dr");c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-    document.body.appendChild(c);atile.style.opacity=.25;
-    dg={mode:"alpha",c,id:+atile.dataset.aid,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,m:false};
-  }
-});
 
 addEventListener("pointermove",e=>{
   if(!dg)return;
@@ -1111,23 +1095,38 @@ addEventListener("pointercancel",()=>{
 });
 
 /* =========================================================================
-   MULTIJOUEUR QR HORS-LIGNE / WI-FI LOCAL (2 OU 3 AMIS)
+   MULTIJOUEUR RÉEL ENTRE TÉLÉPHONES PAR CODE SECRET + FIREBASE RTDB
    ========================================================================= */
+const DEVICE_ID = ls.get("nour_dev_id","") || (()=>{const id="DEV_"+Math.random().toString(36).slice(2,10);ls.set("nour_dev_id",id);return id})();
+
 let MP={
-  role:null, // "host" ou "join"
-  count:2,  // 2 ou 3 joueurs
+  view:"menu",     // "menu" | "host" | "join" | "wait_join"
+  role:null,       // "host" | "join"
+  mySlot:1,        // 1, 2 ou 3
+  count:2,         // 2 ou 3 joueurs
   code:"",
-  connectedPlayers:1,
+  players:{},      // { p1: {id, name, joinedAt}, p2: ..., p3: ... }
   active:false,
   qIndex:0,
   startTime:0,
-  answeredBy:null, // {player: 1|2|3, ms: number}
+  answeredBy:null, // {player: 1|2|3, ms: number, ok: boolean}
   scores:[0,0,0],
-  questions:[]
+  questions:[],
+  unsub:null
 };
 
-function genRoomCode(){
-  return "ND-"+Math.floor(1000+Math.random()*9000)+"-"+(MP.count===3?"3P":"2P");
+function genSecretCode(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let r="";
+  for(let i=0;i<6;i++)r+=chars[Math.floor(Math.random()*chars.length)];
+  return r;
+}
+
+function parseSecretCode(raw){
+  if(!raw)return null;
+  const cleaned = String(raw).trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");
+  if(cleaned.length < 4)return null;
+  return cleaned;
 }
 
 function buildDuelQuestions(seedStr){
@@ -1143,151 +1142,178 @@ function buildDuelQuestions(seedStr){
   return qs;
 }
 
-// Dessin d'un QR Code matriciel hors-ligne lisible sur canvas
-function drawOfflineQR(canvas, text){
-  if(!canvas)return;
-  const ctx=canvas.getContext("2d");
-  const size=25;
-  const cell=Math.floor(canvas.width/size);
-  const pad=Math.floor((canvas.width - cell*size)/2);
-  ctx.fillStyle="#ffffff";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-
-  // Hash déterministe pour la matrice hors-ligne
-  let seed=0;
-  for(let i=0;i<text.length;i++)seed=((seed<<5)-seed)+text.charCodeAt(i);
-  const rand=mkRng(seed||42);
-
-  const isFinder=(r,c)=>{
-    const boxes=[[0,0],[0,size-7],[size-7,0]];
-    for(const [br,bc] of boxes){
-      if(r>=br && r<br+7 && c>=bc && c<bc+7){
-        const dr=r-br, dc=c-bc;
-        if(dr===0||dr===6||dc===0||dc===6)return 1;
-        if(dr>=2&&dr<=4&&dc>=2&&dc<=4)return 1;
-        return 0;
-      }
-    }
-    return null;
-  };
-
-  ctx.fillStyle="#06382a";
-  for(let r=0;r<size;r++){
-    for(let c=0;c<size;c++){
-      const f=isFinder(r,c);
-      const dark=f!==null?(f===1):(rand()>0.48);
-      if(dark){
-        ctx.fillRect(pad+c*cell, pad+r*cell, cell-1, cell-1);
-      }
-    }
+function leaveDuelRoom(){
+  if(MP.unsub){
+    try{MP.unsub()}catch(e){}
+    MP.unsub=null;
   }
 }
 
-function startCamScanner(){
-  stopCam();
-  const vid=$("#qr-video");
-  const statusEl=$("#qr-scan-status");
-  if(!vid)return;
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    if(statusEl)statusEl.textContent="Caméra indisponible : utilisez la connexion hors-ligne ci-dessous.";
-    return;
+function hostCreateRoom(){
+  leaveDuelRoom();
+  MP.code = genSecretCode();
+  MP.role = "host";
+  MP.mySlot = 1;
+  MP.active = false;
+  MP.qIndex = 0;
+  MP.answeredBy = null;
+  MP.scores = Array(MP.count).fill(0);
+  MP.players = { p1: { id: DEVICE_ID, name: "Joueur 1 (Hôte)", joinedAt: Date.now() } };
+  MP.questions = buildDuelQuestions(MP.code);
+
+  if(window.nourRTDB){
+    window.nourRTDB.createRoom(MP.code, {
+      code: MP.code,
+      count: MP.count,
+      status: "waiting",
+      qIndex: 0,
+      scores: MP.scores,
+      answeredBy: null,
+      players: MP.players,
+      updatedAt: Date.now()
+    });
+    MP.unsub = window.nourRTDB.listenRoom(MP.code, onRemoteRoomUpdate);
   }
-  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(stream=>{
-    window.__camStream=stream;
-    vid.srcObject=stream;
-    vid.play().catch(()=>{});
-    if(statusEl)statusEl.textContent="Caméra active : pointez vers le QR code de l'hôte...";
-    if("BarcodeDetector" in window){
-      const det=new BarcodeDetector({formats:["qr_code"]});
-      window.__camTimer=setInterval(()=>{
-        if(vid.readyState>=2){
-          det.detect(vid).then(codes=>{
-            if(codes && codes.length){
-              const val=codes[0].rawValue||"";
-              stopCam();
-              joinRoomWithCode(val.includes("ND-")?val:genRoomCode());
-            }
-          }).catch(()=>{});
-        }
-      },450);
-    }
-  }).catch(()=>{
-    if(statusEl)statusEl.textContent="Accès caméra refusé ou hors HTTPS : utilisez le bouton de connexion QR hors-ligne.";
-  });
 }
 
 function joinRoomWithCode(rawCode){
-  stopCam();
-  const clean=(rawCode||"").trim().toUpperCase()||"ND-2026-2P";
-  MP.role="join";
-  MP.code=clean;
-  MP.count=clean.endsWith("3P")?3:2;
-  MP.connectedPlayers=MP.count;
-  MP.scores=Array(MP.count).fill(0);
-  MP.questions=buildDuelQuestions(MP.code);
-  MP.qIndex=0;
-  MP.active=true;
-  MP.answeredBy=null;
-  MP.startTime=performance.now();
-  snack("Connecté au salon "+MP.code+" !");
-  history.pushState({scr:curScr,know:"multi",inDuel:true},"","#duel-play");
-  openKnow("multi",1,true);
+  const valid = parseSecretCode(rawCode);
+  if(!valid){
+    snack("Entrez un code secret valide (au moins 4 caractères).");
+    return;
+  }
+  leaveDuelRoom();
+  MP.code = valid;
+  MP.role = "join";
+  MP.questions = buildDuelQuestions(MP.code);
+  MP.view = "wait_join";
+
+  if(!window.nourRTDB){
+    snack("Connexion réseau requise pour rejoindre un autre téléphone.");
+    openKnow("multi",1,true);
+    return;
+  }
+
+  window.nourRTDB.joinRoom(MP.code, DEVICE_ID, MP.count).then(res=>{
+    if(!res || !res.ok){
+      snack(res && res.reason ? res.reason : "Code secret introuvable ou salon complet.");
+      MP.view = "join";
+      openKnow("multi",1,true);
+      return;
+    }
+    MP.mySlot = res.slot;
+    if(res.count) MP.count = res.count;
+    MP.unsub = window.nourRTDB.listenRoom(MP.code, onRemoteRoomUpdate);
+    snack("Connecté en tant que Joueur " + MP.mySlot + " !");
+    openKnow("multi",1,true);
+  });
+}
+
+function onRemoteRoomUpdate(data){
+  if(!data || data.code !== MP.code)return;
+  const wasActive = MP.active;
+  const prevQ = MP.qIndex;
+
+  MP.count = data.count || MP.count;
+  MP.players = data.players || {};
+  MP.scores = Array.isArray(data.scores) ? data.scores : Array(MP.count).fill(0);
+  MP.qIndex = typeof data.qIndex === "number" ? data.qIndex : 0;
+  MP.answeredBy = data.answeredBy || null;
+  MP.active = (data.status === "playing");
+
+  if(!MP.questions.length) MP.questions = buildDuelQuestions(MP.code);
+
+  if((!wasActive && MP.active) || prevQ !== MP.qIndex){
+    MP.startTime = performance.now();
+  }
+  if(data.status === "finished"){
+    MP.active = false;
+    MP.qIndex = MP.questions.length;
+  }
+
+  if($("#know").classList.contains("open") && $("#kt").textContent.includes("Duel")){
+    openKnow("multi",1,true);
+  }
 }
 
 function startHostDuel(){
-  if(!MP.code)MP.code=genRoomCode();
-  MP.role="host";
-  MP.scores=Array(MP.count).fill(0);
-  MP.questions=buildDuelQuestions(MP.code);
-  MP.qIndex=0;
-  MP.active=true;
-  MP.answeredBy=null;
-  MP.startTime=performance.now();
+  if(!MP.code)return;
+  MP.active = true;
+  MP.qIndex = 0;
+  MP.answeredBy = null;
+  MP.scores = Array(MP.count).fill(0);
+  MP.startTime = performance.now();
+  if(window.nourRTDB){
+    window.nourRTDB.updateRoom(MP.code, {
+      status: "playing",
+      qIndex: 0,
+      answeredBy: null,
+      scores: MP.scores,
+      updatedAt: Date.now()
+    });
+  }
   history.pushState({scr:curScr,know:"multi",inDuel:true},"","#duel-play");
   openKnow("multi",1,true);
 }
 
-function submitDuelAnswer(playerIdx, optIdx){
-  if(!MP.active || MP.answeredBy!==null)return;
-  const q=MP.questions[MP.qIndex];
-  const elapsed=Math.max(120, Math.round(performance.now()-MP.startTime));
-  if(optIdx===q.ok){
-    MP.answeredBy={player:playerIdx, ms:elapsed, ok:true};
-    MP.scores[playerIdx-1]++;
+function submitDuelAnswer(optIdx){
+  if(!MP.active || MP.answeredBy !== null)return;
+  const q = MP.questions[MP.qIndex];
+  const elapsed = Math.max(120, Math.round(performance.now() - MP.startTime));
+  if(optIdx === q.ok){
+    const winnerObj = { player: MP.mySlot, ms: elapsed, ok: true };
+    const newScores = [...MP.scores];
+    newScores[MP.mySlot - 1] = (newScores[MP.mySlot - 1] || 0) + 1;
     sOK(); vib(30);
-    snack(`Joueur ${playerIdx} a répondu en premier (${(elapsed/1000).toFixed(2)}s) !`);
+    if(window.nourRTDB){
+      window.nourRTDB.claimAnswer(MP.code, MP.qIndex, winnerObj, newScores);
+    }else{
+      MP.answeredBy = winnerObj;
+      MP.scores = newScores;
+      openKnow("multi",1,true);
+    }
   }else{
     sKO(); vib([80,40,80]); flash();
-    snack(`Joueur ${playerIdx} : mauvaise réponse !`);
+    snack("Mauvaise réponse ! Attendez la prochaine question.");
   }
-  openKnow("multi",1,true);
 }
 
 function nextDuelQuestion(){
-  MP.answeredBy=null;
-  MP.qIndex++;
-  MP.startTime=performance.now();
-  if(MP.qIndex>=MP.questions.length){
-    MP.active=false;
-    sWIN();
+  const nextIdx = MP.qIndex + 1;
+  const finished = nextIdx >= MP.questions.length;
+  if(window.nourRTDB){
+    window.nourRTDB.updateRoom(MP.code, {
+      status: finished ? "finished" : "playing",
+      qIndex: nextIdx,
+      answeredBy: null,
+      updatedAt: Date.now()
+    });
+  }else{
+    MP.qIndex = nextIdx;
+    MP.answeredBy = null;
+    if(finished)MP.active = false;
+    openKnow("multi",1,true);
   }
-  openKnow("multi",1,true);
 }
 
 function multiHTML(){
-  // 1) Partie en cours
+  const joinedKeys = Object.keys(MP.players || {});
+  const joinedCount = joinedKeys.length;
+
+  // 1) Partie en cours (synchronisée sur tous les téléphones)
   if(MP.active){
-    const q=MP.questions[MP.qIndex];
-    const locked=MP.answeredBy!==null;
-    const badgesHTML=Array.from({length:MP.count},(_,idx)=>{
-      const pNum=idx+1;
-      const isWinner=locked && MP.answeredBy.player===pNum;
-      return `<span class="p-badge ${isWinner?"win":""}">J${pNum} : ${MP.scores[idx]} pt${MP.scores[idx]>1?"s":""}</span>`;
+    const q = MP.questions[MP.qIndex];
+    const locked = MP.answeredBy !== null;
+    const badgesHTML = Array.from({length:MP.count},(_,idx)=>{
+      const pNum = idx+1;
+      const isWinner = locked && MP.answeredBy.player === pNum;
+      const isMe = MP.mySlot === pNum;
+      return `<span class="p-badge ${isWinner?"win":""} ${isMe?"me":""}">J${pNum}${isMe?" (Moi)":""} : ${MP.scores[idx]||0} pt</span>`;
     }).join("");
 
     return `
     <div class="gm">
-      <div class="row"><small>Salon ${MP.code}</small><small>Question ${MP.qIndex+1} / ${MP.questions.length}</small></div>
+      <div class="row"><small>Code ${MP.code} · Joueur ${MP.mySlot}</small><small>Question ${MP.qIndex+1} / ${MP.questions.length}</small></div>
       <div class="bar2"><i style="width:${(MP.qIndex/MP.questions.length)*100}%"></i></div>
       <div class="row" style="flex-wrap:wrap;gap:6px;margin:4px 0">${badgesHTML}</div>
       ${q.q.ar?`<div class="gc ar" style="font-size:48px">${q.q.ar}</div>`:""}
@@ -1296,66 +1322,106 @@ function multiHTML(){
         ${q.o.map((o,j)=>`<button class="opt rip ${locked?(j===q.ok?"good":""):""}" data-mp-o="${j}" ${locked?"disabled":""}>${o.t}</button>`).join("")}
       </div>
       ${locked
-        ? `<p class="ft g">Point à Joueur ${MP.answeredBy.player} (${(MP.answeredBy.ms/1000).toFixed(2)}s) ! Réponse : ${q.o[q.ok].t}</p>
-           <div class="acts2"><button class="pr rip" id="mp-next">${MP.qIndex<MP.questions.length-1?"Question suivante":"Voir le classement"}</button></div>`
-        : `<p class="sub" style="margin-top:8px;text-align:center">Le premier joueur à toucher la bonne réponse gagne le point !</p>
-           <div class="acts2">
-             ${Array.from({length:MP.count},(_,idx)=>`<button class="rip" data-mp-claim="${idx+1}">Valider pour Joueur ${idx+1}</button>`).join("")}
-           </div>`
+        ? `<p class="ft g">Joueur ${MP.answeredBy.player} a répondu en premier (${(MP.answeredBy.ms/1000).toFixed(2)}s) ! Réponse : ${q.o[q.ok].t}</p>
+           ${MP.role==="host"
+             ? `<div class="acts2"><button class="pr rip" id="mp-next">${MP.qIndex<MP.questions.length-1?"Question suivante":"Voir le classement"}</button></div>`
+             : `<p class="sub" style="text-align:center;margin-top:8px">En attente de l'hôte pour la suite...</p>`}`
+        : `<p class="sub" style="margin-top:8px;text-align:center">Touchez la bonne réponse le plus vite possible !</p>`
       }
     </div>`;
   }
 
-  // 2) Fin de partie : classement
-  if(MP.questions.length && MP.qIndex>=MP.questions.length){
-    const maxSc=Math.max(...MP.scores);
-    const winners=MP.scores.map((sc,i)=>sc===maxSc?`Joueur ${i+1}`:null).filter(Boolean);
+  // 2) Fin de partie : classement final
+  if(MP.questions.length && MP.qIndex >= MP.questions.length){
+    const maxSc = Math.max(...MP.scores);
+    const winners = MP.scores.map((sc,i)=>sc===maxSc?`Joueur ${i+1}`:null).filter(Boolean);
     return `
     <div class="empty">
       <div style="font-size:60px">🏆</div>
       <b style="font-size:24px;color:var(--p)">Gagnant : ${winners.join(" & ")}</b>
       <div style="margin:14px 0;display:flex;flex-direction:column;gap:8px">
-        ${MP.scores.map((sc,i)=>`<div class="kc" style="justify-content:space-between"><b>Joueur ${i+1}</b><b>${sc} / ${MP.questions.length} pts</b></div>`).join("")}
+        ${MP.scores.map((sc,i)=>`<div class="kc" style="justify-content:space-between"><b>Joueur ${i+1}${MP.mySlot===i+1?" (Moi)":""}</b><b>${sc} / ${MP.questions.length} pts</b></div>`).join("")}
       </div>
       <div class="acts2">
-        <button class="pr rip" id="mp-replay">Rejouer</button>
-        <button class="rip" id="mp-lobby">Retour au salon QR</button>
+        ${MP.role==="host"?`<button class="pr rip" id="mp-replay">Rejouer</button>`:""}
+        <button class="rip" id="mp-lobby">Quitter le salon</button>
       </div>
     </div>`;
   }
 
-  // 3) Écran d'accueil du Duel (Créer avec QR hors-ligne OU Bouton Scanner pour les 2 autres joueurs)
-  if(!MP.code)MP.code=genRoomCode();
+  // 3) Salle d'attente Hôte (Code secret à partager + copier)
+  if(MP.view === "host"){
+    const readyToStart = joinedCount >= 2;
+    return `
+    <div class="chips" style="margin:0 0 12px;padding:0">
+      <button class="chip rip ${MP.count===2?"on":""}" data-mp-cnt="2">2 Joueurs</button>
+      <button class="chip rip ${MP.count===3?"on":""}" data-mp-cnt="3">3 Joueurs</button>
+      <button class="chip rip" id="mp-new-code"><span class="ms" style="font-size:18px">refresh</span>Nouveau code</button>
+    </div>
+    <div class="qr-box">
+      <span class="sub" style="margin:0">Votre code secret à partager :</span>
+      <span class="code-pill">${MP.code}</span>
+      <button class="chip rip" id="mp-copy-code"><span class="ms" style="font-size:18px">content_copy</span>Copier le code secret</button>
+      <p class="sub" style="margin:4px 0 0;text-align:center">Joueurs connectés : <b>${joinedCount} / ${MP.count}</b></p>
+      <div class="row" style="flex-wrap:wrap;gap:6px;justify-content:center">
+        ${Array.from({length:MP.count},(_,i)=>{
+          const p = MP.players["p"+(i+1)];
+          return `<span class="p-badge ${p?"win":""}">${p ? "✓ Joueur "+(i+1) : "⏳ En attente J"+(i+1)}</span>`;
+        }).join("")}
+      </div>
+      <div class="acts2" style="width:100%;margin-top:6px">
+        <button class="pr rip" id="mp-start" ${readyToStart?"":"disabled"} style="${readyToStart?"":"opacity:.45"}"><span class="ms">play_arrow</span>${readyToStart?"Démarrer le duel":"En attente d'un ami..."}</button>
+        <button class="rip" id="mp-back-menu">Annuler</button>
+      </div>
+    </div>`;
+  }
+
+  // 4) Salle d'attente Joueur invité après saisie du code secret
+  if(MP.view === "wait_join"){
+    return `
+    <div class="qr-box">
+      <span class="ms f" style="font-size:48px;color:var(--e)">check_circle</span>
+      <b style="font-size:19px;color:var(--p)">Connecté avec le code ${MP.code}</b>
+      <p class="sub" style="margin:0;text-align:center">Vous êtes le <b>Joueur ${MP.mySlot}</b>. En attente du lancement par l'hôte...</p>
+      <div class="acts2" style="width:100%">
+        <button class="rip" id="mp-back-menu">Quitter</button>
+      </div>
+    </div>`;
+  }
+
+  // 5) Vue Rejoindre avec un code secret
+  if(MP.view === "join"){
+    return `
+    <div class="qr-box">
+      <span class="ms f" style="font-size:42px;color:var(--p)">key</span>
+      <b style="font-size:18px;color:var(--p)">Entrer le code secret de l'hôte</b>
+      <p class="sub" style="margin:0;text-align:center">Demandez le code secret à votre ami puis validez pour rejoindre la partie.</p>
+      <label class="search" style="width:100%;height:54px"><span class="ms">lock</span><input id="mp-manual-code" type="text" maxlength="12" autocomplete="off" placeholder="Code secret (ex. K7M9P2)" style="text-transform:uppercase;letter-spacing:2px;font-weight:900"></label>
+      <div class="acts2" style="width:100%;margin-top:4px">
+        <button class="pr rip" id="mp-confirm-join"><span class="ms">login</span>Rejoindre</button>
+        <button class="rip" id="mp-back-menu">Retour</button>
+      </div>
+    </div>`;
+  }
+
+  // 6) Écran d'accueil du Duel par Code Secret
   return `
-  <p class="sub">Connexion hors-ligne par QR code / Wi-Fi local (2 ou 3 joueurs).</p>
-  <div class="chips" style="margin:0 0 12px;padding:0">
-    <button class="chip rip ${MP.count===2?"on":""}" data-mp-cnt="2">2 Joueurs</button>
-    <button class="chip rip ${MP.count===3?"on":""}" data-mp-cnt="3">3 Joueurs</button>
-    <button class="chip rip" id="mp-new-code"><span class="ms" style="font-size:18px">refresh</span>Nouveau QR</button>
-  </div>
-
-  <div class="qr-box" style="margin-bottom:14px">
-    <b style="font-size:17px;color:var(--p)">Hôte · Code Salon : ${MP.code}</b>
-    <canvas id="qr-canvas" width="220" height="220"></canvas>
-    <small class="sub" style="margin:0;text-align:center">Les autres amis appuient sur « Scanner pour se connecter »</small>
-    <div class="acts2" style="width:100%;margin-top:4px">
-      <button class="pr rip" id="mp-start"><span class="ms">play_arrow</span>Démarrer le jeu</button>
-      <button class="rip" id="mp-open-scanner"><span class="ms">qr_code_scanner</span>Scanner pour se connecter</button>
-    </div>
-  </div>
-
-  <div id="mp-scanner-zone" class="qr-box" hidden>
-    <b style="font-size:17px;color:var(--p)">Scanner le QR code de l'hôte</b>
-    <div class="cam-wrap">
-      <video id="qr-video" playsinline muted></video>
-      <div class="cam-reticle"></div>
-    </div>
-    <p class="sub" id="qr-scan-status" style="margin:0;text-align:center">Recherche du QR code...</p>
-    <label class="search" style="width:100%;height:48px"><input id="mp-manual-code" type="text" value="${MP.code}" placeholder="Code du salon (ex. ND-1234-2P)"></label>
-    <div class="acts2" style="width:100%;margin-top:0">
-      <button class="pr rip" id="mp-confirm-join">Valider la connexion</button>
-      <button class="rip" id="mp-close-scanner">Fermer</button>
-    </div>
+  <p class="sub">Affrontez 1 ou 2 amis depuis leurs téléphones grâce à un code secret : même question simultanée, le premier avec la bonne réponse gagne le point.</p>
+  <div class="mp-choose">
+    <button class="mp-card rip" id="mp-go-host">
+      <span class="mi"><span class="ms f">key</span></span>
+      <div>
+        <b>Créer un code secret</b>
+        <small>Générer un code pour 2 ou 3 joueurs et attendre vos amis</small>
+      </div>
+    </button>
+    <button class="mp-card rip" id="mp-go-join">
+      <span class="mi"><span class="ms f">login</span></span>
+      <div>
+        <b>Rejoindre avec un code secret</b>
+        <small>Saisir le code secret partagé par l'hôte</small>
+      </div>
+    </button>
   </div>`;
 }
 
@@ -1365,19 +1431,18 @@ jours:{t:"Les jours de la semaine",s:"Du dimanche au samedi",c:"zakat",i:"calend
 mois:{t:"Les mois de l'Hégire et civil",s:"Calendrier lunaire et grégorien",c:"dhikr",i:"calendar_month",f:()=>`<h3 class="lb">Mois islamiques (Hégire)</h3>${wordsHTML(MH)}<h3 class="lb">Mois du calendrier civil</h3>${wordsHTML(MG)}<p class="sub" style="margin-top:14px">Les noms des mois civils varient selon les pays arabes.</p>`},
 conj:{t:"Conjugaison (300 verbes)",s:"Passé, Présent et Futur",c:"detresse",i:"edit_note",f:conjHTML},
 exo:{t:"450 Exercices (3 niveaux)",s:"Débutant, Moyen et Professionnel",c:"ablutions",i:"sports_esports",f:gamesHTML},
-multi:{t:"Duel Amis QR (Wi-Fi Local)",s:"2 ou 3 joueurs · Choix multiple rapide",c:"pardon",i:"qr_code_2",f:multiHTML}
+multi:{t:"Duel Amis · Code Secret",s:"2 ou 3 téléphones · Choix multiple rapide",c:"pardon",i:"key",f:multiHTML}
 });
 
 const knHTML=K=>{let n=0;return (K.intro?`<p class="sub">${K.intro}</p>`:"")+K.items.map(x=>typeof x==="string"?(n=0,`<h3 class="lb">${x}</h3>`):`<div class="kc"><span class="kn">${++n}</span><div><b>${x[0]}</b>${x[1]?`<p>${x[1]}</p>`:""}</div></div>`).join("")+`<p class="sub" style="margin-top:16px">${K.note?K.note+" ":""}Vérifiez toujours auprès d'un savant ou d'un recueil reconnu.</p>`};
 
 function openKnow(k,keep,fromPop){
-  stopCam();
   const K=KN[k];
   $("#kt").textContent=K.t;
   $("#kb").innerHTML=K.f?K.f():knHTML(K);
   $("#know").classList.add("open");
-  if(k==="multi" && !MP.active){
-    setTimeout(()=>drawOfflineQR($("#qr-canvas"),MP.code),30);
+  if(k==="multi" && MP.view==="join"){
+    setTimeout(()=>{const inp=$("#mp-manual-code");if(inp)inp.focus()},50);
   }
   if(!keep)$("#know").scrollTop=0;
   if(!keep && !fromPop){
@@ -1407,7 +1472,6 @@ $("#kb").addEventListener("input",e=>{
   }
 });
 
-let lastClaimPlayer=1;
 $("#kb").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
   const d=b.dataset;
@@ -1419,19 +1483,14 @@ $("#kb").onclick=e=>{
   if(d.o!==undefined)return gAnswer(+d.o);
   if(d.say)return say(d.say);
 
-  // Multijoueur QR
+  // Multijoueur Code Secret
   if(d.mpCnt!==undefined){
     MP.count=+d.mpCnt;
-    MP.code=genRoomCode();
+    hostCreateRoom();
     return openKnow("multi",1,true);
   }
-  if(d.mpClaim!==undefined){
-    lastClaimPlayer=+d.mpClaim;
-    snack("Joueur "+lastClaimPlayer+" prêt : touchez la bonne réponse !");
-    return;
-  }
   if(d.mpO!==undefined){
-    return submitDuelAnswer(lastClaimPlayer,+d.mpO);
+    return submitDuelAnswer(+d.mpO);
   }
 
   switch(b.id){
@@ -1450,34 +1509,39 @@ $("#kb").onclick=e=>{
     case"alpha-clear-drag":
       alphaDropFilled=[null,null];
       return openKnow("alphabet",1,true);
+    case"mp-go-host":
+      MP.view="host";
+      hostCreateRoom();
+      return openKnow("multi",1,true);
+    case"mp-go-join":
+      MP.view="join";
+      return openKnow("multi",1,true);
+    case"mp-copy-code":
+      return copy(MP.code);
+    case"mp-back-menu":
+      leaveDuelRoom();
+      MP.view="menu";
+      MP.active=false;
+      return openKnow("multi",1,true);
     case"mp-new-code":
-      MP.code=genRoomCode();
+      hostCreateRoom();
       return openKnow("multi",1,true);
     case"mp-start":
       return startHostDuel();
-    case"mp-open-scanner":{
-      const z=$("#mp-scanner-zone");
-      if(z){z.hidden=false;startCamScanner()}
-      return;
-    }
-    case"mp-close-scanner":{
-      stopCam();
-      const z=$("#mp-scanner-zone");
-      if(z)z.hidden=true;
-      return;
-    }
     case"mp-confirm-join":{
       const inp=$("#mp-manual-code");
-      return joinRoomWithCode(inp?inp.value:MP.code);
+      return joinRoomWithCode(inp?inp.value:"");
     }
     case"mp-next":
       return nextDuelQuestion();
     case"mp-replay":
       return startHostDuel();
     case"mp-lobby":
+      leaveDuelRoom();
       MP.questions=[];
       MP.qIndex=0;
       MP.active=false;
+      MP.view="menu";
       if(history.state&&history.state.inDuel)history.back();
       else return openKnow("multi",1,true);
   }
@@ -1485,14 +1549,15 @@ $("#kb").onclick=e=>{
 };
 
 $("#kback").onclick=()=>{
-  stopCam();
   if(GM){
     if(history.state&&history.state.inGame)history.back();
     else{GM=null;openKnow("exo",1,true)}
     return;
   }
-  if(MP && MP.active){
+  if(MP && (MP.active || MP.view!=="menu")){
+    leaveDuelRoom();
     MP.active=false;
+    MP.view="menu";
     if(history.state&&history.state.inDuel)history.back();
     else openKnow("multi",1,true);
     return;
@@ -1513,6 +1578,7 @@ setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove()
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAnalytics, isSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+import { getDatabase, ref, set, get, update, onValue, off, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBlaKH2mtupyefa7BfeTsnyxKi7cRWBY6E",
@@ -1527,12 +1593,66 @@ const firebaseConfig = {
 
 try {
   const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  window.nourRTDB = {
+    createRoom(code, payload) {
+      return set(ref(db, "duels/" + code), payload);
+    },
+    async joinRoom(code, deviceId, expectedCount) {
+      const roomRef = ref(db, "duels/" + code);
+      const snap = await get(roomRef);
+      if (!snap.exists()) {
+        return { ok: false, reason: "Ce salon n'existe pas ou a expiré." };
+      }
+      const room = snap.val();
+      const maxP = room.count || expectedCount || 2;
+      const players = room.players || {};
+      for (let i = 1; i <= maxP; i++) {
+        if (players["p" + i] && players["p" + i].id === deviceId) {
+          return { ok: true, slot: i };
+        }
+      }
+      let freeSlot = 0;
+      for (let i = 1; i <= maxP; i++) {
+        if (!players["p" + i]) { freeSlot = i; break; }
+      }
+      if (!freeSlot) {
+        return { ok: false, reason: "Ce salon est déjà complet (" + maxP + " joueurs)." };
+      }
+      await update(ref(db, "duels/" + code + "/players"), {
+        ["p" + freeSlot]: { id: deviceId, name: "Joueur " + freeSlot, joinedAt: Date.now() }
+      });
+      return { ok: true, slot: freeSlot };
+    },
+    listenRoom(code, cb) {
+      const r = ref(db, "duels/" + code);
+      const handler = (snap) => { if (snap.exists()) cb(snap.val()); };
+      onValue(r, handler);
+      return () => off(r, "value", handler);
+    },
+    updateRoom(code, patch) {
+      return update(ref(db, "duels/" + code), patch);
+    },
+    claimAnswer(code, qIndex, winnerObj, newScores) {
+      const r = ref(db, "duels/" + code);
+      return runTransaction(r, (current) => {
+        if (!current) return current;
+        if (current.qIndex !== qIndex || current.answeredBy) return;
+        current.answeredBy = winnerObj;
+        current.scores = newScores;
+        current.updatedAt = Date.now();
+        return current;
+      });
+    }
+  };
+
   isSupported().then(ok => {
     if (!ok) return;
     const analytics = getAnalytics(app);
     window.nourTrack = (name, params) => logEvent(analytics, name, params);
   });
-} catch (e) { console.warn("Firebase Analytics :", e); }
+} catch (e) { console.warn("Firebase :", e); }
 </script>
 </body>
 </html>
