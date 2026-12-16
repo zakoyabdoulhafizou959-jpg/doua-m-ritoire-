@@ -224,6 +224,23 @@ input[type=range]{accent-color:var(--p);width:100%}
 .sl .tl{height:52px;box-shadow:none}
 .tl.dr{position:fixed;z-index:90;pointer-events:none;transform:scale(1.12) rotate(-3deg);box-shadow:0 12px 24px #0006}
 .gf{font-size:46px;line-height:1.6;color:var(--p);animation:pop .5s;text-align:center;min-height:68px}
+
+.op{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:8px}
+.opt{min-height:58px;border-radius:18px;background:var(--sf);border:2px solid var(--ol);padding:10px;font:500 16px Roboto;text-align:center;transition:.2s;box-shadow:var(--sh);color:var(--on)}
+.opt small{display:block;color:inherit;opacity:.75;font-size:12px}
+.opt.ar{font:400 26px 'Amiri Quran',serif}
+.opt:active{transform:scale(.96)}
+.opt.good{background:#1f9d6e;border-color:#1f9d6e;color:#fff}
+.opt.bad{background:#d32f2f;border-color:#d32f2f;color:#fff;animation:shk .4s}
+.gq.big{font-size:26px;padding:6px 0}
+.spk{width:88px;height:88px;border-radius:50%;background:linear-gradient(145deg,var(--p),var(--e));color:var(--op);display:grid;place-items:center;box-shadow:0 8px 20px #0004;margin:8px 0}.spk .ms{font-size:40px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{background:var(--sf);border:1px solid var(--ol);border-radius:20px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:var(--sh)}
+.st b{font:700 24px Roboto;color:var(--p)}.st span{font-size:12px;color:var(--ov)}.st i{font-style:normal;font-size:13px}
+.rf{position:fixed;inset:0;background:#e5393580;z-index:85;pointer-events:none;animation:rf .5s forwards}
+@keyframes rf{to{opacity:0}}
+.gs.bad .sl{border-color:#d32f2f;background:#d32f2f33}.gs.bad .tl{background:#d32f2f}
+.ft{font:500 15px Roboto;margin:2px 0;text-align:center}.ft.g{color:var(--e)}.ft.r{color:#d32f2f}
 </style>
 </head>
 <body>
@@ -276,7 +293,7 @@ input[type=range]{accent-color:var(--p);width:100%}
     <div class="li"><span class="ms">palette</span><div>Thème</div><span class="row" style="margin-left:auto"><button class="chip rip" id="tl"><span class="ms" style="font-size:18px">light_mode</span>Clair</button><button class="chip rip" id="td"><span class="ms" style="font-size:18px">dark_mode</span>Sombre</button></span></div>
     <div class="li" style="flex-direction:column;align-items:stretch;gap:8px"><div class="row"><span>Taille du texte arabe</span><b id="fsl"></b></div><input type="range" id="fsr" min=".7" max="1.5" step=".1" aria-label="Taille du texte arabe"><div class="ar" style="direction:rtl;font-size:calc(28px*var(--fs,1));text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div>
     <div class="li" id="speedRow"><span class="ms">speed</span><div>Vitesse de lecture</div><span class="row" style="margin-left:auto"><button class="chip" data-r="0.75">0.75×</button><button class="chip" data-r="0.9">0.9×</button><button class="chip" data-r="1">1×</button></span></div>
-    <button class="li rip" id="psv"><span class="ms">spellcheck</span><div>Phonétique simplifiée<small>Lecture facile en français (ex. « Allahoumma »)</small></div><span class="sw"></span></button><button class="li rip" id="pph"><span class="ms">translate</span><div>Afficher la phonétique<small>Dans la lecture d'une invocation</small></div><span class="sw"></span></button>
+    <button class="li rip" id="psn"><span class="ms">volume_up</span><div>Sons des jeux<small>Bonne et mauvaise réponse</small></div><span class="sw"></span></button><button class="li rip" id="pvb"><span class="ms">vibration</span><div>Vibrations<small>Retour tactile dans les jeux</small></div><span class="sw"></span></button><button class="li rip" id="psv"><span class="ms">spellcheck</span><div>Phonétique simplifiée<small>Lecture facile en français (ex. « Allahoumma »)</small></div><span class="sw"></span></button><button class="li rip" id="pph"><span class="ms">translate</span><div>Afficher la phonétique<small>Dans la lecture d'une invocation</small></div><span class="sw"></span></button>
     <button class="li rip" id="pfr"><span class="ms">menu_book</span><div>Afficher la traduction<small>Dans la lecture d'une invocation</small></div><span class="sw"></span></button>
   </div>
   <div class="lst guide">
@@ -284,7 +301,7 @@ input[type=range]{accent-color:var(--p);width:100%}
     <h3>Moments propices</h3><ul><li>Le dernier tiers de la nuit.</li><li>Pendant la prosternation (sujood).</li><li>Entre l'adhan et l'iqama.</li><li>Le vendredi, surtout la dernière heure avant le coucher du soleil.</li><li>À la rupture du jeûne et en voyage.</li></ul>
     <h3>À propos</h3><p>Nour Dou'a · La lumière de vos invocations. Invocations tirées du Coran et de la Sunna. La voix arabe dépend de votre appareil. Vérifiez les références auprès d'un savant ou d'un recueil reconnu.</p>
   </div>
-  <p class="sub" style="text-align:center">Nour Dou'a v7.0</p>
+  <p class="sub" style="text-align:center">Nour Dou'a v8.0</p>
 </div></div>
 
 <div id="know" class="ov" role="dialog" aria-modal="true"><div class="dw"><div class="bar"><button class="ib rip" id="kback" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" id="kt" style="font-size:24px;margin:0 0 0 8px"></h2></div><div id="kb"></div></div></div>
@@ -364,7 +381,7 @@ const norm=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652\u067
 const ls={get:(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const J=(k,d)=>{try{return JSON.parse(ls.get(k,""))??d}catch(e){return d}};
 let cat="all",q="",fq="",view=[],vi=0,fs=parseFloat(ls.get("nour_font","1"))||1,rate=+ls.get("nour_rate","0.9")||.9,speaking=false,lastFav=0;
-let P=Object.assign({ph:1,fr:1,sv:0},J("nour_prefs",{}));
+let P=Object.assign({ph:1,fr:1,sv:0,snd:1,vib:1},J("nour_prefs",{}));
 let favs=J("nour_doua_favs",[]);if(!Array.isArray(favs))favs=[];
 let dark=ls.get("nour_theme")?ls.get("nour_theme")==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
 const byId=id=>D.find(d=>d.id===id);
@@ -383,7 +400,7 @@ function setFont(v){fs=Math.min(1.5,Math.max(.7,+(+v).toFixed(2)));ls.set("nour_
 $("#fp").onclick=()=>setFont(fs+.1);$("#fm").onclick=()=>setFont(fs-.1);$("#fsr").oninput=e=>setFont(e.target.value);
 function setRate(r){rate=r;ls.set("nour_rate",r);$$("#speedRow .chip").forEach(x=>x.classList.toggle("on",+x.dataset.r===r))}
 $$("#speedRow .chip").forEach(c=>c.onclick=()=>setRate(+c.dataset.r));
-function prefs(){ls.set("nour_prefs",JSON.stringify(P));$("#pph .sw").classList.toggle("on",!!P.ph);$("#pfr .sw").classList.toggle("on",!!P.fr);$("#tph").classList.toggle("on",!!P.ph);$("#tfr").classList.toggle("on",!!P.fr);$("#bph").hidden=!P.ph;$("#bfr").hidden=!P.fr;$("#psv .sw").classList.toggle("on",!P.sv)}
+function prefs(){ls.set("nour_prefs",JSON.stringify(P));$("#pph .sw").classList.toggle("on",!!P.ph);$("#pfr .sw").classList.toggle("on",!!P.fr);$("#tph").classList.toggle("on",!!P.ph);$("#tfr").classList.toggle("on",!!P.fr);$("#bph").hidden=!P.ph;$("#bfr").hidden=!P.fr;$("#psv .sw").classList.toggle("on",!P.sv);$("#psn .sw").classList.toggle("on",!!P.snd);$("#pvb .sw").classList.toggle("on",!!P.vib)}
 $("#pph").onclick=$("#tph").onclick=()=>{P.ph=P.ph?0:1;prefs()};
 $("#pfr").onclick=$("#tfr").onclick=()=>{P.fr=P.fr?0:1;prefs()};
 $("#hset").onclick=()=>$("#set").classList.add("open");$("#sback").onclick=()=>$("#set").classList.remove("open");
@@ -533,7 +550,7 @@ $("#psv").onclick=()=>{P.sv=P.sv?0:1;prefs();refresh();if($("#detail").classList
 /* bases de l'islam */
 const AL=[["ا","ألف","a / â (long)"],["ب","باء","b"],["ت","تاء","t"],["ث","ثاء","s (th anglais)"],["ج","جيم","dj"],["ح","حاء","h appuyé, soufflé du fond de la gorge"],["خ","خاء","kh (comme la jota espagnole)"],["د","دال","d"],["ذ","ذال","z (th anglais doux)"],["ر","راء","r roulé"],["ز","زاي","z"],["س","سين","s"],["ش","شين","ch"],["ص","صاد","s appuyé (lourd)"],["ض","ضاد","d appuyé (lourd)"],["ط","طاء","t appuyé (lourd)"],["ظ","ظاء","z appuyé (lourd)"],["ع","عين","a prononcé du fond de la gorge"],["غ","غين","gh (r grasseyé)"],["ف","فاء","f"],["ق","قاف","q (k du fond de la gorge)"],["ك","كاف","k"],["ل","لام","l"],["م","ميم","m"],["ن","نون","n"],["ه","هاء","h léger"],["و","واو","ou / w"],["ي","ياء","i / y"]];
 const VW=[["بَ","Fatha","a","ba"],["بُ","Damma","ou","bou"],["بِ","Kasra","i","bi"],["بْ","Soukoun","pas de voyelle","b"],["بّ","Chadda","consonne doublée","bb"],["بً","Tanwin","an","ban"]];
-function alphaHTML(){return `<button class="chip rip" data-go="exo" style="margin-bottom:12px;background:var(--p);color:var(--op)"><span class="ms" style="font-size:18px">sports_esports</span>Exercices : former des mots et des phrases</button><p class="sub">28 lettres, lues de droite à gauche. Touchez une lettre ou un signe pour l'entendre (selon la voix arabe de votre appareil).</p><h3 class="lb"><span class="ms">edit</span>Les voyelles et signes (exemple avec ب)</h3><div class="vws">${VW.map(v=>`<button class="vw rip" data-s="${v[0]}"><span class="ar">${v[0]}</span><b>${v[1]}</b><small>${v[2]} · ${v[3]}</small></button>`).join("")}</div><h3 class="lb"><span class="ms">sort_by_alpha</span>Les lettres (forme seule, début, milieu, fin)</h3><div class="az">${AL.map(([l,n,s])=>{const c="ادذرزو".indexOf(l)<0,i=l+(c?"ـ":""),m="ـ"+l+(c?"ـ":""),f="ـ"+l;return `<button class="al rip" data-s="${n}"><span class="ar big">${l}</span><span class="ar fm"><span>${i}</span><span>${m}</span><span>${f}</span></span><b class="ar">${n}</b><small>${s}</small></button>`}).join("")}</div>`}
+function alphaHTML(){return `<button class="chip rip" data-go="exo" style="margin-bottom:12px;background:var(--p);color:var(--op)"><span class="ms" style="font-size:18px">sports_esports</span>Jeux : 450 exercices en 3 niveaux</button><p class="sub">28 lettres, lues de droite à gauche. Touchez une lettre ou un signe pour l'entendre (selon la voix arabe de votre appareil).</p><h3 class="lb"><span class="ms">edit</span>Les voyelles et signes (exemple avec ب)</h3><div class="vws">${VW.map(v=>`<button class="vw rip" data-s="${v[0]}"><span class="ar">${v[0]}</span><b>${v[1]}</b><small>${v[2]} · ${v[3]}</small></button>`).join("")}</div><h3 class="lb"><span class="ms">sort_by_alpha</span>Les lettres (forme seule, début, milieu, fin)</h3><div class="az">${AL.map(([l,n,s])=>{const c="ادذرزو".indexOf(l)<0,i=l+(c?"ـ":""),m="ـ"+l+(c?"ـ":""),f="ـ"+l;return `<button class="al rip" data-s="${n}"><span class="ar big">${l}</span><span class="ar fm"><span>${i}</span><span>${m}</span><span>${f}</span></span><b class="ar">${n}</b><small>${s}</small></button>`}).join("")}</div>`}
 const KN={
 alphabet:{t:"Alphabet arabe",s:"28 lettres et voyelles",c:"zakat",i:"sort_by_alpha"},
 piliers:{t:"Les 5 piliers de l'Islam",s:"Les fondements du musulman",c:"pardon",i:"mosque",intro:"Selon le hadith rapporté par Boukhari et Muslim : l'Islam est bâti sur cinq piliers.",items:[["La Chahada (attestation de foi)","Témoigner qu'il n'y a de divinité digne d'adoration qu'Allah et que Muhammad ﷺ est Son messager."],["La Salat (la prière)","Accomplir les cinq prières quotidiennes à leur heure."],["La Zakat (aumône obligatoire)","Verser une part définie de ses biens aux ayants droit, lorsque le seuil (nisab) est atteint et qu'une année s'est écoulée."],["Le Sawm (jeûne du Ramadan)","S'abstenir de manger, de boire et des rapports conjugaux de l'aube au coucher du soleil durant le mois de Ramadan."],["Le Hajj (pèlerinage)","Accomplir le pèlerinage à La Mecque une fois dans sa vie, pour celui qui en a la capacité (santé et moyens)."]]},
@@ -560,7 +577,7 @@ const PP=[["أَ","a"],["تَ","ta"],["تَ","ta"],["يَ","ya"],["تَ","ta"],[
 const PX=[["ُ","ou"],["ُ","ou"],["ِينَ","ina"],["ُ","ou"],["ُ","ou"],["ُ","ou"],["ُونَ","ouna"],["ْنَ","na"],["ُونَ","ouna"],["ْنَ","na"]];
 let vc="Animaux",vb=0;
 const wordsHTML=a=>`<div class="wg">${a.map(([e,ar,p,f],i)=>`<button class="wc rip" data-s="${ar}" style="animation-delay:${Math.min(i,10)*30}ms">${e?`<span class="em">${e}</span>`:""}<span class="ar">${ar}</span><i>${p}</i><small>${f}</small></button>`).join("")}</div>`;
-const vocabHTML=()=>`<p class="sub">Touchez une carte pour entendre le mot.</p><div class="chips">${Object.keys(VOC).map(k=>`<button class="chip rip ${k===vc?"on":""}" data-vc="${k}">${k}</button>`).join("")}</div>`+wordsHTML(VOC[vc]);
+const vocabHTML=()=>`<p class="sub">${Object.values(VOC).reduce((x,y)=>x+y.length,0)} mots · touchez une carte pour l'entendre.</p><div class="chips">${Object.keys(VOC).map(k=>`<button class="chip rip ${k===vc?"on":""}" data-vc="${k}">${k}</button>`).join("")}</div>`+wordsHTML(VOC[vc]);
 const conjHTML=()=>{const [r,l1,l2,l3,v,fr]=VB[vb],c=[...r],[vA,vL]=VM[v];
   const rows=PR.map((p,i)=>{const pa=c[0]+"َ"+c[1]+"َ"+c[2]+PA[i][0],pp=l1+"a"+l2+"a"+l3+PA[i][1],pr=PP[i][0]+c[0]+"ْ"+c[1]+vA+c[2]+PX[i][0],pq=PP[i][1]+l1+l2+vL+l3+PX[i][1];
     return `<div class="cx"><div><span class="ar">${p[0]}</span><small>${p[1]}</small></div><button class="rip" data-s="${pa}"><span class="ar">${pa}</span><i>${pp}</i></button><button class="rip" data-s="${pr}"><span class="ar">${pr}</span><i>${pq}</i></button></div>`}).join("");
@@ -575,66 +592,32 @@ KN.alphabet.f=alphaHTML;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const EXW=[["🏠","Maison","بيت"],["📖","Livre","كتاب"],["✏️","Stylo","قلم"],["☀️","Soleil","شمس"],["🌙","Lune","قمر"],["🚪","Porte","باب"],["🐪","Chameau","جمل"],["🐘","Éléphant","فيل"],["🐕","Chien","كلب"],["🐟","Poisson","سمك"],["👦","Garçon","ولد"],["👧","Fille","بنت"],["❤️","Cœur","قلب"],["👁️","Œil","عين"],["✋","Main","يد"],["🌴","Dattes","تمر"],["🐎","Cheval","حصان"],["🐦","Oiseau","طير"],["💡","Lumière","نور"],["🕌","Mosquée","مسجد"]];
 const EXP=[["🤲","Au nom d'Allah",["بِسْمِ","اللَّهِ"]],["🌟","Louange à Allah",["الْحَمْدُ","لِلَّهِ"]],["✨","Gloire à Allah",["سُبْحَانَ","اللَّهِ"]],["🕋","Allah est le plus grand",["اللَّهُ","أَكْبَرُ"]],["💪","Il n'y a de force ni de puissance qu'avec Allah",["لَا","حَوْلَ","وَلَا","قُوَّةَ","إِلَّا","بِاللَّهِ"]],["🌙","Je demande pardon à Allah",["أَسْتَغْفِرُ","اللَّهَ"]]];
-let G=null,dg=null;
-function startExo(){G={list:shuf([...shuf(EXW).slice(0,8).map(([c,q,t])=>({c,q,a:t.split(""),w:1})),...shuf(EXP).slice(0,4).map(([c,q,a])=>({c,q,a,w:0}))]),i:0,s:0};exoStep()}
-function exoStep(){const n=G.list.length;if(G.i>=n){$("#kb").innerHTML=`<div class="empty"><span class="ms f" style="color:var(--g)">military_tech</span><b>Machâ'Allah !</b><p>Score : ${G.s} / ${n}</p><div class="acts2"><button id="gr" class="pr rip">Rejouer</button></div></div>`;return}
-  const e=G.list[G.i];let t;do{t=shuf(e.a.map((x,k)=>({id:k,t:x})))}while(new Set(e.a).size>1&&t.every((x,k)=>x.id===k));G.t=t;G.sl=e.a.map(()=>null);G.ok=G.bad=false;exoDraw()}
-function exoDraw(){const e=G.list[G.i],n=G.list.length,u=new Set(G.sl),full=e.w?e.a.join(""):e.a.join(" ");
-  $("#kb").innerHTML=`<div class="gm"><div class="row"><small>${G.i+1} / ${n}</small><small>Score : ${G.s}</small></div><div class="bar2"><i style="width:${G.i/n*100}%"></i></div><div class="gc">${e.c}</div><b class="gq">${e.q}</b><p class="sub" style="margin:0">${e.w?"Glissez les lettres dans l'ordre, de droite à gauche":"Glissez les mots dans l'ordre, de droite à gauche"}</p>`+(G.ok?`<div class="gf ar">${full}</div>`:`<div class="gs ${G.bad?"bad":""}" dir="rtl">${G.sl.map((s,i)=>`<div class="sl" data-i="${i}">${s!==null?`<span class="tl ar" data-id="${s}">${e.a[s]}</span>`:""}</div>`).join("")}</div>`)+`<div class="gp" dir="rtl">${G.t.filter(x=>!u.has(x.id)).map(x=>`<span class="tl ar" data-id="${x.id}">${x.t}</span>`).join("")}</div><div class="acts2">${G.ok?`<button id="gn" class="pr rip">${G.i+1<n?"Suivant":"Terminer"}</button>`:`<button id="gh" class="rip">Indice</button><button id="gn" class="rip">Passer</button>`}</div></div>`}
-function exoCheck(){const e=G.list[G.i];G.bad=false;if(G.sl.every(s=>s!==null)){if(G.sl.every((s,i)=>e.a[s]===e.a[i])){G.ok=true;G.s++;burst(innerWidth/2,innerHeight/3);navigator.vibrate&&navigator.vibrate([20,30,20]);say(e.w?e.a.join(""):e.a.join(" "))}else{G.bad=true;navigator.vibrate&&navigator.vibrate(60)}}exoDraw()}
-function exoHint(){const e=G.list[G.i],f=G.sl.indexOf(null);if(f<0)return;const u=new Set(G.sl),x=G.t.find(x=>!u.has(x.id)&&e.a[x.id]===e.a[f]);if(x){G.sl[f]=x.id;exoCheck()}}
-$("#kb").addEventListener("pointerdown",e=>{const t=e.target.closest(".tl");if(!t||!G||G.ok||!t.closest(".gm"))return;const r=t.getBoundingClientRect(),c=t.cloneNode(true);c.classList.add("dr");c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(c);t.style.opacity=.25;dg={c,id:+t.dataset.id,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,m:false}});
-addEventListener("pointermove",e=>{if(!dg)return;if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)>6)dg.m=true;dg.c.style.left=e.clientX-dg.ox+"px";dg.c.style.top=e.clientY-dg.oy+"px"});
-addEventListener("pointerup",e=>{if(!dg)return;const d=dg;dg=null;d.c.remove();if(!G)return;const at=G.sl.indexOf(d.id);
-  if(!d.m){if(at>=0)G.sl[at]=null;else{const f=G.sl.indexOf(null);if(f>=0)G.sl[f]=d.id}}
-  else{const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest(".sl");if(sl){const si=+sl.dataset.i,prev=G.sl[si];if(at>=0)G.sl[at]=prev;G.sl[si]=d.id}else if(at>=0)G.sl[at]=null}
-  exoCheck()});
-addEventListener("pointercancel",()=>{if(dg){dg.c.remove();dg=null;if(G&&!G.ok)exoDraw()}});
-const knHTML=K=>{let n=0;return (K.intro?`<p class="sub">${K.intro}</p>`:"")+K.items.map(x=>typeof x==="string"?(n=0,`<h3 class="lb">${x}</h3>`):`<div class="kc"><span class="kn">${++n}</span><div><b>${x[0]}</b>${x[1]?`<p>${x[1]}</p>`:""}</div></div>`).join("")+`<p class="sub" style="margin-top:16px">${K.note?K.note+" ":""}Vérifiez toujours auprès d'un savant ou d'un recueil reconnu.</p>`};
-function openKnow(k,keep){const K=KN[k];$("#kt").textContent=K.t;$("#kb").innerHTML=K.f?K.f():knHTML(K);$("#know").classList.add("open");if(!keep)$("#know").scrollTop=0;if(k==="exo"&&!keep)startExo()}
-$("#kgrid").innerHTML=Object.entries(KN).map(([k,v],i)=>`<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`).join("");
-$("#kgrid").onclick=e=>{const c=e.target.closest(".cg");if(c)openKnow(c.dataset.k)};
-$("#kb").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.go)return openKnow(d.go);if(d.vc){vc=d.vc;return openKnow("vocab",1)}if(d.vb!==undefined){vb=+d.vb;return openKnow("conj",1)}if(b.id==="gh")return exoHint();if(b.id==="gn"){G.i++;return exoStep()}if(b.id==="gr")return startExo();if(d.s)say(d.s)};
-$("#kback").onclick=()=>$("#know").classList.remove("open");
-
-/* PWA */
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-
-/* init */
-(function(){const h=new Date().getHours();$("#greet").textContent=h<5||h>=18?"Bonsoir · As-salâmu ʿalaykum":"Bonjour · As-salâmu ʿalaykum";
-  try{const s=new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date());if(/\d/.test(s)&&!/\d{4}.*\d{4}/.test(s))$("#hij").textContent=s}catch(e){}})();
-theme();setFont(fs);setRate(rate);prefs();tz();refresh();
-const m=location.hash.match(/^#dua(\d+)/);if(m&&byId(+m[1])){view=ALL();vi=view.indexOf(+m[1]);openDetail(false)}
-setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove(),500)},600);
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAnalytics, isSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
-
-// Collez ici la config de Firebase Console > Paramètres du projet > Vos applications > Web
-const firebaseConfig = {
-  apiKey: "AIzaSyBlaKH2mtupyefa7BfeTsnyxKi7cRWBY6E",
-  databaseURL: "https://madarassa-niger-default-rtdb.firebaseio.com",
-  authDomain: "madarassa-niger.firebaseapp.com",
-  projectId: "madarassa-niger",
-  storageBucket: "madarassa-niger.firebasestorage.app",
-  messagingSenderId: "430066047205",
-  appId: "1:430066047205:web:f44ff7ebc849c050e45c0c",
-  measurementId: "G-1G7EEJD7B7"
-};
-
-if (/VOTRE/.test(firebaseConfig.apiKey + firebaseConfig.appId)) {
-  console.info("Firebase Analytics inactif : renseignez firebaseConfig.");
-} else {
-  try {
-    const app = initializeApp(firebaseConfig);
-    isSupported().then(ok => {            // false hors navigateur, ou si les cookies/IndexedDB sont bloqués
-      if (!ok) return;
-      const analytics = getAnalytics(app); // envoie automatiquement page_view
-      window.nourTrack = (name, params) => logEvent(analytics, name, params);
-    });
-  } catch (e) { console.warn("Firebase Analytics :", e); }
-}
-</script>
-</body>
-</html>
+const P2=s=>s.split("|").map(x=>x.split(";"));
+const VX={
+"Animaux":"🐇;أَرْنَب;Arnab;Lapin|🐁;فَأْر;Far;Souris|🐍;ثُعْبَان;Souban;Serpent|🐯;نَمِر;Namir;Tigre|🐻;دُبّ;Dobb;Ours|🐒;قِرْد;Qird;Singe|🦊;ثَعْلَب;Saalab;Renard|🐺;ذِئْب;Zib;Loup|🦅;نَسْر;Nasr;Aigle|🕊️;حَمَامَة;Hamama;Colombe|🐜;نَمْلَة;Namla;Fourmi|🐝;نَحْلَة;Nahla;Abeille|🦋;فَرَاشَة;Farasha;Papillon|🐢;سُلَحْفَاة;Soulahfat;Tortue|🐂;ثَوْر;Sawr;Taureau|🦒;زَرَافَة;Zarafa;Girafe",
+"Personnes":";أَخ;Akh;Frère|;أُخْت;Oukht;Sœur|;ابْن;Ibn;Fils|;زَوْج;Zawdj;Époux|;زَوْجَة;Zawdja;Épouse|;عَمّ;Amm;Oncle paternel|;خَال;Khal;Oncle maternel|;صَدِيق;Sadiq;Ami|;جَار;Djar;Voisin|;ضَيْف;Dayf;Invité|👑;مَلِك;Malik;Roi|👮;شُرْطِيّ;Chourti;Policier",
+"Corps":";رَأْس;Ras;Tête|;شَعْر;Char;Cheveux|;وَجْه;Wadjh;Visage|;رَقَبَة;Raqaba;Cou|;كَتِف;Katif;Épaule|;ظَهْر;Zahr;Dos|;بَطْن;Batn;Ventre|👆;إِصْبَع;Isbaa;Doigt|;رُكْبَة;Roukba;Genou|🦷;سِنّ;Sinn;Dent|👅;لِسَان;Lissan;Langue|🩸;دَم;Dam;Sang|🦴;عَظْم;Azm;Os",
+"Nature":"⛰️;جَبَل;Djabal;Montagne|🌊;بَحْر;Bahr;Mer|;نَهْر;Nahr;Fleuve|;سَمَاء;Sama;Ciel|🌍;أَرْض;Ard;Terre|🌧️;مَطَر;Matar;Pluie|💨;رِيح;Rih;Vent|❄️;ثَلْج;Saldj;Neige|🔥;نَار;Nar;Feu|;رَمْل;Raml;Sable|🏜️;صَحْرَاء;Sahra;Désert|☁️;سَحَاب;Sahab;Nuage",
+"Objets":";غُرْفَة;Ghourfa;Chambre|;مَطْبَخ;Matbakh;Cuisine|🪟;نَافِذَة;Nafiza;Fenêtre|🛏️;سَرِير;Sarir;Lit|🪑;كُرْسِيّ;Koursi;Chaise|;طَاوِلَة;Tawila;Table|🔑;مِفْتَاح;Miftah;Clé|⏰;سَاعَة;Saa;Montre, heure|📱;هَاتِف;Hatif;Téléphone|💡;مِصْبَاح;Misbah;Lampe|🪞;مِرْآة;Mirat;Miroir|🔪;سِكِّين;Sikkin;Couteau|🥄;مِلْعَقَة;Milaqa;Cuillère|🍽️;صَحْن;Sahn;Assiette|🎒;حَقِيبَة;Haqiba;Sac|👓;نَظَّارَة;Nazzara;Lunettes|☂️;مِظَلَّة;Mizalla;Parapluie|🧹;مِكْنَسَة;Miknasa;Balai|;سَجَّادَة;Sadjdjada;Tapis de prière|✂️;مِقَصّ;Miqass;Ciseaux|;وِسَادَة;Wissada;Oreiller|🪢;حَبْل;Habl;Corde",
+"Nourriture":"🍚;أَرُزّ;Arouzz;Riz|🥩;لَحْم;Lahm;Viande|🍗;دَجَاج;Dadjaj;Poulet|🥚;بَيْضَة;Bayda;Œuf|🧀;جُبْن;Djoubn;Fromage|🧈;زُبْدَة;Zoubda;Beurre|🍯;عَسَل;Asal;Miel|🧂;مِلْح;Milh;Sel|;سُكَّر;Soukkar;Sucre|☕;قَهْوَة;Qahwa;Café|🍵;شَاي;Chay;Thé|🧃;عَصِير;Assir;Jus|🍌;مَوْز;Mawz;Banane|🍊;بُرْتُقَال;Bourtouqal;Orange (fruit)|🍇;عِنَب;Inab;Raisin|🍉;بِطِّيخ;Bittikh;Pastèque|🍓;فَرَاوْلَة;Farawla;Fraise|🍋;لَيْمُون;Laymoun;Citron|🥕;جَزَر;Djazar;Carotte|🍅;طَمَاطِم;Tamatim;Tomate|🥔;بَطَاطَا;Batata;Pomme de terre|🧅;بَصَل;Basal;Oignon|🧄;ثُوم;Soum;Ail|🥗;سَلَطَة;Salata;Salade|;طَعَام;Taam;Nourriture|🥣;شُورْبَة;Chorba;Soupe|🍰;كَعْكَة;Kaaka;Gâteau|🌽;ذُرَة;Zoura;Maïs|;تَمْر;Tamr;Dattes|🫒;زَيْتُون;Zaytoun;Olive",
+"Vêtements":"👔;قَمِيص;Qamis;Chemise|👖;بَنْطَلُون;Pantalon;Pantalon|;ثَوْب;Sawb;Habit, robe|👗;فُسْتَان;Foustan;Robe|👞;حِذَاء;Hiza;Chaussure|🧦;جَوْرَب;Djawrab;Chaussette|🎩;قُبَّعَة;Qoubbaa;Chapeau|;عِمَامَة;Imama;Turban|🧕;حِجَاب;Hidjab;Voile|🧥;مِعْطَف;Mitaf;Manteau|🧤;قُفَّاز;Quffaz;Gants|;حِزَام;Hizam;Ceinture|💍;خَاتَم;Khatam;Bague|;عِطْر;Itr;Parfum|🩴;نَعْل;Nal;Sandale",
+"Métiers":";مُهَنْدِس;Mouhandis;Ingénieur|;مُمَرِّض;Moumarrid;Infirmier|🧑‍🌾;فَلَّاح;Fallah;Paysan|;تَاجِر;Tadjir;Commerçant|;خَبَّاز;Khabbaz;Boulanger|;نَجَّار;Nadjdjar;Menuisier|;حَدَّاد;Haddad;Forgeron|;سَائِق;Saiq;Chauffeur|🧑‍🍳;طَبَّاخ;Tabbakh;Cuisinier|;خَيَّاط;Khayyat;Tailleur|;حَلَّاق;Hallaq;Coiffeur|;رَاعِي;Rai;Berger|;صَيَّاد;Sayyad;Chasseur|;صَيْدَلِيّ;Saydali;Pharmacien|;مُحَامٍ;Mouhami;Avocat|👨‍⚖️;قَاضٍ;Qadi;Juge|;إِمَام;Imam;Imam|🧑‍🎓;طَالِب;Talib;Étudiant|;كَاتِب;Katib;Écrivain|🧑‍🎨;رَسَّام;Rassam;Peintre",
+"Lieux":"🏫;مَدْرَسَة;Madrasa;École|🏥;مُسْتَشْفَى;Moustachfa;Hôpital|🏪;سُوق;Souq;Marché|🏙️;مَدِينَة;Madina;Ville|🏘️;قَرْيَة;Qarya;Village|🛣️;شَارِع;Chari;Rue|🌉;جِسْر;Djisr;Pont|🏦;بَنْك;Bank;Banque|;مَخْبَز;Makhbaz;Boulangerie|;مَكْتَبَة;Maktaba;Bibliothèque|;مَكْتَب;Maktab;Bureau|🏨;فُنْدُق;Foundouq;Hôtel|🏡;مَنْزِل;Manzil;Maison, domicile|🏞️;حَدِيقَة;Hadiqa;Parc|;مَزْرَعَة;Mazraa;Ferme|;مَحَطَّة;Mahatta;Gare, station|🏖️;شَاطِئ;Chati;Plage|;جَامِعَة;Djamia;Université|🛒;مَتْجَر;Matdjar;Magasin|🏰;قَصْر;Qasr;Palais",
+"Transport":"🚌;حَافِلَة;Hafila;Bus|🚲;دَرَّاجَة;Darradja;Vélo|✈️;طَائِرَة;Taira;Avion|🚢;سَفِينَة;Safina;Navire|⛵;قَارِب;Qarib;Barque|🚆;قِطَار;Qitar;Train|🚕;تَاكْسِي;Taksi;Taxi|🚚;شَاحِنَة;Chahina;Camion|;طَرِيق;Tariq;Route, chemin|🎫;تَذْكِرَة;Tazkira;Billet|;رِحْلَة;Rihla;Voyage, trajet",
+"École":"📓;دَفْتَر;Daftar;Cahier|;قَلَم رَصَاص;Qalam rasas;Crayon|;تِلْمِيذ;Tilmiz;Élève|;دَرْس;Dars;Leçon|❓;سُؤَال;Souaal;Question|;جَوَاب;Djawab;Réponse|;اِمْتِحَان;Imtihan;Examen|🗺️;خَرِيطَة;Kharita;Carte|;رَقْم;Raqm;Chiffre, numéro|;حَرْف;Harf;Lettre|;كَلِمَة;Kalima;Mot|;جُمْلَة;Djoumla;Phrase|🧮;حِسَاب;Hissab;Calcul|;سَبُّورَة;Sabbourah;Tableau noir|📏;مِسْطَرَة;Mistara;Règle|;مِمْحَاة;Mimhat;Gomme|;صَفّ;Saff;Classe|📜;شَهَادَة;Chahada;Diplôme",
+"Temps":";وَقْت;Waqt;Temps|🌅;صَبَاح;Sabah;Matin|🌆;مَسَاء;Masa;Soir|🌃;لَيْل;Layl;Nuit|;نَهَار;Nahar;Journée|;يَوْم;Yawm;Jour|;أُسْبُوع;Ousboua;Semaine|;شَهْر;Chahr;Mois|;سَنَة;Sana;Année|;أَمْس;Ams;Hier|;الْيَوْم;Al-yawm;Aujourd'hui|;غَدًا;Ghadan;Demain|🌄;فَجْر;Fadjr;Aube|⛄;شِتَاء;Chita;Hiver|;صَيْف;Sayf;Été",
+"Verbes":";أَكَلَ;Akala;Manger|🥤;شَرِبَ;Chariba;Boire|😴;نَامَ;Nama;Dormir|;قَامَ;Qama;Se lever|;جَلَسَ;Djalasa;S'asseoir|;ذَهَبَ;Zahaba;Aller|;جَاءَ;Djaa;Venir|;كَتَبَ;Kataba;Écrire|;قَرَأَ;Qaraa;Lire|;سَمِعَ;Samia;Entendre|;نَظَرَ;Nazara;Regarder|;فَتَحَ;Fataha;Ouvrir|;أَغْلَقَ;Aghlaqa;Fermer|;دَخَلَ;Dakhala;Entrer|;خَرَجَ;Kharadja;Sortir|;عَمِلَ;Amila;Travailler, faire|;تَعَلَّمَ;Taallama;Apprendre|;عَلَّمَ;Allama;Enseigner|;سَأَلَ;Saala;Demander|;أَجَابَ;Adjaba;Répondre|;أَحَبَّ;Ahabba;Aimer|;سَاعَدَ;Saada;Aider|🏃;رَكَضَ;Rakada;Courir|🚶;مَشَى;Macha;Marcher|;رَكِبَ;Rakiba;Monter (véhicule)|;اِشْتَرَى;Ichtara;Acheter|;بَاعَ;Baa;Vendre|;أَخَذَ;Akhaza;Prendre|;أَعْطَى;Ata;Donner|;فَهِمَ;Fahima;Comprendre|;عَرَفَ;Arafa;Savoir, connaître|😂;ضَحِكَ;Dahika;Rire|😢;بَكَى;Baka;Pleurer|;لَعِبَ;Laiba;Jouer|;صَلَّى;Salla;Prier|;صَامَ;Sama;Jeûner|;حَجَّ;Hadjdja;Faire le pèlerinage|;سَافَرَ;Safara;Voyager|;رَجَعَ;Radjaa;Revenir|;وَصَلَ;Wasala;Arriver",
+"Adjectifs":";كَبِير;Kabir;Grand|;صَغِير;Saghir;Petit|;طَوِيل;Tawil;Long|;قَصِير;Qasir;Court|;جَمِيل;Djamil;Beau|;قَبِيح;Qabih;Laid|;جَدِيد;Djadid;Nouveau|;قَدِيم;Qadim;Ancien|;سَرِيع;Sari;Rapide|;بَطِيء;Batii;Lent|;قَوِيّ;Qawi;Fort|;ضَعِيف;Daif;Faible|;سَهْل;Sahl;Facile|;صَعْب;Saab;Difficile|;حَارّ;Harr;Chaud|;بَارِد;Barid;Froid|;ثَقِيل;Saqil;Lourd|;خَفِيف;Khafif;Léger|;غَنِيّ;Ghani;Riche|;فَقِير;Faqir;Pauvre|;سَعِيد;Said;Heureux|;حَزِين;Hazin;Triste|;نَظِيف;Nazif;Propre|;وَسِخ;Wasikh;Sale|;قَرِيب;Qarib;Proche|;بَعِيد;Baid;Loin|;مَفْتُوح;Maftouh;Ouvert|;مُغْلَق;Moughlaq;Fermé|;حُلْو;Houlw;Doux, sucré|;مُرّ;Mourr;Amer",
+"Islam":"🕋;الْكَعْبَة;Al-Kaaba;La Kaaba|;قُرْآن;Qouran;Coran|;مُصْحَف;Mouskaf;Livre du Coran|🤲;دُعَاء;Doua;Invocation|;مِحْرَاب;Mihrab;Mihrab|;مِئْذَنَة;Mizana;Minaret|📿;سُبْحَة;Soubha;Chapelet|;سُجُود;Soudjoud;Prosternation|;رُكُوع;Roukou;Inclinaison|🧭;قِبْلَة;Qibla;Qibla|;وُضُوء;Woudou;Ablutions|;صَلَاة;Salat;Prière|;زَكَاة;Zakat;Aumône obligatoire|;حَجّ;Hadj;Pèlerinage|;عُمْرَة;Oumra;Petit pèlerinage|☪️;إِسْلَام;Islam;Islam|;إِيمَان;Iman;Foi|☝️;تَوْحِيد;Tawhid;Unicité d'Allah|👼;مَلَاك;Malak;Ange|;نَبِيّ;Nabi;Prophète|;رَسُول;Rasoul;Messager|;جَنَّة;Djanna;Paradis|;جَهَنَّم;Djahannam;Enfer|;آخِرَة;Akhira;Au-delà|;صَدَقَة;Sadaqa;Aumône|;طَهَارَة;Tahara;Pureté|;ذِكْر;Zikr;Rappel d'Allah|;تَوْبَة;Tawba;Repentir|;سَلَام;Salam;Paix|🎉;عِيد;Id;Fête|;أَذَان;Azan;Appel à la prière|;هِلَال;Hilal;Croissant de lune",
+"Nombres":"0️⃣;صِفْر;Sifr;Zéro|;عِشْرُون;Ichroun;Vingt|;ثَلَاثُون;Salasoun;Trente|;أَرْبَعُون;Arbaoun;Quarante|;خَمْسُون;Khamsoun;Cinquante|;مِائَة;Mia;Cent|;أَلْف;Alf;Mille|;نِصْف;Nisf;Moitié|;أَوَّل;Awwal;Premier|;ثَانِي;Sani;Deuxième|;آخِر;Akhir;Dernier",
+"Couleurs":"🟠;بُرْتُقَالِيّ;Bourtouqali;Orange (couleur)|🟣;بَنَفْسَجِيّ;Banafsadji;Violet|🟤;بُنِّيّ;Bounni;Marron|;رَمَادِيّ;Ramadi;Gris|;وَرْدِيّ;Wardi;Rose",
+"Expressions":";السَّلَامُ عَلَيْكُمْ;As-salamou alaykoum;Paix sur vous|;وَعَلَيْكُمُ السَّلَام;Wa alaykoumou-s-salam;Et sur vous la paix|;صَبَاحُ الخَيْر;Sabahou-l-khayr;Bonjour (matin)|;مَسَاءُ الخَيْر;Masaou-l-khayr;Bonsoir|;مَرْحَبًا;Marhaban;Salut, bienvenue|;أَهْلًا وَسَهْلًا;Ahlan wa sahlan;Soyez le bienvenu|;شُكْرًا;Choukran;Merci|;عَفْوًا;Afwan;De rien|;مِنْ فَضْلِكَ;Min fadlika;S'il te plaît|;نَعَمْ;Naam;Oui|;لَا;La;Non|;مَعَ السَّلَامَة;Maa s-salama;Au revoir|;كَيْفَ حَالُكَ؟;Kayfa haluka ?;Comment vas-tu ?|;بِخَيْر;Bi-khayr;Je vais bien|;الحَمْدُ لِلَّه;Al-hamdou lillah;Louange à Allah|;بِسْمِ اللَّه;Bismillah;Au nom d'Allah|;إِنْ شَاءَ اللَّه;In cha Allah;Si Allah le veut|;مَا شَاءَ اللَّه;Ma cha Allah;Ce qu'Allah a voulu|;جَزَاكَ اللَّهُ خَيْرًا;Djazaka-llahou khayran;Qu'Allah te récompense|;بَارَكَ اللَّهُ فِيكَ;Baraka-llahou fik;Qu'Allah te bénisse|;مَا اسْمُكَ؟;Masmouka ?;Quel est ton nom ?|;اِسْمِي;Ismi;Mon nom est|;أَنَا مُسْلِم;Ana mouslim;Je suis musulman|;أَيْنَ؟;Ayna ?;Où ?|;مَتَى؟;Mata ?;Quand ?|;لِمَاذَا؟;Limaza ?;Pourquoi ?|;كَمْ؟;Kam ?;Combien ?|;مَنْ؟;Man ?;Qui ?|;مَاذَا؟;Maza ?;Quoi ?"};
+Object.entries(VX).forEach(([k,v])=>{VOC[k]=(VOC[k]||[]).concat(P2(v))});
+const sh=(R,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const strip=s=>s.replace(/[\u064B-\u0652\u0670]/g,"");
+const W=[];Object.entries(VOC).forEach(([c,a])=>a.forEach(x=>W.push({c,e:x[0],ar:x[1],ph:x[2],fr:x[3]})));
+const EC={};W.forEach(x=>{if(x.e)EC[x.e]=(EC[x.e]||0)+1});
+const PERM=[0,1,2].map(l=>sh(rng(l*31+7),W));
+const PAT=[["img","a2f","img","let","a2f","img","asm","a2f","img","asm"],["aud","f2a","a2f","asm","aud","f2a","tf","asm","aud","f2a"],["asp","cj","odd","asm","cj","f2a","asp","odd","cj","dict"]];
+const
