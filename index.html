@@ -33,6 +33,7 @@ select{cursor:pointer}
 
 .scr{display:none;max-width:640px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(118px + env(safe-area-inset-bottom))}
 .scr.on{display:block;animation:up .32s cubic-bezier(.2,0,0,1)}
+#s-home.on{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 86px - env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .top .sp{flex:1}
 .logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#06382a,#1f9d6e);color:#f2d98a;display:grid;place-items:center;margin-right:6px;box-shadow:var(--sh)}
@@ -287,6 +288,8 @@ input[type=range]{accent-color:var(--p);width:100%}
 .mp-badge{background:var(--pc);color:var(--opc);padding:6px 12px;border-radius:14px;font:900 13.5px Roboto}
 .mp-alert{background:#fff4d6;color:#4a3500;border:1.5px solid #e3be68;padding:12px 14px;border-radius:16px;font-size:14px;font-weight:700;margin-bottom:12px}
 .dark .mp-alert{background:#30260d;color:#f5dc98;border-color:#69521b}
+.mp-scan-box{margin-top:12px;padding:12px;border-radius:18px;background:var(--sc);border:1.5px dashed var(--p);text-align:center}
+.mp-scan-box video{width:100%;max-height:220px;border-radius:14px;background:#000;object-fit:cover;margin-bottom:8px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -297,14 +300,14 @@ input[type=range]{accent-color:var(--p);width:100%}
 <main>
   <!-- ÉCRAN D'ACCUEIL -->
   <section class="scr on" id="s-home">
-    <header class="top">
+    <header class="top" style="width:100%">
       <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.4L20 5l-2.4 5.4L23 12l-5.4 2.6L20 19l-5.4-2.4L12 22l-2.6-5.4L4 19l2.4-5.4L1 12l5.4-2.6L4 5l5.4 2.4z" fill="currentColor"/></svg></div>
       <div class="who"><small id="greet"></small><b>Nour Dou'a · نور الدعاء</b></div>
       <span class="sp"></span>
       <button class="ib rip" id="hs" aria-label="Rechercher"><span class="ms">search</span></button>
     </header>
 
-    <div class="main4" id="main4">
+    <div class="main4" id="main4" style="width:100%">
       <button class="mcard mc-emerald rip" data-go="islam" style="--i:0">
         <span class="mi"><span class="ms f">mosque</span></span>
         <b>Apprendre l'Islam</b>
@@ -328,7 +331,7 @@ input[type=range]{accent-color:var(--p);width:100%}
     </div>
 
     <!-- INVOCATION DU JOUR : BOUTON UNIQUE -->
-    <div class="dh-simple" id="dh">
+    <div class="dh-simple" id="dh" style="width:100%">
       <button class="dh-simple-btn rip" id="dh-toggle">
         <span class="ms f">auto_stories</span>
         <span>Voir invocation du jour</span>
@@ -1046,19 +1049,81 @@ let MP = {
   qIndex: 0,
   answeredThisQ: false,
   winnerThisQ: null,
-  channel: null
+  channel: null,
+  scannerOpen: false,
+  stream: null,
+  scanTimer: null
 };
+
+function stopQRScanner(){
+  if(MP.scanTimer){clearInterval(MP.scanTimer);MP.scanTimer=null}
+  if(MP.stream){
+    try{MP.stream.getTracks().forEach(t=>t.stop())}catch(e){}
+    MP.stream=null;
+  }
+  MP.scannerOpen=false;
+}
+
+async function startQRScanner(){
+  MP.scannerOpen=true;
+  openKnow("multi",1,true);
+  setTimeout(async()=>{
+    const vid=$("#mp-scan-video");
+    const st=$("#mp-scan-status");
+    if(!vid)return;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      if(st)st.textContent="Caméra indisponible ici : saisissez le code du salon ci-dessous.";
+      return;
+    }
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+      MP.stream=stream;
+      vid.srcObject=stream;
+      await vid.play();
+      if("BarcodeDetector" in window){
+        const det=new BarcodeDetector({formats:["qr_code"]});
+        MP.scanTimer=setInterval(async()=>{
+          if(!MP.scannerOpen || !vid || vid.readyState<2)return;
+          try{
+            const codes=await det.detect(vid);
+            if(codes && codes.length){
+              const raw=String(codes[0].rawValue||"").trim().toUpperCase();
+              const code=raw.replace(/^NOURDOUA:/,"");
+              if(code){
+                stopQRScanner();
+                const inp=$("#mp-join-code");
+                if(inp)inp.value=code;
+                snack("QR détecté : "+code);
+                openKnow("multi",1,true);
+              }
+            }
+          }catch(err){}
+        },350);
+      }else if(st){
+        st.textContent="Caméra active : scannez le QR de l'hôte ou saisissez le code ci-dessous.";
+      }
+    }catch(e){
+      if(st)st.textContent="Accès caméra refusé ou hors contexte sécurisé : saisissez le code ci-dessous.";
+    }
+  },80);
+}
 
 function drawSimpleQR(canvas, text){
   if(!canvas)return;
   const ctx=canvas.getContext("2d");
-  const size=21, cell=8;
-  canvas.width=size*cell; canvas.height=size*cell;
-  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle="#06382a";
-  // Motif QR de base déterministe à partir du code de salon
+  if(!ctx)return;
+  const size=21, cell=8, pad=12;
+  canvas.width=canvas.height=size*cell+pad*2;
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.save();
+  ctx.translate(pad,pad);
+  ctx.fillStyle="#111111";
   let h=2166136261;
-  for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}
+  for(let i=0;i<text.length;i++){
+    h^=text.charCodeAt(i);
+    h=Math.imul(h,16777619);
+  }
   const isFinder=(r,c)=>(r<7&&c<7)||(r<7&&c>=size-7)||(r>=size-7&&c<7);
   for(let r=0;r<size;r++){
     for(let c=0;c<size;c++){
@@ -1072,6 +1137,7 @@ function drawSimpleQR(canvas, text){
       if(darkCell)ctx.fillRect(c*cell,r*cell,cell,cell);
     }
   }
+  ctx.restore();
 }
 
 function mpBroadcast(msg){
@@ -1139,8 +1205,13 @@ function multiHTML(){
       <button id="mp-create-btn" class="dh-simple-btn rip" style="margin-top:12px"><span class="ms">qr_code</span>Créer le jeu et générer le QR</button>
     </div>
     <div class="mp-card">
-      <h3 class="lb" style="margin-top:0"><span class="ms">qr_code_scanner</span>Rejoindre un ami (Scanner / Code QR)</h3>
+      <h3 class="lb" style="margin-top:0"><span class="ms">qr_code_scanner</span>Rejoindre un ami (Scanner pour se connecter)</h3>
       <input id="mp-guest-name" class="mp-inp" placeholder="Votre prénom (ex. Bilal)" style="margin-bottom:8px">
+      <button id="mp-open-scan-btn" class="dh-simple-btn rip" style="height:50px;font-size:15.5px;margin-bottom:10px;background:linear-gradient(135deg,#1d6fb8,#3b8ad4);color:#fff">
+        <span class="ms">qr_code_scanner</span>
+        <span>${MP.scannerOpen?"Fermer le scanner QR":"Scanner le QR code pour se connecter"}</span>
+      </button>
+      ${MP.scannerOpen?`<div class="mp-scan-box"><video id="mp-scan-video" playsinline muted></video><p id="mp-scan-status" class="sub" style="margin:0">Démarrage de la caméra...</p></div>`:""}
       <input id="mp-join-code" class="mp-inp" placeholder="Code QR du salon (ex. ND-4821)">
       <button id="mp-join-btn" class="chip rip" style="margin-top:12px;width:100%;justify-content:center;height:48px;background:var(--p);color:var(--op)"><span class="ms">login</span>Se connecter au salon</button>
     </div>`;
@@ -1247,7 +1318,14 @@ $("#kb").onclick=e=>{
       return;
     case"ad-reset":adPlaced=[null,null];return openKnow("alphabet",1,true);
     case"ad-next":adIdx=(adIdx+1)%AL.length;adPlaced=[null,null];return openKnow("alphabet",1,true);
+    case"mp-open-scan-btn":{
+      const nmEl=$("#mp-guest-name");
+      if(nmEl && nmEl.value.trim())MP.name=nmEl.value.trim();
+      if(MP.scannerOpen){stopQRScanner();return openKnow("multi",1,true)}
+      return startQRScanner();
+    }
     case"mp-create-btn":{
+      stopQRScanner();
       const nm=($("#mp-host-name")&&$("#mp-host-name").value.trim())||"Joueur 1";
       const code="ND-"+(1000+Math.floor(Math.random()*9000));
       MP={role:"host",roomId:code,name:nm,myId:"host",players:[{id:"host",name:nm,score:0}],qIndex:-1,answeredThisQ:false,winnerThisQ:null,channel:null};
@@ -1255,6 +1333,7 @@ $("#kb").onclick=e=>{
       return openKnow("multi",1,true);
     }
     case"mp-join-btn":{
+      stopQRScanner();
       const nm=($("#mp-guest-name")&&$("#mp-guest-name").value.trim())||"Ami";
       const rawCode=($("#mp-join-code")&&$("#mp-join-code").value.trim().toUpperCase())||"";
       const code=rawCode.replace(/^NOURDOUA:/,"");
@@ -1279,14 +1358,16 @@ $("#kb").onclick=e=>{
       }
       return openKnow("multi",1,true);
     case"mp-leave-btn":
+      stopQRScanner();
       if(MP.channel){try{MP.channel.close()}catch(e){}}
-      MP={role:null,roomId:"",name:"",players:[],qIndex:-1,answeredThisQ:false,winnerThisQ:null,channel:null};
+      MP={role:null,roomId:"",name:"",players:[],qIndex:-1,answeredThisQ:false,winnerThisQ:null,channel:null,scannerOpen:false,stream:null,scanTimer:null};
       return openKnow("multi",1,true);
   }
   if(d.s)say(d.s);
 };
 
 $("#kback").onclick=()=>{
+  stopQRScanner();
   if(GM){
     if(history.state&&history.state.inGame)history.back();
     else{GM=null;openKnow("exo",1,true)}
