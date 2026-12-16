@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -10,7 +11,7 @@ addEventListener("DOMContentLoaded",function(){setTimeout(function(){var s=docum
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نور الدعاء · Nour Dou'a</title>
-<meta name="description" content="Nour Dou'a (نور الدعاء) : invocations islamiques en arabe avec phonétique, traduction française, apprentissage de l'Islam et de l'arabe, 300 verbes conjugués, 300 mots du Coran et 450 exercices.">
+<meta name="description" content="Nour Dou'a (نور الدعاء) : invocations islamiques en arabe avec phonétique, traduction française, apprentissage de l'Islam et de l'arabe, 300 verbes conjugués, 300 mots du Coran et mémorisation.">
 <meta name="theme-color" content="#faf8f1">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -45,19 +46,9 @@ input{cursor:text;outline:0;font-weight:700}
 .ib{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--on);flex:none}
 h2.t{font:900 30px/1.25 Roboto;color:var(--on);margin:4px 0 4px}
 .sub{color:var(--ov);font-size:15.5px;font-weight:700;margin-bottom:14px}
-.sec{display:flex;align-items:baseline;justify-content:space-between;margin:24px 2px 12px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:12px 2px 12px}
 .sec h3{font:900 20px Roboto}
 .sec button{color:var(--p);font:700 15px Roboto}
-
-/* En-tête d'accueil Nour Dou'a */
-.hero2{position:relative;overflow:hidden;border-radius:30px;padding:26px 20px 22px;text-align:center;color:#e8fff3;background:linear-gradient(150deg,#06382a,#0e5a41 58%,#1b7d5a);box-shadow:0 12px 30px #0b4f3a55}
-.hero2::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l5 13 13-5-5 13 13 5-13 5 5 13-13-5-5 13-5-13-13 5 5-13-13-5 13-5-5-13 13 5z' fill='none' stroke='%23f2d98a' stroke-opacity='.12'/%3E%3C/svg%3E");pointer-events:none}
-.hero2>*{position:relative}
-.hero2 small{font-size:13.5px;font-weight:700;letter-spacing:.03em;opacity:.92}
-.hero2 h1{font:700 clamp(42px,12vw,56px)/1.35 'Amiri Quran',serif;color:#f6dd8c;text-shadow:0 3px 14px #0006;margin:2px 0 0}
-.hero2 .brand-sub{font:900 20px Roboto;color:#fff;letter-spacing:.02em;margin-top:-2px}
-.hero2 p{font-size:15px;font-weight:700;opacity:.95;margin-top:4px}
-.vs{margin:14px auto 4px;padding-top:14px;border-top:1px solid #f2d98a33;font-size:25px;line-height:1.95;direction:rtl;color:#fff}
 
 /* 4 Cartes principales pastel (Vert émeraude, Bleu doux, Violet, Beige doré) */
 .main4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
@@ -133,7 +124,7 @@ nav button.on .ms{animation:bn .55s}
 .bd{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;border-radius:9px;background:var(--r);color:#fff;font:900 11px/18px Roboto;text-align:center;padding:0 4px;animation:pop .4s}
 
 /* Invocation du jour */
-.dh{position:relative;overflow:hidden;border-radius:30px;padding:20px 18px 20px;margin-top:16px;color:#e9fff4;background:linear-gradient(120deg,#06382a,#0e5a41,#0f7a57,#06382a);background-size:300% 300%;animation:flow 12s ease infinite;box-shadow:0 12px 30px #0b4f3a55}
+.dh{position:relative;overflow:hidden;border-radius:30px;padding:20px 18px 20px;margin-top:18px;color:#e9fff4;background:linear-gradient(120deg,#06382a,#0e5a41,#0f7a57,#06382a);background-size:300% 300%;animation:flow 12s ease infinite;box-shadow:0 12px 30px #0b4f3a55}
 @keyframes flow{50%{background-position:100% 50%}}
 .dh>*{position:relative}
 .dh i.o1,.dh i.o2{position:absolute;border-radius:50%;filter:blur(32px);opacity:.45;animation:fl 9s ease-in-out infinite}
@@ -273,7 +264,7 @@ input[type=range]{accent-color:var(--p);width:100%}
 .cx small{color:var(--ov);font-size:12.5px;font-weight:700;display:block}
 .cxh{font:900 13px Roboto;color:var(--p);text-align:center}
 
-/* Jeux & Exercices */
+/* Jeux & Exercices (dans Apprendre l'Arabe) */
 .gm{display:flex;flex-direction:column;align-items:center;gap:10px}.gm .row,.gm .bar2,.gm .acts2{width:100%}
 .gc{font-size:76px;line-height:1.2;margin-top:6px}.gq{font:900 19px Roboto;text-align:center}
 .gs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:68px;margin:6px 0}
@@ -308,23 +299,14 @@ input[type=range]{accent-color:var(--p);width:100%}
 <div id="splash"><div><h1>نور الدعاء</h1><p>Nour Dou'a · Lumière de l'invocation</p></div></div>
 
 <main>
-  <!-- 1. ÉCRAN D'ACCUEIL ÉPURÉ (4 GRANDES CARTES) -->
+  <!-- 1. ÉCRAN D'ACCUEIL ÉPURÉ (SANS BANNIÈRE HERO2, 4 GRANDES CARTES) -->
   <section class="scr on" id="s-home">
     <header class="top">
       <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.4L20 5l-2.4 5.4L23 12l-5.4 2.6L20 19l-5.4-2.4L12 22l-2.6-5.4L4 19l2.4-5.4L1 12l5.4-2.6L4 5l5.4 2.4z" fill="currentColor"/></svg></div>
-      <div class="who"><small id="greet"></small><b>Nour Dou'a · نور الدعاء</b></div>
+      <div class="who"><small id="greet"></small><b id="hij-top">Nour Dou'a</b></div>
       <span class="sp"></span>
       <button class="ib rip" id="hs" aria-label="Rechercher"><span class="ms">search</span></button>
     </header>
-
-    <div class="hero2">
-      <small id="hij"></small>
-      <h1>نور الدعاء</h1>
-      <div class="brand-sub">Nour Dou'a</div>
-      <p>Votre compagnon quotidien pour apprendre l'Islam, maîtriser la langue arabe et réciter les invocations authentiques.</p>
-      <div class="vs ar">وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ</div>
-      <small>« Appelez-Moi, Je vous exaucerai » · Coran 40:60</small>
-    </div>
 
     <div class="sec"><h3>Explorer l'application</h3></div>
     <div class="main4" id="main4">
@@ -344,9 +326,9 @@ input[type=range]{accent-color:var(--p);width:100%}
         <small>Dou'as authentiques, audio et sources</small>
       </button>
       <button class="mcard mc-gold rip" data-go="games" style="--i:3">
-        <span class="mi"><span class="ms f">sports_esports</span></span>
-        <b>Jeux et Exercices</b>
-        <small>450 exercices, 3 niveaux et mémorisation</small>
+        <span class="mi"><span class="ms f">psychology</span></span>
+        <b>Mémorisation</b>
+        <small>Mémoriser les invocations pas à pas</small>
       </button>
     </div>
 
@@ -382,15 +364,13 @@ input[type=range]{accent-color:var(--p);width:100%}
     <div id="list"></div>
   </section>
 
-  <!-- PAGE DÉDIÉE 4 : JEUX ET EXERCICES -->
+  <!-- PAGE DÉDIÉE 4 : MÉMORISATION DES INVOCATIONS -->
   <section class="scr" id="s-games">
-    <div class="bar"><button class="ib rip back-btn" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" style="font-size:25px;margin:0 0 0 6px">Jeux et Exercices</h2></div>
-    <p class="sub">450 exercices en 3 niveaux et mémorisation interactive</p>
-    <div class="grid" id="games-grid"></div>
-    <div class="sec"><h3>Mémoriser les invocations</h3></div>
+    <div class="bar"><button class="ib rip back-btn" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" style="font-size:25px;margin:0 0 0 6px">Mémorisation des invocations</h2></div>
+    <p class="sub">Apprenez et révisez vos invocations pas à pas</p>
     <div class="lp"><div class="row"><b id="lpt">0%</b><span id="lpc" style="font-weight:700"></span></div><div class="bar2" style="background:#fff5"><i id="lpb"></i></div></div>
     <div id="lst"></div><div class="lc in" id="lc"></div>
-    <div class="sec"><h3>Progression par catégorie</h3></div><div id="lcat"></div>
+    <div class="sec" style="margin-top:24px"><h3>Progression par catégorie</h3></div><div id="lcat"></div>
   </section>
 
   <!-- ONGLET 2 : FAVORIS -->
@@ -427,13 +407,13 @@ input[type=range]{accent-color:var(--p);width:100%}
     <div class="lst guide">
       <h3>Pour être exaucé</h3><ul><li>Sincérité totale envers Allah.</li><li>Ne pas se hâter : « J'ai invoqué et je n'ai pas été exaucé ».</li><li>Nourriture, boisson et vêtements licites (halal).</li><li>Un cœur présent et confiant.</li></ul>
       <h3>Moments propices</h3><ul><li>Le dernier tiers de la nuit.</li><li>Pendant la prosternation (sujood).</li><li>Entre l'adhan et l'iqama.</li><li>Le vendredi, surtout la dernière heure avant le coucher du soleil.</li><li>À la rupture du jeûne et en voyage.</li></ul>
-      <h3>À propos</h3><p>Nour Dou'a (نور الدعاء) · Vos invocations au quotidien. Invocations tirées du Coran et de la Sunna. La voix arabe dépend de votre appareil.</p>
+      <h3>À propos</h3><p>Vos invocations au quotidien, tirées du Coran et de la Sunna. La voix arabe dépend de votre appareil.</p>
     </div>
-    <p class="sub" style="text-align:center">Nour Dou'a v9.0</p>
+    <p class="sub" style="text-align:center">Version 9.1</p>
   </section>
 </main>
 
-<!-- MODALE SOUS-MODULES (Islam, Arabe, Jeux) -->
+<!-- MODALE SOUS-MODULES (Islam, Arabe, Exercices) -->
 <div id="know" class="ov" role="dialog" aria-modal="true"><div class="dw"><div class="bar"><button class="ib rip" id="kback" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" id="kt" style="font-size:24px;margin:0 0 0 8px"></h2></div><div id="kb"></div></div></div>
 
 <!-- MODALE LECTURE D'UNE INVOCATION -->
@@ -546,7 +526,6 @@ function renderScreen(s, fromPop=false){
   stopSpeech();
   curScr=s;
   ALL_SCR.forEach(n=>$("#s-"+n).classList.toggle("on",n===s));
-  // Mise à jour de la barre inférieure (4 onglets)
   const activeTab=TABS.includes(s)?s:"home";
   $$("nav button").forEach(b=>{
     const on=b.dataset.s===activeTab;
@@ -566,20 +545,16 @@ function navTo(s){
   renderScreen(s);
 }
 
-// Empêche le bouton Retour physique Android de quitter l'app brusquement
 history.replaceState({scr:"home"},"","#home");
 window.addEventListener("popstate",e=>{
   const st=e.state||{scr:"home"};
-  // 1. Si le détail d'une invocation est ouvert -> fermer le détail
   if($("#detail").classList.contains("open") && !st.dua){
     stopSpeech();
     $("#detail").classList.remove("open");
     refresh();
     return;
   }
-  // 2. Si une modale de module (#know) est ouverte
   if($("#know").classList.contains("open")){
-    // Si on est au milieu d'une série de jeu -> revenir à la liste des séries sans quitter !
     if(GM && !st.inGame){
       GM=null;
       openKnow("exo",true,true);
@@ -591,7 +566,6 @@ window.addEventListener("popstate",e=>{
       return;
     }
   }
-  // 3. Revenir à l'écran précédent dans l'historique
   renderScreen(st.scr||"home",true);
 });
 
@@ -637,10 +611,10 @@ $("#back").onclick=()=>{if(history.state&&history.state.dua)history.back();else 
 const go=n=>{const i=vi+n;if(i>=0&&i<view.length){vi=i;renderDetail();$("#detail").scrollTo({top:0,behavior:"smooth"})}};
 $("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);
 $("#dfav").onclick=()=>{toggleFav(view[vi]);renderDetail()};
-const full=d=>`${d.arabic}\n\n${ph(d)}\n\n"${d.french}"\n\n— Source : ${d.source}\nNour Dou'a`;
+const full=d=>`${d.arabic}\n\n${ph(d)}\n\n"${d.french}"\n\n— Source : ${d.source}`;
 function copy(t){if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(()=>snack("Invocation copiée"),()=>snack("Copie impossible"));else{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");snack("Invocation copiée")}catch(e){snack("Copie impossible")}a.remove()}}
 $("#dcopy").onclick=()=>copy(full(byId(view[vi])));
-$("#dshare").onclick=()=>{const d=byId(view[vi]);navigator.share?navigator.share({title:"Nour Dou'a",text:`${d.arabic}\n\n${d.french}\n— ${d.source}`,url:location.origin+location.pathname+"#dua"+d.id}).catch(()=>{}):copy(location.origin+location.pathname+"#dua"+d.id)};
+$("#dshare").onclick=()=>{const d=byId(view[vi]);navigator.share?navigator.share({title:"Invocations",text:`${d.arabic}\n\n${d.french}\n— ${d.source}`,url:location.origin+location.pathname+"#dua"+d.id}).catch(()=>{}):copy(location.origin+location.pathname+"#dua"+d.id)};
 let tx=null;$("#hero").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
 $("#hero").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)go(dx<0?1:-1)});
 addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#detail").classList.contains("open"))return $("#back").click();if($("#know").classList.contains("open"))return $("#kback").click()}if(!$("#detail").classList.contains("open"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
@@ -856,13 +830,10 @@ function conjHTML(){
   const filteredVB=VB.map((x,i)=>({x,i})).filter(({x})=>!vbq||norm(x[0]+x[5]).includes(norm(vbq)));
 
   const rows=PR.map((p,i)=>{
-    // Passé
     const pa=c0+"َ"+c1+"َ"+c2+PA[i][0];
     const pp=l1+"a"+l2+"a"+l3+PA[i][1];
-    // Présent
     const pr=PP[i][0]+c0+"ْ"+c1+vA+c2+PX[i][0];
     const pq=PP[i][1]+l1+l2+vL+l3+PX[i][1];
-    // Futur (سَـ + Présent)
     const fu="سَ"+pr;
     const fq="sa-"+pq;
     return `<div class="cx">
@@ -937,7 +908,6 @@ function gamesHTML(){const g=GS(),tot=Object.values(g).reduce((a,x)=>a+stars(x.b
 
 function startSeries(l,s){
   GM={l,s,L:genSeries(l,s),i:0,sc:0,sel:null};
-  // Empiler un état spécifique pour que Retour ramène aux séries de jeux et non à l'accueil
   history.pushState({scr:curScr,know:"exo",inGame:true},"","#game-"+l+"-"+s);
   gRender(1);
   $("#know").scrollTop=0;
@@ -981,16 +951,14 @@ function openKnow(k,keep,fromPop){
   }
 }
 
-// Remplissage des grilles des pages dédiées (Islam, Arabe, Jeux)
+// Remplissage des grilles des pages dédiées (Islam, Arabe)
 const ISLAM_KEYS=["piliers","foi","ablutions","priere","jours","mois"];
 const ARABE_KEYS=["alphabet","vocab","conj","exo"];
-const GAMES_KEYS=["exo"];
 
 $("#islam-grid").innerHTML=ISLAM_KEYS.map((k,i)=>{const v=KN[k];return `<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`}).join("");
 $("#arabe-grid").innerHTML=ARABE_KEYS.map((k,i)=>{const v=KN[k];return `<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`}).join("");
-$("#games-grid").innerHTML=GAMES_KEYS.map((k,i)=>{const v=KN[k];return `<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`}).join("");
 
-[$("#islam-grid"),$("#arabe-grid"),$("#games-grid")].forEach(g=>g.onclick=e=>{const c=e.target.closest(".cg");if(c)openKnow(c.dataset.k)});
+[$("#islam-grid"),$("#arabe-grid")].forEach(g=>g.onclick=e=>{const c=e.target.closest(".cg");if(c)openKnow(c.dataset.k)});
 
 // Gestion des recherches dans Vocabulaire et Conjugaison
 $("#kb").addEventListener("input",e=>{
@@ -1027,7 +995,6 @@ $("#kb").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.d
   }
   if(d.s)say(d.s)};
 
-// Bouton retour en haut de la modale #know
 $("#kback").onclick=()=>{
   if(GM){
     if(history.state&&history.state.inGame)history.back();
@@ -1043,7 +1010,7 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventLis
 
 /* Initialisation */
 (function(){const h=new Date().getHours();$("#greet").textContent=h<5||h>=18?"Bonsoir · As-salâmu ʿalaykum":"Bonjour · As-salâmu ʿalaykum";
-  try{const s=new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date());if(/\d/.test(s)&&!/\d{4}.*\d{4}/.test(s))$("#hij").textContent=s}catch(e){}})();
+  try{const s=new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date());if(/\d/.test(s)&&!/\d{4}.*\d{4}/.test(s))$("#hij-top").textContent=s}catch(e){}})();
 theme();setFont(fs);setRate(rate);prefs();tz();refresh();
 const m=location.hash.match(/^#dua(\d+)/);if(m&&byId(+m[1])){view=ALL();vi=view.indexOf(+m[1]);openDetail(false)}
 setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove(),500)},600);
@@ -1074,4 +1041,3 @@ try {
 </script>
 </body>
 </html>
-
