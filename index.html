@@ -11,7 +11,7 @@ addEventListener("DOMContentLoaded",function(){setTimeout(function(){var s=docum
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نور الدعاء · Nour Dou'a</title>
-<meta name="description" content="Nour Dou'a (نور الدعاء) : invocations islamiques en arabe avec phonétique, traduction française, apprentissage de l'Islam et de l'arabe, 300 verbes conjugués, 300 mots du Coran, 450 exercices, 600 questions culture générale Niger (séries de 20) et duel jusqu'à 5 joueurs.">
+<meta name="description" content="Nour Dou'a (نور الدعاء) : invocations islamiques en arabe avec phonétique, traduction française, apprentissage de l'Islam et de l'arabe, 300 verbes conjugués, 300 mots du Coran et 450 exercices.">
 <meta name="theme-color" content="#0a0f0c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -140,13 +140,6 @@ nav button.on .ms{animation:bn .55s}
 .acts2{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .acts2 button{flex:1;min-width:120px;height:50px;border-radius:25px;background:var(--sc);font:900 15px Roboto;display:flex;align-items:center;justify-content:center;color:var(--on);padding:0 14px}
 .acts2 button.pr{background:var(--p);color:var(--op)}
-.mp-acts{flex-direction:column;gap:14px;margin-top:20px}
-.mp-acts button,.mp-box .acts2 button{width:100%;min-height:58px;height:auto;padding:14px 18px;border-radius:20px;font:900 16.5px/1.3 Roboto;gap:8px}
-.mp-box .acts2{gap:12px;margin-top:18px}
-.dlg .box .acts-dlg{display:flex;flex-direction:column;gap:12px;margin-top:20px}
-.dlg .box .acts-dlg button{width:100%;min-height:54px;border-radius:18px;font:900 16px Roboto;display:flex;align-items:center;justify-content:center;background:var(--sc);color:var(--on)}
-.dlg .box .acts-dlg button.pr{background:var(--p);color:var(--op)}
-.dlg .box .acts-dlg button.d{background:var(--r);color:#fff}
 .lrow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--ol);border-radius:20px;padding:14px;margin-bottom:10px}
 .lrow>div:last-child{flex:1}.lrow small{color:var(--ov);font-weight:700}.lrow .bar2{margin-top:8px}
 .cf{position:fixed;width:8px;height:12px;border-radius:2px;z-index:80;pointer-events:none;animation:cf 1s ease-out forwards}
@@ -275,15 +268,7 @@ input[type=range]{accent-color:var(--p);width:100%}
 .gs.bad .sl{border-color:#d32f2f;background:#d32f2f33}.gs.bad .tl{background:#d32f2f}
 .ft{font:900 16px Roboto;margin:4px 0;text-align:center}.ft.g{color:var(--e)}.ft.r{color:#d32f2f}
 
-.mp-box{background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;padding:18px;box-shadow:var(--sh);margin-bottom:14px}
-.code-badge{font:900 28px/1.2 monospace;letter-spacing:.12em;text-align:center;padding:14px 12px;border-radius:18px;background:var(--pc);color:var(--opc);border:2px dashed var(--p);margin:10px 0;user-select:all}
-.code-input{width:100%;height:54px;border-radius:16px;border:2px solid var(--ol);background:var(--sc);padding:0 16px;font:900 22px monospace;letter-spacing:.1em;text-align:center;color:var(--on);text-transform:uppercase}
-.p-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
-.p-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:16px;background:var(--sc);border:1.5px solid var(--ol);font-weight:900}
-.p-row.me{border-color:var(--e);background:var(--pc);color:var(--opc)}
-.live-ans-banner{padding:12px 14px;border-radius:16px;margin:10px 0;font-weight:900;text-align:center;border:1.5px solid var(--ol)}
-.live-ans-banner.ok{background:var(--pc);color:var(--opc);border-color:var(--e)}
-.live-ans-banner.bad{background:#d32f2f22;color:var(--r);border-color:var(--r)}
+.alpha-drop-box{background:var(--sf);border:1.5px solid var(--ol);border-radius:24px;padding:18px;box-shadow:var(--sh);margin-bottom:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -335,8 +320,8 @@ input[type=range]{accent-color:var(--p);width:100%}
   </section>
 
   <section class="scr" id="s-arabe">
-    <div class="bar"><button class="ib rip back-btn" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" style="font-size:25px;margin:0 0 0 6px">Apprendre l'Arabe & Niger</h2></div>
-    <p class="sub">Alphabet, 300 mots du Coran, 300 verbes, 450 exercices, 600 Q Niger et Duel (2–5 joueurs)</p>
+    <div class="bar"><button class="ib rip back-btn" aria-label="Retour"><span class="ms">arrow_back</span></button><h2 class="t" style="font-size:25px;margin:0 0 0 6px">Apprendre l'Arabe</h2></div>
+    <p class="sub">Alphabet, 300 mots du Coran, 300 verbes et 450 exercices</p>
     <div class="grid" id="arabe-grid"></div>
   </section>
 
@@ -389,7 +374,7 @@ input[type=range]{accent-color:var(--p);width:100%}
       <h3>Moments propices</h3><ul><li>Le dernier tiers de la nuit.</li><li>Pendant la prosternation (sujood).</li><li>Entre l'adhan et l'iqama.</li><li>Le vendredi, surtout la dernière heure avant le coucher du soleil.</li><li>À la rupture du jeûne et en voyage.</li></ul>
       <h3>À propos</h3><p>Nour Dou'a (نور الدعاء) · Vos invocations au quotidien. Invocations tirées du Coran et de la Sunna. La voix arabe dépend de votre appareil.</p>
     </div>
-    <p class="sub" style="text-align:center">Nour Dou'a v12.0 · Temps Réel · Voix · Niger 600 Q · 5 Joueurs</p>
+    <p class="sub" style="text-align:center">Nour Dou'a v12.0 · Voix</p>
   </section>
 </main>
 
@@ -412,16 +397,6 @@ input[type=range]{accent-color:var(--p);width:100%}
   <button data-s="tasbih" aria-label="Tasbih"><span class="ms">radio_button_checked</span><span class="l">Tasbih</span></button>
   <button data-s="settings" aria-label="Paramètres"><span class="ms">settings</span><span class="l">Paramètres</span></button>
 </nav>
-
-<!-- Confirmation fin de série (20 questions) -->
-<div class="dlg" id="seriesDlg"><div class="box">
-  <h3 id="seriesDlgTitle">Série de 20 questions terminée !</h3>
-  <p id="seriesDlgDesc">Voulez-vous continuer avec la série suivante ou quitter ?</p>
-  <div class="acts-dlg">
-    <button id="seriesContinueBtn" class="pr rip">Continuer la série suivante</button>
-    <button id="seriesQuitBtn" class="d rip">Quitter la partie</button>
-  </div>
-</div></div>
 
 <div class="dlg" id="dlg"><div class="box"><h3>Réinitialiser le compteur ?</h3><p>Le compteur et le nombre de séries seront remis à zéro.</p><div><button id="dn">Annuler</button><button class="d" id="dy">Réinitialiser</button></div></div></div>
 <div id="snack" role="status" aria-live="polite"></div>
@@ -492,31 +467,6 @@ const byId=id=>D.find(d=>d.id===id);
 const synth=window.speechSynthesis;
 const evt=(n,p)=>{try{window.nourTrack&&window.nourTrack(n,p)}catch(e){}};
 const ALL=()=>D.map(d=>d.id);
-const DEVICE_ID=ls.get("nour_dev_id")||(()=>{const id="dev_"+Math.random().toString(36).slice(2,10);ls.set("nour_dev_id",id);return id})();
-let PLAYER_NAME=(ls.get("nour_player_name","")||"").trim();
-const getMyName=(slot)=>PLAYER_NAME||("Joueur "+(slot||1));
-const escHtml=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-/* =========================================================================
-   LECTURE À HAUTE VOIX DES QUESTIONS ET RÉPONSES DANS CHAQUE TÉLÉPHONE
-   ========================================================================= */
-function speakText(txt, lang="fr-FR"){
-  if(!synth||!txt)return;
-  const clean=String(txt).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
-  if(!clean)return;
-  try{
-    synth.cancel();
-    const u=new SpeechSynthesisUtterance(clean);
-    u.lang=lang;
-    const vs=synth.getVoices()||[];
-    const prefix=lang.slice(0,2).toLowerCase();
-    const v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(prefix));
-    if(v)u.voice=v;
-    u.rate=rate;
-    synth.speak(u);
-  }catch(_){}
-}
-
 document.addEventListener("pointerdown",e=>{const el=e.target.closest(".rip");if(!el)return;const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,w=document.createElement("span");w.className="w";w.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.appendChild(w);setTimeout(()=>w.remove(),500)});
 let st;function snack(m){const s=$("#snack");s.textContent=m;s.classList.add("on");clearTimeout(st);st=setTimeout(()=>s.classList.remove("on"),2600)}
 
@@ -575,7 +525,6 @@ window.addEventListener("popstate",e=>{
     }
     if(!st.know){
       stopSpeech();
-      leaveDuelRoom(true);
       $("#know").classList.remove("open");
       return;
     }
@@ -703,7 +652,7 @@ function alphaHTML(){
   const cur=AL[alphaDragIdx];
   const used=new Set(alphaSlots.filter(x=>x!==null));
   return `<p class="sub">28 lettres, lues de droite à gauche. Touchez une lettre pour l'entendre.</p>
-  <div class="mp-box" id="alpha-dd" style="margin-bottom:14px">
+  <div class="alpha-drop-box" id="alpha-dd" style="margin-bottom:14px">
     <div class="row"><b style="color:var(--p)">Exercice glisser-déposer · Lettre ${alphaDragIdx+1}/28</b><button class="chip rip" id="ad-next">Suivante</button></div>
     <p class="sub" style="margin:6px 0 4px">Glissez ou touchez deux fois la lettre <b>${cur[1]}</b> (${cur[2]}) :</p>
     <div class="gs" dir="rtl" id="ad-slots">${alphaSlots.map((id,i)=>`<div class="sl" data-asi="${i}">${id!==null?`<span class="tl ar ad-tl" data-aid="${id}">${alphaPool[id].ch}</span>`:""}</div>`).join("")}</div>
@@ -862,117 +811,6 @@ function conjHTML(){
   </div>`;
 }
 
-/* =========================================================================
-   600 QUESTIONS DE CULTURE GÉNÉRALE SUR LE NIGER (ÉVÉNEMENTS, GÉO, CULTURE, SIGLES)
-   Aucun pourcentage ni statistique.
-   ========================================================================= */
-const NIGER_FACTS = [
-  ["Capitale officielle du Niger", "Niamey", "Zinder", "Agadez", "Maradi"],
-  ["Langue officielle selon la charte de la refondation", "Le Haoussa", "Le Gourma", "Le Buduma", "Le Tassawaq"],
-  ["Université islamique située au sud de Niamey", "Université islamique de Say", "Université de Gao", "Université de Kano", "Université de Bamako"],
-  ["Festival nomade annuel (touareg et wodaabe) près d'Ingall", "Cure Salée (Tinekert)", "FIMA", "FARCUB", "Sebiba"],
-  ["Cérémonie culturelle traditionnelle près d'Agadez", "Geerewol", "Bianou", "Krur", "Mancala"],
-  ["Plat traditionnel de riz gras en Zarma", "Souroundou", "Kouscous", "Thieboudienne", "Mafé"],
-  ["Jeu traditionnel de société pratiqué au Niger", "Mancala (Awélé) / Krur", "Échecs", "Billard", "Curling"],
-  ["Épopée / geste littéraire nigérienne célèbre", "Geste de Ham-Bodêdio", "L'Odyssée", "L'Iliade", "Le Ramayana"],
-  ["Créateur de mode et festival international fondés au Niger", "Alphadi / FIMA", "Coco Chanel", "Dior", "Givenchy"],
-  ["Tannerie traditionnelle célèbre à Niamey", "Tannerie de Gamkallé", "Tannerie de Fès", "Tannerie de Lyon", "Tannerie de Dakar"],
-  ["Poterie traditionnelle réputée sur le fleuve Niger", "Poterie des femmes de Boubon", "Porcelaine de Limoges", "Céramique de Delft", "Grès de Sèvres"],
-  ["Gravures rupestres célèbres dans le massif de l'Aïr", "Girafes de Dabous", "Sphinx de Gizeh", "Moaï de Pâques", "Stonehenge"],
-  ["Tambour parlant traditionnel utilisé au Niger", "Tama", "Violoncelle", "Harpe", "Clarinette"],
-  ["Danse traditionnelle songhaï", "Le biti", "La valse", "Le tango", "La samba"],
-  ["Instrument touareg inscrit au patrimoine immatériel de l'UNESCO", "Imzad (vielle monocorde)", "Piano", "Guitare électrique", "Saxophone"],
-  ["Musée national situé à Niamey", "Musée national Boubou-Hama", "Musée du Quai Branly", "Musée du Prado", "Musée d'Orsay"],
-  ["Centre culturel à Niamey nommé d'après un cinéaste ethnographique", "Centre Culturel Franco-Nigérien Jean Rouch", "Centre Pompidou", "Barbican Centre", "Lincoln Center"],
-  ["Arbre solitaire célèbre du Ténéré renversé en 1973", "L'Arbre du Ténéré", "Le Baobab sacré", "Le Cèdre de l'Atlas", "Le Chêne de Dodone"],
-  ["Sultanat fondé dans le nord du Niger en 1405", "Sultanat de l'Aïr", "Empire du Mali", "Empire du Ghana", "Royaume Ashanti"],
-  ["Sultanat du Damagaram ayant résisté au XIXe siècle", "Sultanat de Zinder", "Empire romain", "Royaume de Navarre", "Sultanat d'Oman"],
-  ["Explorateur allemand ayant traversé la région (1850-1854)", "Heinrich Barth", "Vasco de Gama", "Fernand de Magellan", "Christophe Colomb"],
-  ["Ville où a été célébrée la 5e édition du festival international de la culture Toubou", "Zinder", "Diffa", "Dosso", "Tahoua"],
-  ["Nom de la semaine culturelle lancée pour l'an 1 du CNSP", "Al Ada", "Geerewol", "FIMA", "Cure Salée"],
-  ["Champion de lutte traditionnelle ayant remporté le trophée de l'An 1 du CNSP", "Kadri Abdou Issaka Issaka", "Yahaya Kaka", "Saley Daouda", "Moustapha Adam"],
-  ["Ville qui a accueilli la 46e édition du Sabre National Kokowa en décembre 2025", "Tahoua", "Zinder", "Maradi", "Dosso"],
-  ["Place inaugurée à Niamey symbole de l'unité et de la souveraineté de l'AES", "Place du Liptako-Gourma", "Place de l'Étoile", "Place de la Concorde", "Place Tahrir"],
-
-  ["Que signifie le sigle CNSP ?", "Conseil National pour la Sauvegarde de la Patrie", "Conseil National de Sécurité Publique", "Comité Nigérien de Soutien Populaire", "Commission Nationale des Services Publics"],
-  ["Que signifie le sigle ANP ?", "Agence Nigérienne de Presse", "Autorité Nationale des Ports", "Association Nigérienne de Pêche", "Agence Nationale des Passeports"],
-  ["Que signifie le sigle AES ?", "Alliance des États du Sahel", "Association Économique du Sahel", "Agence de l'Énergie Solaire", "Autorité des Eaux du Sahel"],
-  ["Que signifie le sigle COLDEF ?", "Commission de lutte contre les Délinquances Économiques et Financières", "Comité de Défense des Frontières", "Conseil de Développement Forestier", "Commission d'Organisation des Élections"],
-  ["Que signifie le sigle FSSP ?", "Fonds de Solidarité pour la Sauvegarde de la Patrie", "Fonds Social de Santé Publique", "Fédération des Syndicats du Secteur Privé", "Fonds Spécial pour la Sécurité Alimentaire"],
-  ["Que signifie le sigle CCR ?", "Conseil Consultatif de la Refondation", "Commission de Contrôle Régional", "Comité de Coordination Routière", "Conseil Culturel de la République"],
-  ["Que signifie le sigle OPVN ?", "Office des Produits Vivriers du Niger", "Organisation des Producteurs de Viande", "Office de la Presse et des Ventes", "Observatoire du Patrimoine Vivant"],
-  ["Que signifie le sigle ONC ?", "Observatoire National de la Communication", "Office National du Commerce", "Organisation Nationale des Chauffeurs", "Observatoire National du Climat"],
-  ["Que signifie le sigle FDS ?", "Forces de Défense et de Sécurité", "Fédération des Sports", "Fonds de Développement Social", "Front de Défense du Sahel"],
-  ["Que signifie le sigle FAN ?", "Forces Armées Nigériennes", "Fédération des Artisans du Niger", "Fonds Agricole National", "Force Aérienne du Nord"],
-  ["Que signifie le sigle NIGELEC ?", "Société Nigérienne d'Électricité", "Société Nigérienne des Élections", "Compagnie Nigérienne de Gaz", "Société Nationale des Écoles"],
-  ["Que signifie le sigle SONIDEP ?", "Société Nigérienne des Produits Pétroliers", "Société Nigérienne de Développement Rural", "Société Nationale des Postes", "Société des Ports du Niger"],
-  ["Que signifie le sigle SOMAIR ?", "Société des Mines de l'Aïr", "Société de Maintenance Aérienne", "Société Maritime de l'Aïr", "Société des Marchés Industriels"],
-  ["Que signifie le sigle ARCEP ?", "Autorité de Régulation des Communications Électroniques et de la Poste", "Agence de Recherche sur le Climat", "Association des Régions et Communes", "Autorité de Régulation du Commerce"],
-  ["Que signifie le sigle ABN ?", "Autorité du Bassin du Niger", "Agence des Banques du Niger", "Association des Bâtisseurs du Niger", "Autorité des Bourses Nationales"],
-  ["Que signifie le sigle ALG ?", "Autorité de Développement Intégré de la Région du Liptako-Gourma", "Agence de Logistique Générale", "Alliance des Leaders du Golfe", "Association des Lycées Généraux"],
-  ["Que signifie le sigle BCEAO ?", "Banque Centrale des États de l'Afrique de l'Ouest", "Banque Commerciale de l'Est Africain", "Bureau de Contrôle des Entreprises", "Banque de Crédit Agricole de l'Ouest"],
-  ["Que signifie le sigle CEDEAO ?", "Communauté Économique des États de l'Afrique de l'Ouest", "Confédération Européenne pour le Développement", "Comité d'Échanges de l'Afrique Orientale", "Centre d'Études Démographiques"],
-  ["Que signifie le sigle UEMOA ?", "Union Économique et Monétaire Ouest-Africaine", "Union des États du Maghreb et de l'Ouest", "Unité d'Enseignement et de Recherche", "Union des Entreprises Minières"],
-  ["Que signifie le sigle OIF ?", "Organisation Internationale de la Francophonie", "Office International des Finances", "Organisation des Inspecteurs de France", "Office de l'Industrie Forestière"],
-  ["Que signifie le sigle PRSP ?", "Programme de Résilience pour la Sauvegarde de la Patrie", "Plan Régional de Santé Publique", "Parti pour la Refondation Sociale", "Programme Routier du Secteur Privé"],
-  ["Que signifie le sigle RTN ?", "Radio Télévision du Niger", "Réseau de Transport National", "Registre du Trésor Nigérien", "Régie des Télécoms du Niger"],
-  ["Que signifie le sigle CPI ?", "Cour Pénale Internationale", "Centre de Presse Indépendant", "Comité de Politique Industrielle", "Caisse de Prévoyance Internationale"],
-  ["Que signifie le sigle OCI ?", "Organisation de la Coopération Islamique", "Office du Commerce International", "Observatoire du Climat Intérieur", "Organisation des Communes Intégrées"],
-  ["Que signifie le sigle FMI ?", "Fonds Monétaire International", "Fédération des Mines Industrielles", "Fonds Mondial pour l'Industrie", "Forum des Ministres de l'Intérieur"],
-  ["Que signifie le sigle BAD ?", "Banque Africaine de Développement", "Bureau de l'Aide au Développement", "Banque Agricole de Dosso", "Bureau des Affaires Douanières"],
-
-  ["Date du renversement du régime de la 7e République et avènement du CNSP", "26 juillet 2023", "15 avril 1974", "3 août 1960", "28 janvier 2024"],
-  ["Date de la nomination d'Ali Mahamane Lamine Zeine comme Premier ministre", "7 août 2023", "26 juillet 2023", "16 septembre 2023", "1er novembre 2023"],
-  ["Date de la dénonciation des accords de défense avec la France par le CNSP", "3 août 2023", "22 décembre 2023", "28 janvier 2024", "18 mars 2024"],
-  ["Date de création de l'Alliance des États du Sahel (AES)", "16 septembre 2023", "26 juillet 2023", "6 juillet 2024", "28 janvier 2024"],
-  ["Date de création par ordonnance du FSSP", "11 octobre 2023", "20 septembre 2023", "1er novembre 2023", "22 décembre 2023"],
-  ["Site où le Premier ministre a inauguré l'oléoduc d'exportation du brut le 1er nov 2023", "Koulélé (Agadem)", "Arlit", "Diffa", "Dosso"],
-  ["Date du retrait du Niger, du Mali et du Burkina Faso du G5 Sahel", "2 décembre 2023", "28 janvier 2024", "16 septembre 2023", "24 décembre 2023"],
-  ["Date du départ définitif des derniers soldats français du Niger", "22 décembre 2023", "3 août 2023", "9 juillet 2024", "17 septembre 2024"],
-  ["Date de la suspension par le Niger de toute coopération avec l'OIF", "24 décembre 2023", "28 janvier 2024", "2 décembre 2023", "4 décembre 2023"],
-  ["Date de l'annonce du retrait sans délai du Burkina, du Mali et du Niger de la CEDEAO", "28 janvier 2024", "26 juillet 2023", "25 février 2024", "6 juillet 2024"],
-  ["Date de la levée des sanctions de la CEDEAO contre le Niger", "25 février 2024", "28 janvier 2024", "18 mars 2024", "6 juillet 2024"],
-  ["Date de la dénonciation des accords sur le statut des forces américaines", "18 mars 2024", "3 août 2023", "9 juillet 2024", "22 décembre 2023"],
-  ["Médaille de souveraineté instituée par le CNSP le 23 mai 2024", "Médaille Saraounia Mangou", "Médaille du Ténéré", "Médaille du Fleuve", "Médaille de l'Aïr"],
-  ["Date du premier sommet des chefs d'État de l'AES à Niamey", "6 juillet 2024", "16 septembre 2023", "28 janvier 2024", "21 décembre 2025"],
-  ["Date du départ définitif des militaires américains basés à Niamey", "9 juillet 2024", "18 mars 2024", "22 décembre 2023", "17 septembre 2024"],
-  ["Localité où le président Tiani a lancé la Journée nationale de l'arbre le 3 août 2024", "Guesselbodi", "Say", "Koulélé", "Téra"],
-  ["Ancien président de l'Assemblée nationale décédé le 24 octobre 2024", "Hama Amadou", "Mamadou Tandja", "Seyni Kountché", "Hamani Diori"],
-  ["Centrale électrique inaugurée à Niamey le 12 décembre 2024 avec le Maroc", "Centrale Mohamed VI", "Centrale de Gorou Banda", "Centrale de Kandadji", "Centrale de Say"],
-  ["Période de tenue des Assises nationales de la refondation en 2025", "15 au 20 février 2025", "1er au 5 janvier 2025", "20 au 26 mars 2025", "10 au 15 mai 2025"],
-  ["Date de promulgation de la Charte de la Refondation", "26 mars 2025", "20 février 2025", "28 juin 2025", "26 juillet 2025"],
-  ["Date de nationalisation de la SOMAIR et de la NIGELEC", "20 juin 2025", "8 août 2025", "26 mars 2025", "15 novembre 2025"],
-  ["Date de l'installation du Conseil Consultatif de la Refondation (CCR)", "28 juin 2025", "26 mars 2025", "12 juillet 2025", "26 juillet 2025"],
-  ["Date désormais instituée Journée nationale de la souveraineté et du patriotisme", "26 juillet", "3 août", "18 décembre", "15 avril"],
-  ["Date de la nationalisation de la société d'exploitation d'or SML SA", "8 août 2025", "20 juin 2025", "12 août 2025", "1er septembre 2025"],
-  ["Date du retrait de l'AES de la Cour Pénale Internationale (CPI)", "23 septembre 2025", "28 janvier 2024", "2 décembre 2023", "16 septembre 2023"],
-  ["Ville qui a accueilli la 1ère édition de la foire commerciale de l'AES en décembre 2025", "Niamey", "Bamako", "Ouagadougou", "Zinder"],
-  ["Ville qui a accueilli la 2e session du collège des chefs d'État de l'AES le 21 décembre 2025", "Bamako", "Niamey", "Ouagadougou", "Dakar"],
-  ["Premier président de la République du Niger (1960-1974)", "Hamani Diori", "Seyni Kountché", "Mamadou Tandja", "Mahamane Ousmane"],
-  ["Date d'indépendance du Niger", "3 août 1960", "18 décembre 1958", "15 avril 1974", "26 juillet 2023"],
-  ["Nouvel hymne national du Niger adopté le 22 juin 2023", "Pour l'honneur de la patrie", "La Nigérienne", "L'hymne de l'AES", "L'hymne du Sahel"]
-];
-
-const NIGER_600 = Array.from({length: 600}, (_, idx) => {
-  const fact = NIGER_FACTS[idx % NIGER_FACTS.length];
-  const R = mkRng(idx * 2654435761 + 101);
-  const correct = fact[1];
-  const distractors = sh(R, fact.slice(2)).slice(0, 3);
-  const opts = sh(R, [correct, ...distractors]);
-  const serieNum = Math.floor(idx / 20) + 1;
-  const qInSerie = (idx % 20) + 1;
-  return {
-    id: idx + 1,
-    serie: serieNum,
-    num: qInSerie,
-    questionText: fact[0],
-    prompt: `Question · Série ${serieNum}/30 : ${fact[0]} ?`,
-    options: opts,
-    correctAnswer: correct,
-    okIndex: opts.indexOf(correct)
-  };
-});
-
 /* Initialisation des données pour les 450 exercices */
 const W = [];
 Object.entries(VOC).forEach(([c, list]) => {
@@ -1075,481 +913,6 @@ function gNext(){GM.i++;GM.sel=null;if(GM.i>=10)return gEnd();gRender(1)}
 function gEnd(){const g=GS(),k=GM.l+"-"+GM.s,n=stars(GM.sc);g[k]={b:Math.max(GM.sc,(g[k]||{}).b||0)};ls.set("nour_games",JSON.stringify(g));if(n){sWIN();burst(innerWidth/2,innerHeight/3)}else sKO();
  $("#kb").innerHTML=`<div class="empty"><div style="font-size:64px">${"⭐".repeat(n)||"💪"}</div><b style="font-size:24px">${GM.sc} / 10</b><p>${n===3?"Machâ'Allah, parfait !":n?"Bien joué !":"Continuez, vous allez y arriver."}</p><div class="acts2" style="flex-direction:column;margin-top:14px">${GM.s<14?'<button id="gx" class="pr rip">Série suivante</button>':""}<button id="gr" class="rip">Rejouer</button><button id="gb" class="rip">Toutes les séries</button></div></div>`}
 
-/* =========================================================================
-   MODE DUEL CULTURE GÉNÉRALE NIGER (600 Q / SÉRIES DE 20 / JUSQU'À 5 JOUEURS)
-   - Synchronisation temps réel (bonnes & mauvaises réponses visibles sur tous les téléphones)
-   - Lecture vocale de la question et de la réponse sur chaque téléphone
-   - Si un joueur quitte le jeu, la série s'arrête immédiatement pour tous
-   - Ordre aléatoire des questions par partie (sans numéro fixe mémorisable)
-   ========================================================================= */
-const MP={
-  view:"menu",
-  count:5,
-  serie:1,
-  shuffleSeed:0,
-  code:"",
-  role:null,
-  mySlot:1,
-  players:{},
-  scores:[0,0,0,0,0],
-  qIndex:0,
-  answeredBy:null,
-  lastFeedback:null,
-  stoppedByPlayer:null,
-  questions:[],
-  unsub:null,
-  pendingNextTimer:null,
-  seriesModalOpen:false,
-  lastSpokenKey:""
-};
-
-function getSerieQuestions(serieNum, seed=0){
-  const s=Math.min(30,Math.max(1,+serieNum||1));
-  const start=(s-1)*20;
-  const base=NIGER_600.slice(start,start+20);
-  if(!seed)return base;
-  return sh(mkRng(seed),base);
-}
-
-function genSecretCode(){
-  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let out="NG-";
-  for(let i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];
-  return out;
-}
-
-function parseSecretCode(raw){
-  return (raw||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").trim();
-}
-
-function leaveDuelRoom(notifyRemote=false){
-  if(MP.pendingNextTimer){clearTimeout(MP.pendingNextTimer);MP.pendingNextTimer=null}
-  const activeCode=MP.code;
-  const leaverName=getMyName(MP.mySlot);
-  const wasPlaying=(MP.view==="play"||MP.view==="host"||MP.view==="wait_join");
-  if(typeof MP.unsub==="function"){try{MP.unsub()}catch(_){}}
-  MP.unsub=null;
-  MP.seriesModalOpen=false;
-  $("#seriesDlg").classList.remove("on");
-  if(notifyRemote && activeCode && wasPlaying && window.nourRTDB){
-    window.nourRTDB.updateRoom(activeCode,{
-      status:"aborted",
-      abortedBy:leaverName,
-      answeredBy:null,
-      updatedAt:Date.now()
-    }).catch(()=>{});
-  }
-}
-
-function waitForRTDB(timeoutMs=3500){
-  return new Promise(resolve=>{
-    if(window.nourRTDB)return resolve(window.nourRTDB);
-    const start=Date.now();
-    const t=setInterval(()=>{
-      if(window.nourRTDB){clearInterval(t);resolve(window.nourRTDB)}
-      else if(Date.now()-start>=timeoutMs){clearInterval(t);resolve(null)}
-    },80);
-  });
-}
-
-async function hostCreateRoom(){
-  leaveDuelRoom(false);
-  MP.code=genSecretCode();
-  MP.role="host";
-  MP.mySlot=1;
-  MP.qIndex=0;
-  MP.answeredBy=null;
-  MP.lastFeedback=null;
-  MP.stoppedByPlayer=null;
-  MP.shuffleSeed=Math.floor(Math.random()*900000)+100000;
-  MP.scores=Array(MP.count).fill(0);
-  const hostName=getMyName(1);
-  MP.players={p1:{id:DEVICE_ID,name:hostName+" (Hôte)",joinedAt:Date.now()}};
-  MP.questions=getSerieQuestions(MP.serie,MP.shuffleSeed);
-  MP.view="host";
-  openKnow("multi",1,true);
-
-  const rtdb=await waitForRTDB();
-  if(!rtdb){snack("Connexion Internet indisponible.");return}
-  try{
-    await rtdb.createRoom(MP.code,{
-      code:MP.code,
-      count:MP.count,
-      serie:MP.serie,
-      shuffleSeed:MP.shuffleSeed,
-      status:"waiting",
-      qIndex:0,
-      scores:MP.scores,
-      answeredBy:null,
-      lastFeedback:null,
-      abortedBy:null,
-      players:MP.players,
-      updatedAt:Date.now()
-    });
-    MP.unsub=rtdb.listenRoom(MP.code,onRemoteRoomUpdate);
-    snack(`Salon ${MP.count} joueurs créé · Série ${MP.serie}/30 · Code : ${MP.code}`);
-  }catch(e){
-    snack("Erreur en ligne : "+(e&&e.message?e.message:"réseau indisponible"));
-  }
-}
-
-async function joinRoomWithCode(rawCode){
-  const valid=parseSecretCode(rawCode);
-  if(valid.length<4){snack("Entrez un code secret valide.");return}
-  leaveDuelRoom(false);
-  MP.code=valid;
-  MP.role="join";
-  MP.view="wait_join";
-  openKnow("multi",1,true);
-
-  const rtdb=await waitForRTDB();
-  if(!rtdb){
-    snack("Connexion Internet indisponible.");
-    MP.view="join";
-    openKnow("multi",1,true);
-    return;
-  }
-  try{
-    const res=await rtdb.joinRoom(MP.code,DEVICE_ID,MP.count,PLAYER_NAME);
-    if(!res||!res.ok){
-      snack(res&&res.reason?res.reason:"Code secret introuvable ou salon complet.");
-      MP.view="join";
-      openKnow("multi",1,true);
-      return;
-    }
-    MP.mySlot=res.slot;
-    if(res.count)MP.count=res.count;
-    if(res.shuffleSeed)MP.shuffleSeed=res.shuffleSeed;
-    if(res.serie){MP.serie=res.serie;MP.questions=getSerieQuestions(MP.serie,MP.shuffleSeed)}
-    MP.unsub=rtdb.listenRoom(MP.code,onRemoteRoomUpdate);
-    snack("Connecté en tant que "+getMyName(MP.mySlot));
-    openKnow("multi",1,true);
-  }catch(e){
-    snack("Erreur de connexion : "+(e&&e.message?e.message:"vérifiez le code"));
-    MP.view="join";
-    openKnow("multi",1,true);
-  }
-}
-
-function openSeriesConfirmationDialog(){
-  if(MP.seriesModalOpen)return;
-  MP.seriesModalOpen=true;
-  const nextS=MP.serie<30?MP.serie+1:1;
-  $("#seriesDlgTitle").textContent=`Série ${MP.serie}/30 (20 questions) terminée !`;
-  $("#seriesDlgDesc").textContent=`Voulez-vous continuer avec la Série ${nextS}/30 (20 questions) ou quitter la partie ?`;
-  $("#seriesDlg").classList.add("on");
-}
-
-function announceQuestionAndFeedbackIfNeeded(room){
-  if(room.status!=="playing")return;
-  const q=MP.questions[MP.qIndex];
-  if(!q)return;
-  const fb=room.lastFeedback||null;
-  const qKey=`${MP.code}:${MP.serie}:${MP.shuffleSeed}:${MP.qIndex}:${fb?fb.at+"_"+fb.type:"q"}`;
-  if(MP.lastSpokenKey===qKey)return;
-  MP.lastSpokenKey=qKey;
-
-  if(fb && fb.at){
-    const msg=fb.type==="good"
-      ? `${fb.playerName}, bonne réponse : ${fb.answerText}.`
-      : `${fb.playerName}, mauvaise réponse : ${fb.answerText}. La bonne réponse est : ${q.correctAnswer}.`;
-    speakText(msg,"fr-FR");
-  }else{
-    speakText(`${q.questionText}. Choix : ${q.options.join(", ")}.`,"fr-FR");
-  }
-}
-
-function onRemoteRoomUpdate(room){
-  if(!room||typeof room!=="object")return;
-  if(room.count)MP.count=room.count;
-  if(room.shuffleSeed)MP.shuffleSeed=room.shuffleSeed;
-  if(room.serie && room.serie!==MP.serie){
-    MP.serie=room.serie;
-    MP.questions=getSerieQuestions(MP.serie,MP.shuffleSeed);
-    MP.seriesModalOpen=false;
-    $("#seriesDlg").classList.remove("on");
-  }
-  if(!MP.questions.length)MP.questions=getSerieQuestions(MP.serie,MP.shuffleSeed);
-  MP.players=room.players||{};
-  MP.scores=Array.isArray(room.scores)?room.scores:Array(MP.count).fill(0);
-  const prevQ=MP.qIndex;
-  const prevAns=MP.answeredBy;
-  MP.qIndex=typeof room.qIndex==="number"?room.qIndex:0;
-  MP.answeredBy=room.answeredBy||null;
-  MP.lastFeedback=room.lastFeedback||null;
-
-  if(room.status==="aborted"){
-    if(MP.pendingNextTimer){clearTimeout(MP.pendingNextTimer);MP.pendingNextTimer=null}
-    const who=room.abortedBy||"Un joueur";
-    MP.stoppedByPlayer=who;
-    MP.view="stopped";
-    MP.seriesModalOpen=false;
-    $("#seriesDlg").classList.remove("on");
-    speakText(`La série est arrêtée car ${who} a quitté le jeu.`,"fr-FR");
-    snack(`Série arrêtée : ${who} a quitté le jeu.`);
-  }else if(room.status==="playing" && MP.view!=="play"){
-    MP.view="play";
-  }else if(room.status==="finished" && MP.view!=="end"){
-    MP.view="end";
-  }
-
-  if(MP.role==="host" && room.status==="playing" && room.answeredBy && (!prevAns || prevQ!==MP.qIndex) && !MP.pendingNextTimer){
-    MP.pendingNextTimer=setTimeout(async ()=>{
-      MP.pendingNextTimer=null;
-      const rtdb=window.nourRTDB;
-      if(!rtdb||!MP.code)return;
-      const nextIdx=MP.qIndex+1;
-      if(nextIdx>=20){
-        await rtdb.updateRoom(MP.code,{status:"finished",qIndex:20,answeredBy:null,updatedAt:Date.now()});
-      }else{
-        await rtdb.updateRoom(MP.code,{qIndex:nextIdx,answeredBy:null,updatedAt:Date.now()});
-      }
-    },1800);
-  }
-
-  if($("#know").classList.contains("open") && $("#kt").textContent===KN.multi.t){
-    openKnow("multi",1,true);
-  }
-  announceQuestionAndFeedbackIfNeeded(room);
-  if(room.status==="finished" && MP.view==="end"){
-    openSeriesConfirmationDialog();
-  }
-}
-
-async function startHostDuel(targetSerie){
-  const s=targetSerie||MP.serie||1;
-  MP.serie=s;
-  MP.shuffleSeed=Math.floor(Math.random()*900000)+100000;
-  MP.questions=getSerieQuestions(s,MP.shuffleSeed);
-  MP.qIndex=0;
-  MP.answeredBy=null;
-  MP.lastFeedback=null;
-  MP.stoppedByPlayer=null;
-  MP.lastSpokenKey="";
-  MP.view="play";
-  MP.seriesModalOpen=false;
-  $("#seriesDlg").classList.remove("on");
-  const rtdb=await waitForRTDB();
-  if(!rtdb)return snack("Connexion Internet indisponible.");
-  const sc=Array(MP.count).fill(0);
-  await rtdb.updateRoom(MP.code,{
-    serie:s,
-    shuffleSeed:MP.shuffleSeed,
-    status:"playing",
-    qIndex:0,
-    answeredBy:null,
-    lastFeedback:null,
-    abortedBy:null,
-    scores:sc,
-    updatedAt:Date.now()
-  });
-}
-
-async function confirmContinueNextSerie(){
-  $("#seriesDlg").classList.remove("on");
-  MP.seriesModalOpen=false;
-  const nextS=MP.serie<30?MP.serie+1:1;
-  if(MP.role==="host"){
-    await startHostDuel(nextS);
-  }else{
-    MP.serie=nextS;
-    MP.shuffleSeed=Math.floor(Math.random()*900000)+100000;
-    MP.questions=getSerieQuestions(nextS,MP.shuffleSeed);
-    MP.qIndex=0;
-    MP.answeredBy=null;
-    MP.lastFeedback=null;
-    MP.lastSpokenKey="";
-    MP.view="play";
-    openKnow("multi",1,true);
-    snack(`Série ${nextS}/30 prête · Ordre aléatoire`);
-  }
-}
-
-function confirmQuitSerie(){
-  $("#seriesDlg").classList.remove("on");
-  MP.seriesModalOpen=false;
-  leaveDuelRoom(true);
-  MP.view="menu";
-  openKnow("multi",1,true);
-  snack("Vous avez quitté la partie : série arrêtée.");
-}
-
-$("#seriesContinueBtn").onclick=confirmContinueNextSerie;
-$("#seriesQuitBtn").onclick=confirmQuitSerie;
-
-async function submitDuelChoice(optIdx){
-  if(MP.view!=="play"||MP.answeredBy)return;
-  const q=MP.questions[MP.qIndex];
-  if(!q)return;
-  const pObj=MP.players["p"+MP.mySlot];
-  const actorName=(pObj&&pObj.name)||getMyName(MP.mySlot);
-  const chosenText=q.options[optIdx]||"";
-  const rtdb=await waitForRTDB();
-  if(!rtdb)return snack("Connexion Internet indisponible.");
-
-  if(optIdx!==q.okIndex){
-    sKO();vib([80,40,80]);flash();
-    const badFb={
-      type:"bad",
-      playerName:actorName,
-      answerText:chosenText,
-      at:Date.now()
-    };
-    MP.lastFeedback=badFb;
-    await rtdb.updateRoom(MP.code,{lastFeedback:badFb,updatedAt:Date.now()});
-    openKnow("multi",1,true);
-    speakText(`${actorName}, mauvaise réponse : ${chosenText}. La bonne réponse est : ${q.correctAnswer}.`,"fr-FR");
-    return;
-  }
-
-  sOK();vib(35);
-  const newScores=[...MP.scores];
-  while(newScores.length<MP.count)newScores.push(0);
-  const idx=Math.max(0,MP.mySlot-1);
-  newScores[idx]=(newScores[idx]||0)+1;
-  const winnerObj={slot:MP.mySlot,id:DEVICE_ID,name:actorName,at:Date.now()};
-  const goodFb={
-    type:"good",
-    playerName:actorName,
-    answerText:chosenText,
-    at:Date.now()
-  };
-  MP.answeredBy=winnerObj;
-  MP.lastFeedback=goodFb;
-  MP.scores=newScores;
-  openKnow("multi",1,true);
-  speakText(`${actorName}, bonne réponse : ${chosenText}.`,"fr-FR");
-
-  await rtdb.claimAnswer(MP.code,MP.qIndex,winnerObj,newScores,goodFb);
-
-  setTimeout(async ()=>{
-    const nextIdx=MP.qIndex+1;
-    if(nextIdx>=20){
-      MP.view="end";
-      await rtdb.updateRoom(MP.code,{status:"finished",qIndex:20,answeredBy:null,scores:newScores,updatedAt:Date.now()});
-      openKnow("multi",1,true);
-      openSeriesConfirmationDialog();
-    }else{
-      MP.qIndex=nextIdx;
-      MP.answeredBy=null;
-      MP.lastFeedback=null;
-      await rtdb.updateRoom(MP.code,{qIndex:nextIdx,answeredBy:null,lastFeedback:null,scores:newScores,updatedAt:Date.now()});
-      openKnow("multi",1,true);
-    }
-  },1400);
-}
-
-function playersHTML(){
-  const arr=[];
-  for(let s=1;s<=MP.count;s++){
-    const p=MP.players["p"+s];
-    const isMe=s===MP.mySlot;
-    arr.push(`<div class="p-row ${isMe?"me":""}">
-      <span>${p?("✓ "+escHtml(p.name)):"⏳ En attente du Joueur "+s+"..."}</span>
-      <b>${MP.scores[s-1]||0} pt(s)</b>
-    </div>`);
-  }
-  return `<div class="p-list">${arr.join("")}</div>`;
-}
-
-function multiHTML(){
-  if(MP.view==="stopped"){
-    return `<div class="mp-box" style="text-align:center">
-      <div style="font-size:52px">🛑</div>
-      <h3 class="lb" style="justify-content:center;color:var(--r);font-size:21px;margin:8px 0">Série arrêtée !</h3>
-      <p class="sub">${escHtml(MP.stoppedByPlayer||"Un joueur")} a quitté le jeu. La série est interrompue pour tous les participants.</p>
-      <div class="acts2"><button class="pr rip" id="mp-back-menu">Retour au menu Duel</button></div>
-    </div>`;
-  }
-
-  if(MP.view==="host"){
-    return `<div class="mp-box">
-      <div class="row"><b style="color:var(--p)">Salon créé (${MP.count} joueurs · Série ${MP.serie}/30)</b><span class="tag c-pardon">En ligne</span></div>
-      <p class="sub" style="margin:8px 0 4px">Partagez ce code secret à vos amis (jusqu'à ${MP.count} joueurs) :</p>
-      <div class="code-badge" id="mp-secret-code">${MP.code}</div>
-      <div class="acts2" style="margin-top:8px"><button class="rip" id="mp-copy-code"><span class="ms" style="font-size:18px">content_copy</span>Copier le code</button></div>
-      <h3 class="lb" style="margin-top:16px">Joueurs (1 à ${MP.count})</h3>
-      ${playersHTML()}
-      <div class="acts2"><button class="pr rip" id="mp-start-btn">Démarrer Série ${MP.serie} (20 Q)</button><button class="rip" id="mp-quit-btn">Quitter</button></div>
-    </div>`;
-  }
-
-  if(MP.view==="join"){
-    return `<div class="mp-box">
-      <b style="font-size:18px;color:var(--p)">Rejoindre avec un code secret</b>
-      <p class="sub" style="margin:8px 0 6px">Votre nom de joueur :</p>
-      <input id="mp-name-input" class="code-input" type="text" maxlength="20" placeholder="Ex : Amadou, Aïcha..." value="${escHtml(PLAYER_NAME)}" style="text-transform:none;letter-spacing:0;font-family:Roboto,sans-serif;font-size:18px;margin-bottom:12px">
-      <p class="sub" style="margin:4px 0 12px">Entrez le code secret donné par l'hôte (salon jusqu'à 5 joueurs) :</p>
-      <input id="mp-join-input" class="code-input" type="text" maxlength="12" placeholder="EX : NG-A7K2" value="${MP.code}">
-      <div class="acts2"><button class="pr rip" id="mp-join-submit">Se connecter</button><button class="rip" id="mp-back-menu">Retour</button></div>
-    </div>`;
-  }
-
-  if(MP.view==="wait_join"){
-    return `<div class="mp-box">
-      <div class="row"><b style="color:var(--p)">Connecté · Code ${MP.code}</b><span class="tag c-ablutions">${escHtml(getMyName(MP.mySlot))}</span></div>
-      <p class="sub" style="margin:10px 0">Série ${MP.serie}/30 (20 questions) · En attente du démarrage...</p>
-      ${playersHTML()}
-      <div class="acts2"><button class="rip" id="mp-quit-btn">Quitter</button></div>
-    </div>`;
-  }
-
-  if(MP.view==="play"){
-    const q=MP.questions[MP.qIndex]||MP.questions[0];
-    const fb=MP.lastFeedback;
-    const bannerHtml=fb && fb.at
-      ? `<div class="live-ans-banner ${fb.type==="good"?"ok":"bad"}">${fb.type==="good"?("✓ "+escHtml(fb.playerName)+" : bonne réponse (« "+escHtml(fb.answerText)+" »)"):("✗ "+escHtml(fb.playerName)+" : mauvaise réponse (« "+escHtml(fb.answerText)+" ») · Réponse : "+escHtml(q.correctAnswer))}</div>`
-      : "";
-    return `<div class="mp-box">
-      <div class="row"><small>Série ${MP.serie}/30 · Ordre aléatoire · ${MP.qIndex+1} / 20</small><button class="chip rip" id="mp-speak-q" aria-label="Lire à haute voix"><span class="ms" style="font-size:18px">volume_up</span>Lire</button></div>
-      <div class="bar2" style="margin:8px 0 12px"><i style="width:${((MP.qIndex+1)/20)*100}%"></i></div>
-      <b class="gq big" style="display:block;margin:8px 0 12px">${q.prompt}</b>
-      ${bannerHtml}
-      <div class="op">${q.options.map((opt,j)=>`<button class="opt rip" data-mp-o="${j}">${opt}</button>`).join("")}</div>
-      ${playersHTML()}
-      <div class="acts2"><button class="rip" id="mp-quit-btn">Quitter la série</button></div>
-    </div>`;
-  }
-
-  if(MP.view==="end"){
-    let bestScore=-1,winnerLabel="";
-    for(let s=1;s<=MP.count;s++){
-      const sc=MP.scores[s-1]||0;
-      if(sc>bestScore){
-        bestScore=sc;
-        const p=MP.players["p"+s];
-        winnerLabel=(p&&p.name)||("Joueur "+s);
-      }
-    }
-    return `<div class="mp-box" style="text-align:center">
-      <div style="font-size:56px">🏆</div>
-      <h3 class="lb" style="justify-content:center;font-size:22px;margin:8px 0">Série ${MP.serie}/30 terminée · ${escHtml(winnerLabel)} (${bestScore} pt(s))</h3>
-      ${playersHTML()}
-      <div class="acts2">
-        <button class="pr rip" id="mp-open-series-dlg">Continuer / Quitter</button>
-        <button class="rip" id="mp-quit-btn">Quitter</button>
-      </div>
-    </div>`;
-  }
-
-  return `<div class="mp-box">
-    <b style="font-size:18px;color:var(--p)">Culture Générale Niger · 600 Questions (20/série)</b>
-    <p class="sub" style="margin:10px 0 6px">Votre nom de joueur :</p>
-    <input id="mp-name-input" class="code-input" type="text" maxlength="20" placeholder="Ex : Amadou, Aïcha..." value="${escHtml(PLAYER_NAME)}" style="text-transform:none;letter-spacing:0;font-family:Roboto,sans-serif;font-size:18px;margin-bottom:12px">
-    <p class="sub" style="margin:4px 0 10px">Choisissez le nombre de joueurs (jusqu'à 5) et la série de 20 questions :</p>
-    <div class="chips" style="margin:0 -12px;padding:6px 12px 10px">
-      ${[2,3,4,5].map(n=>`<button class="chip rip ${MP.count===n?"on":""}" data-mp-cnt="${n}">${n} joueurs</button>`).join("")}
-    </div>
-    <div class="chips" style="margin:0 -12px;padding:6px 12px 14px">
-      ${Array.from({length:30},(_,i)=>i+1).map(s=>`<button class="chip rip ${MP.serie===s?"on":""}" data-mp-serie="${s}">Série ${s}</button>`).join("")}
-    </div>
-    <div class="acts2 mp-acts">
-      <button class="pr rip" id="mp-host-btn"><span class="ms" style="font-size:22px">add_circle</span>Créer un salon (${MP.count} joueurs · Série ${MP.serie})</button>
-      <button class="rip" id="mp-open-join-btn"><span class="ms" style="font-size:22px">login</span>Rejoindre avec un code secret</button>
-    </div>
-  </div>`;
-}
-
 const KN={
 piliers:{t:"Les 5 piliers de l'Islam",s:"Les fondements du musulman",c:"pardon",i:"mosque",intro:"Selon le hadith rapporté par Boukhari et Muslim : l'Islam est bâti sur cinq piliers.",items:[["La Chahada (attestation de foi)","Témoigner qu'il n'y a de divinité digne d'adoration qu'Allah et que Muhammad ﷺ est Son messager."],["La Salat (la prière)","Accomplir les cinq prières quotidiennes à leur heure."],["La Zakat (aumône obligatoire)","Verser une part définie de ses biens aux ayants droit, lorsque le seuil (nisab) est atteint et qu'une année s'est écoulée."],["Le Sawm (jeûne du Ramadan)","S'abstenir de manger, de boire et des rapports conjugaux de l'aube au coucher du soleil durant le mois de Ramadan."],["Le Hajj (pèlerinage)","Accomplir le pèlerinage à La Mecque une fois dans sa vie, pour celui qui en a la capacité (santé et moyens)."]]},
 foi:{t:"Les 6 piliers de la foi",s:"Les 6 croyances et l'Ihsan",c:"protection",i:"auto_awesome",intro:"Réponse du Prophète ﷺ à l'ange Jibril dans le hadith rapporté par Muslim.",items:[["Croire en Allah","Croire en Son existence, Son unicité, et qu'Il est le seul digne d'adoration, avec Ses plus beaux Noms et attributs."],["Croire aux anges","Des créatures de lumière qui obéissent à Allah et exécutent Ses ordres."],["Croire aux Livres révélés","Le Coran, ainsi que les révélations antérieures comme la Torah, les Psaumes et l'Évangile, tels qu'ils ont été révélés à l'origine."],["Croire aux messagers","D'Adam jusqu'à Muhammad ﷺ, le dernier des prophètes."],["Croire au Jour Dernier","La résurrection, le jugement, le Paradis et l'Enfer."],["Croire au destin (Qadar)","Le bien comme le mal adviennent selon la science et le décret d'Allah, tout en gardant la responsabilité de nos actes."],"L'Ihsan (l'excellence)",["Adorer Allah comme si on Le voyait","Car si l'on ne Le voit pas, Lui nous voit."]]},
@@ -1561,7 +924,6 @@ alphabet:{t:"Alphabet arabe",s:"28 lettres, voyelles & glisser-déposer",c:"zaka
 vocab:{t:"Vocabulaire & 300 mots du Coran",s:"300 mots coraniques + thèmes illustrés",c:"mariage",i:"photo_library",f:vocabHTML},
 conj:{t:"Conjugaison (300 verbes)",s:"Passé, Présent et Futur",c:"detresse",i:"edit_note",f:conjHTML},
 exo:{t:"450 Exercices (3 niveaux)",s:"Débutant, Moyen et Professionnel",c:"ablutions",i:"sports_esports",f:gamesHTML},
-multi:{t:"Niger 600 Q · Duel (2–5 joueurs)",s:"600 questions · Séries de 20",c:"pardon",i:"groups",f:multiHTML}
 };
 
 const knHTML=K=>{let n=0;return (K.intro?`<p class="sub">${K.intro}</p>`:"")+K.items.map(x=>typeof x==="string"?(n=0,`<h3 class="lb">${x}</h3>`):`<div class="kc"><span class="kn">${++n}</span><div><b>${x[0]}</b>${x[1]?`<p>${x[1]}</p>`:""}</div></div>`).join("")+`<p class="sub" style="margin-top:16px">${K.note?K.note+" ":""}Vérifiez toujours auprès d'un savant ou d'un recueil reconnu.</p>`};
@@ -1580,7 +942,7 @@ function openKnow(k,keep,fromPop){
 }
 
 const ISLAM_KEYS=["piliers","foi","ablutions","priere","jours","mois"];
-const ARABE_KEYS=["alphabet","vocab","conj","exo","multi"];
+const ARABE_KEYS=["alphabet","vocab","conj","exo"];
 
 $("#islam-grid").innerHTML=ISLAM_KEYS.map((k,i)=>{const v=KN[k];return `<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`}).join("");
 $("#arabe-grid").innerHTML=ARABE_KEYS.map((k,i)=>{const v=KN[k];return `<button class="cg rip c-${v.c}" data-k="${k}" style="--i:${i}"><span class="ci"><span class="ms">${v.i}</span></span><b>${v.t}</b><small>${v.s}</small></button>`}).join("");
@@ -1648,42 +1010,6 @@ $("#kb").addEventListener("click",e=>{
   const adPoolTl=e.target.closest("#ad-pool .ad-tl");
   if(adPoolTl && !alphaDone){const aid=+adPoolTl.dataset.aid,f=alphaSlots.indexOf(null);if(f>=0){alphaSlots[f]=aid;sTap();checkAlphaDrop()}return}
 
-  const mc=e.target.closest("[data-mp-cnt]");if(mc){MP.count=+mc.dataset.mpCnt;openKnow("multi",1,true);return}
-  const ms=e.target.closest("[data-mp-serie]");if(ms){MP.serie=+ms.dataset.mpSerie;openKnow("multi",1,true);return}
-  if(e.target.closest("#mp-host-btn")){
-    const ni=$("#mp-name-input");
-    if(ni){PLAYER_NAME=ni.value.trim();ls.set("nour_player_name",PLAYER_NAME)}
-    hostCreateRoom();return;
-  }
-  if(e.target.closest("#mp-open-join-btn")){
-    const ni=$("#mp-name-input");
-    if(ni){PLAYER_NAME=ni.value.trim();ls.set("nour_player_name",PLAYER_NAME)}
-    MP.view="join";openKnow("multi",1,true);return;
-  }
-  if(e.target.closest("#mp-back-menu")){MP.view="menu";openKnow("multi",1,true);return}
-  if(e.target.closest("#mp-copy-code")){copy(MP.code);return}
-  if(e.target.closest("#mp-join-submit")){
-    const ni=$("#mp-name-input");
-    if(ni){PLAYER_NAME=ni.value.trim();ls.set("nour_player_name",PLAYER_NAME)}
-    const inp=$("#mp-join-input");
-    joinRoomWithCode(inp?inp.value:"");return;
-  }
-  if(e.target.closest("#mp-start-btn")){startHostDuel(MP.serie);return}
-  if(e.target.closest("#mp-open-series-dlg")){openSeriesConfirmationDialog();return}
-  if(e.target.closest("#mp-speak-q")){
-    const q=MP.questions[MP.qIndex];
-    if(q)speakText(`${q.questionText}. Choix : ${q.options.join(", ")}.`,"fr-FR");
-    return;
-  }
-  if(e.target.closest("#mp-quit-btn")){
-    leaveDuelRoom(true);
-    MP.view="menu";
-    openKnow("multi",1,true);
-    snack("Vous avez quitté : la série s'est arrêtée.");
-    return;
-  }
-  const mpOpt=e.target.closest("[data-mp-o]");if(mpOpt){submitDuelChoice(+mpOpt.dataset.mpO);return}
-
   const sp=e.target.closest("[data-say]");if(sp)return say(sp.dataset.say);
   const w=e.target.closest(".wc,[data-s]");if(w&&w.dataset.s)return say(w.dataset.s);
   const glb=e.target.closest("[data-gl]");if(glb){gl=+glb.dataset.gl;openKnow("exo",1,true);return}
@@ -1700,7 +1026,6 @@ $("#kb").addEventListener("click",e=>{
 $("#kb").addEventListener("input",e=>{
   if(e.target.id==="vq-in"){vq=e.target.value;openKnow("vocab",1,true)}
   else if(e.target.id==="vb-in"){vbq=e.target.value;openKnow("conj",1,true)}
-  else if(e.target.id==="mp-name-input"){PLAYER_NAME=e.target.value.trim();ls.set("nour_player_name",PLAYER_NAME)}
 });
 
 $("#kb").addEventListener("click",e=>{
@@ -1714,7 +1039,6 @@ $("#kback").onclick=()=>{
     return;
   }
   stopSpeech();
-  leaveDuelRoom(true);
   $("#know").classList.remove("open");
   if(history.state && history.state.know){
     history.back();
@@ -1728,158 +1052,6 @@ function init(){theme();setFont(fs);setRate(rate);prefs();tz();if(!days.includes
 init();
 </script>
 
-<!-- Synchronisation temps réel multijoueur (1 à 5 joueurs) via Firestore -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-const DEFAULT_FB_CONFIG = {
-  apiKey: "AIzaSyBlaKH2mtupyefa7BfeTsnyxKi7cRWBY6E",
-  authDomain: "madarassa-niger.firebaseapp.com",
-  databaseURL: "https://madarassa-niger-default-rtdb.firebaseio.com",
-  projectId: "madarassa-niger",
-  storageBucket: "madarassa-niger.firebasestorage.app",
-  messagingSenderId: "430066047205",
-  appId: "1:430066047205:web:f44ff7ebc849c050e45c0c",
-  measurementId: "G-1G7EEJD7B7"
-};
-
-let db = null;
-let currentUser = null;
-let initPromise = null;
-const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "nour-doua-app";
-
-function resolveConfig(){
-  if(typeof __firebase_config !== "undefined" && __firebase_config){
-    try{
-      const parsed = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
-      if(parsed && parsed.projectId) return parsed;
-    }catch(_){}
-  }
-  return DEFAULT_FB_CONFIG;
-}
-
-async function initAuthAndDb(){
-  if(initPromise) return initPromise;
-  initPromise = (async () => {
-    const cfg = resolveConfig();
-    const app = initializeApp(cfg);
-    const auth = getAuth(app);
-    db = getFirestore(app);
-    if(typeof __initial_auth_token !== "undefined" && __initial_auth_token){
-      await signInWithCustomToken(auth, __initial_auth_token);
-    }else{
-      await signInAnonymously(auth);
-    }
-    currentUser = auth.currentUser;
-    if(!currentUser) throw new Error("Authentification en ligne échouée.");
-  })().catch(err => {
-    initPromise = null;
-    throw err;
-  });
-  return initPromise;
-}
-
-function roomDocRef(code){
-  return doc(db, "artifacts", appId, "public", "data", "duel_rooms", String(code).toUpperCase().trim());
-}
-
-window.nourRTDB = {
-  async createRoom(code, payload){
-    await initAuthAndDb();
-    if(!db || !currentUser) throw new Error("Client hors ligne.");
-    const cleanCode = String(code).toUpperCase().trim();
-    const fullPayload = { ...payload, hostUid: currentUser.uid };
-    await setDoc(roomDocRef(cleanCode), fullPayload);
-  },
-
-  async joinRoom(code, deviceId, fallbackCount, customName){
-    await initAuthAndDb();
-    if(!db || !currentUser) throw new Error("Client hors ligne.");
-    const cleanCode = String(code).toUpperCase().trim();
-    const snap = await getDoc(roomDocRef(cleanCode));
-    if(!snap.exists()){
-      return { ok: false, reason: "Code secret introuvable en ligne." };
-    }
-    const data = snap.data() || {};
-    const maxSlots = data.count || fallbackCount || 5;
-    const players = Object.assign({}, data.players || {});
-    const pName = (customName || "").trim();
-
-    for(let s = 1; s <= maxSlots; s++){
-      const p = players["p" + s];
-      if(p && (p.id === deviceId || p.uid === currentUser.uid)){
-        if(pName){
-          players["p" + s] = { ...p, name: pName };
-          await updateDoc(roomDocRef(cleanCode), { players, updatedAt: Date.now() });
-        }
-        return { ok: true, slot: s, count: maxSlots, serie: data.serie || 1, shuffleSeed: data.shuffleSeed || 0 };
-      }
-    }
-
-    let freeSlot = null;
-    for(let s = 1; s <= maxSlots; s++){
-      if(!players["p" + s]){ freeSlot = s; break; }
-    }
-    if(!freeSlot) return { ok: false, reason: `Ce salon est déjà complet (${maxSlots} joueurs max).` };
-
-    players["p" + freeSlot] = {
-      id: deviceId,
-      uid: currentUser.uid,
-      name: pName || ("Joueur " + freeSlot),
-      joinedAt: Date.now()
-    };
-    await updateDoc(roomDocRef(cleanCode), { players, updatedAt: Date.now() });
-    return { ok: true, slot: freeSlot, count: maxSlots, serie: data.serie || 1, shuffleSeed: data.shuffleSeed || 0 };
-  },
-
-  async updateRoom(code, patch){
-    await initAuthAndDb();
-    if(!db || !currentUser) throw new Error("Client hors ligne.");
-    const cleanCode = String(code).toUpperCase().trim();
-    await updateDoc(roomDocRef(cleanCode), patch);
-  },
-
-  async claimAnswer(code, qIndex, winnerObj, newScores, feedbackObj){
-    await initAuthAndDb();
-    if(!db || !currentUser) throw new Error("Client hors ligne.");
-    const cleanCode = String(code).toUpperCase().trim();
-    const snap = await getDoc(roomDocRef(cleanCode));
-    if(!snap.exists()) return;
-    const data = snap.data() || {};
-    if(data.qIndex === qIndex && data.answeredBy) return;
-    await updateDoc(roomDocRef(cleanCode), {
-      answeredBy: winnerObj,
-      lastFeedback: feedbackObj,
-      scores: newScores,
-      updatedAt: Date.now()
-    });
-  },
-
-  listenRoom(code, cb){
-    let active = true;
-    let unsubFn = null;
-    const cleanCode = String(code).toUpperCase().trim();
-
-    initAuthAndDb().then(()=>{
-      if(!active || !db || !currentUser) return;
-      unsubFn = onSnapshot(roomDocRef(cleanCode), (snap)=>{
-        if(!active || !snap.exists()) return;
-        cb(snap.data());
-      }, (err)=>{
-        console.error("Erreur temps réel :", err);
-      });
-    }).catch((err)=>{
-      console.error("Erreur de connexion en ligne :", err);
-    });
-
-    return ()=>{
-      active = false;
-      if(typeof unsubFn === "function") unsubFn();
-    };
-  }
-};
 </script>
 </body>
 </html>
