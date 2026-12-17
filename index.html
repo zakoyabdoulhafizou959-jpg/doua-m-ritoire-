@@ -1745,6 +1745,7 @@ const DEFAULT_FB_CONFIG = {
 
 let db = null;
 let currentUser = null;
+let initPromise = null;
 const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "nour-doua-app";
 
 function resolveConfig(){
@@ -1758,7 +1759,8 @@ function resolveConfig(){
 }
 
 async function initAuthAndDb(){
-  try{
+  if(initPromise) return initPromise;
+  initPromise = (async () => {
     const cfg = resolveConfig();
     const app = initializeApp(cfg);
     const auth = getAuth(app);
@@ -1768,29 +1770,36 @@ async function initAuthAndDb(){
     }else{
       await signInAnonymously(auth);
     }
-    currentUser = auth.currentUser || { uid: "anon_" + Math.random().toString(36).slice(2, 9) };
-  }catch(_){
-    currentUser = { uid: "local_" + Math.random().toString(36).slice(2, 9) };
-  }
+    currentUser = auth.currentUser;
+    if(!currentUser) throw new Error("Authentification en ligne échouée.");
+  })().catch(err => {
+    initPromise = null;
+    throw err;
+  });
+  return initPromise;
 }
 
 function roomDocRef(code){
-  return doc(db, "artifacts", appId, "public", "data", "duel_rooms", String(code).toUpperCase());
+  return doc(db, "artifacts", appId, "public", "data", "duel_rooms", String(code).toUpperCase().trim());
 }
 
 window.nourRTDB = {
   async createRoom(code, payload){
     await initAuthAndDb();
-    if(!db || !currentUser) throw new Error("Firestore indisponible");
-    await setDoc(roomDocRef(code), { ...payload, hostUid: currentUser.uid });
+    if(!db || !currentUser) throw new Error("Client hors ligne.");
+    const cleanCode = String(code).toUpperCase().trim();
+    const fullPayload = { ...payload, hostUid: currentUser.uid };
+    await setDoc(roomDocRef(cleanCode), fullPayload);
   },
 
   async joinRoom(code, deviceId, fallbackCount, customName){
     await initAuthAndDb();
-    if(!db || !currentUser) return { ok: false, reason: "Connexion en ligne indisponible." };
+    if(!db || !currentUser) throw new Error("Client hors ligne.");
     const cleanCode = String(code).toUpperCase().trim();
     const snap = await getDoc(roomDocRef(cleanCode));
-    if(!snap.exists()) return { ok: false, reason: "Code secret introuvable." };
+    if(!snap.exists()){
+      return { ok: false, reason: "Code secret introuvable en ligne." };
+    }
     const data = snap.data() || {};
     const maxSlots = data.count || fallbackCount || 5;
     const players = Object.assign({}, data.players || {});
@@ -1825,18 +1834,20 @@ window.nourRTDB = {
 
   async updateRoom(code, patch){
     await initAuthAndDb();
-    if(!db || !currentUser) return;
-    await updateDoc(roomDocRef(code), patch);
+    if(!db || !currentUser) throw new Error("Client hors ligne.");
+    const cleanCode = String(code).toUpperCase().trim();
+    await updateDoc(roomDocRef(cleanCode), patch);
   },
 
   async claimAnswer(code, qIndex, winnerObj, newScores, feedbackObj){
     await initAuthAndDb();
-    if(!db || !currentUser) return;
-    const snap = await getDoc(roomDocRef(code));
+    if(!db || !currentUser) throw new Error("Client hors ligne.");
+    const cleanCode = String(code).toUpperCase().trim();
+    const snap = await getDoc(roomDocRef(cleanCode));
     if(!snap.exists()) return;
     const data = snap.data() || {};
     if(data.qIndex === qIndex && data.answeredBy) return;
-    await updateDoc(roomDocRef(code), {
+    await updateDoc(roomDocRef(cleanCode), {
       answeredBy: winnerObj,
       lastFeedback: feedbackObj,
       scores: newScores,
@@ -1847,13 +1858,20 @@ window.nourRTDB = {
   listenRoom(code, cb){
     let active = true;
     let unsubFn = null;
+    const cleanCode = String(code).toUpperCase().trim();
+
     initAuthAndDb().then(()=>{
-      if(!active || !db) return;
-      unsubFn = onSnapshot(roomDocRef(code), (snap)=>{
+      if(!active || !db || !currentUser) return;
+      unsubFn = onSnapshot(roomDocRef(cleanCode), (snap)=>{
         if(!active || !snap.exists()) return;
         cb(snap.data());
-      }, ()=>{});
+      }, (err)=>{
+        console.error("Erreur temps réel :", err);
+      });
+    }).catch((err)=>{
+      console.error("Erreur de connexion en ligne :", err);
     });
+
     return ()=>{
       active = false;
       if(typeof unsubFn === "function") unsubFn();
