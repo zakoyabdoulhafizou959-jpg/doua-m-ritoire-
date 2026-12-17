@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -282,6 +281,9 @@ input[type=range]{accent-color:var(--p);width:100%}
 .p-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
 .p-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:16px;background:var(--sc);border:1.5px solid var(--ol);font-weight:900}
 .p-row.me{border-color:var(--e);background:var(--pc);color:var(--opc)}
+.live-ans-banner{padding:12px 14px;border-radius:16px;margin:10px 0;font-weight:900;text-align:center;border:1.5px solid var(--ol)}
+.live-ans-banner.ok{background:var(--pc);color:var(--opc);border-color:var(--e)}
+.live-ans-banner.bad{background:#d32f2f22;color:var(--r);border-color:var(--r)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -387,7 +389,7 @@ input[type=range]{accent-color:var(--p);width:100%}
       <h3>Moments propices</h3><ul><li>Le dernier tiers de la nuit.</li><li>Pendant la prosternation (sujood).</li><li>Entre l'adhan et l'iqama.</li><li>Le vendredi, surtout la dernière heure avant le coucher du soleil.</li><li>À la rupture du jeûne et en voyage.</li></ul>
       <h3>À propos</h3><p>Nour Dou'a (نور الدعاء) · Vos invocations au quotidien. Invocations tirées du Coran et de la Sunna. La voix arabe dépend de votre appareil.</p>
     </div>
-    <p class="sub" style="text-align:center">Nour Dou'a v11.1 · Niger 600 Q · 5 Joueurs</p>
+    <p class="sub" style="text-align:center">Nour Dou'a v12.0 · Temps Réel · Voix · Niger 600 Q · 5 Joueurs</p>
   </section>
 </main>
 
@@ -440,7 +442,7 @@ const duas = [
 {id:12,category:"zakat",arabic:"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",translit:"Dhahaba-dh-dhama'u wa-btallati-l-'urûqu, wa thabata-l-ajru in shâ'a-llâh.",french:"La soif est étanchée, les veines sont abreuvées, et la récompense est assurée, si Allah le veut.",virtue:"À prononcer immédiatement au moment de rompre le jeûne (Iftar).",source:"ABOU DAWOUD"},
 {id:13,category:"zakat",arabic:"اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ",translit:"Allâhumma laka sumtu wa 'alâ rizqika aftartu.",french:"Ô Allah, c'est pour Toi que j'ai jeûné, et c'est avec Ta subsistance que je romps mon jeûne.",virtue:"Invocation classique de l'Iftar rapportée par de nombreux compagnons.",source:"ABOU DAWOUD"},
 {id:14,category:"zakat",arabic:"اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِي",translit:"Allâhumma innî as'aluka bi-rahmatika-llatî wasi'at kulla shay'in an taghfira lî.",french:"Ô Allah, je Te demande par Ta miséricorde qui englobe toute chose, de me pardonner.",virtue:"Invocation d'Ibn 'Omar lors de la rupture de son jeûne. Moment d'exaucement promis.",source:"IBN MAJAH"},
-{id:15,category:"zakat",arabic:"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",translit:"Allâhumma innaka 'afuwwun tuhibbu-l-'afwa fa-'fu 'annî.",french:"Ô Allah, Tu es Pardonneur, Tu m'aimes le pardon, alors pardonne-moi.",virtue:"L'invocation reine de la Nuit du Destin (Laylat al-Qadr), enseignée par le Prophète ﷺ à Aïcha.",source:"TIRMIDHI"},
+{id:15,category:"zakat",arabic:"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",translit:"Allâhumma innaka 'afuwwun tuhibbu-l-'afwa fa-'fu 'annî.",french:"Ô Allah, Tu es Pardonneur, Tu aimes le pardon, alors pardonne-moi.",virtue:"L'invocation reine de la Nuit du Destin (Laylat al-Qadr), enseignée par le Prophète ﷺ à Aïcha.",source:"TIRMIDHI"},
 {id:16,category:"zakat",arabic:"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",translit:"Labbayka-llâhumma labbayk, labbayka lâ sharîka laka labbayk. Inna-l-hamda wa-n-ni'mata laka wa-l-mulk, lâ sharîka lak.",french:"Me voici, ô Allah, me voici. Me voici, Tu n'as aucun associé, me voici. Certes la louange, le bienfait et la royauté T'appartiennent, Tu n'as pas d'associé.",virtue:"La Talbiya, le chant du pèlerin durant le Hajj et la Omra.",source:"BOUKHARI"},
 {id:17,category:"pardon",arabic:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",translit:"Allâhumma Anta Rabbî, lâ ilâha illâ Anta, khalaqtanî wa ana 'abduka, wa ana 'alâ 'ahdika wa wa'dika ma-stata'tu. A'ûdhu bika min sharri mâ sana'tu, abû'u laka bi-ni'matika 'alayya, wa abû'u bi-dhanbî faghfir lî, fa-innahû lâ yaghfiru-dh-dhunûba illâ Anta.",french:"Ô Allah, Tu es mon Seigneur, nul ne mérite d'être adoré en dehors de Toi. Tu m'as créé, je suis Ton serviteur et je respecte Ton pacte et Ta promesse autant que je le puis. Je cherche refuge auprès de Toi contre le mal de mes actes. Je reconnais Tes bienfaits envers moi et je confesse mon péché. Pardonne-moi donc, car nul ne pardonne les péchés si ce n'est Toi.",virtue:"Sayyid al-Istighfar (le maître du pardon). Qui la récite avec foi en journée et meurt avant le soir entrera au Paradis.",source:"BOUKHARI"},
 {id:18,category:"pardon",arabic:"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",translit:"Astaghfiru-llâha-l-'Adhîma-lladhî lâ ilâha illâ Huwa-l-Hayyu-l-Qayyûmu wa atûbu ilayh.",french:"Je demande pardon à Allah l'Immense, en dehors de Qui nulle divinité ne mérite d'être adorée, le Vivant, Celui qui subsiste par Lui-même, et je me repens à Lui.",virtue:"Celui qui récite cette formule verra ses péchés pardonnés, même s'il avait fui du champ de bataille (péché majeur).",source:"ABOU DAWOUD"},
@@ -477,7 +479,7 @@ const norm=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652\u067
 const ls={get:(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const J=(k,d)=>{try{return JSON.parse(ls.get(k,""))??d}catch(e){return d}};
 
-/* Fonctions utilitaires aléatoires déclarées en haut pour éviter toute ReferenceError */
+/* Fonctions utilitaires aléatoires déclarées en haut */
 function sh(R,a){a=[...a];for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function mkRng(s){let st=s|0;return ()=>{st|=0;st=st+0x6D2B79F5|0;let t=Math.imul(st^st>>>15,1|st);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const strip=s=>s.replace(/[\u064B-\u0652\u0670]/g,"");
@@ -494,6 +496,26 @@ const DEVICE_ID=ls.get("nour_dev_id")||(()=>{const id="dev_"+Math.random().toStr
 let PLAYER_NAME=(ls.get("nour_player_name","")||"").trim();
 const getMyName=(slot)=>PLAYER_NAME||("Joueur "+(slot||1));
 const escHtml=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* =========================================================================
+   LECTURE À HAUTE VOIX DES QUESTIONS ET RÉPONSES DANS CHAQUE TÉLÉPHONE
+   ========================================================================= */
+function speakText(txt, lang="fr-FR"){
+  if(!synth||!txt)return;
+  const clean=String(txt).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+  if(!clean)return;
+  try{
+    synth.cancel();
+    const u=new SpeechSynthesisUtterance(clean);
+    u.lang=lang;
+    const vs=synth.getVoices()||[];
+    const prefix=lang.slice(0,2).toLowerCase();
+    const v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(prefix));
+    if(v)u.voice=v;
+    u.rate=rate;
+    synth.speak(u);
+  }catch(_){}
+}
 
 document.addEventListener("pointerdown",e=>{const el=e.target.closest(".rip");if(!el)return;const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,w=document.createElement("span");w.className="w";w.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.appendChild(w);setTimeout(()=>w.remove(),500)});
 let st;function snack(m){const s=$("#snack");s.textContent=m;s.classList.add("on");clearTimeout(st);st=setTimeout(()=>s.classList.remove("on"),2600)}
@@ -553,7 +575,7 @@ window.addEventListener("popstate",e=>{
     }
     if(!st.know){
       stopSpeech();
-      leaveDuelRoom();
+      leaveDuelRoom(true);
       $("#know").classList.remove("open");
       return;
     }
@@ -609,7 +631,7 @@ $("#hero").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.change
 addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#detail").classList.contains("open"))return $("#back").click();if($("#know").classList.contains("open"))return $("#kback").click()}if(!$("#detail").classList.contains("open"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
 
 function ui(on){speaking=on;$("#pt").textContent=on?"Arrêter":"Écouter";$("#play").classList.toggle("stop",on)}
-function stopSpeech(){if(synth&&speaking){synth.cancel();ui(false)}}
+function stopSpeech(){if(synth&&speaking){synth.cancel();ui(false)}else if(synth){try{synth.cancel()}catch(_){}}}
 $("#play").onclick=()=>{if(!synth)return snack("Lecture audio non supportée");if(speaking)return stopSpeech();const u=new SpeechSynthesisUtterance(byId(view[vi]).arabic);u.lang="ar-SA";const vs=synth.getVoices(),v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith("ar"));if(v)u.voice=v;else if(vs.length)snack("Aucune voix arabe installée sur cet appareil");u.rate=rate;u.onend=()=>ui(false);u.onerror=()=>{snack("Lecture audio indisponible");ui(false)};ui(true);synth.speak(u)};
 
 let T=Object.assign({c:0,t:33,y:0},J("nour_tasbih",{}));
@@ -845,7 +867,6 @@ function conjHTML(){
    Aucun pourcentage ni statistique.
    ========================================================================= */
 const NIGER_FACTS = [
-  // Géographie, Langues & Culture
   ["Capitale officielle du Niger", "Niamey", "Zinder", "Agadez", "Maradi"],
   ["Langue officielle selon la charte de la refondation", "Le Haoussa", "Le Gourma", "Le Buduma", "Le Tassawaq"],
   ["Université islamique située au sud de Niamey", "Université islamique de Say", "Université de Gao", "Université de Kano", "Université de Bamako"],
@@ -873,7 +894,6 @@ const NIGER_FACTS = [
   ["Ville qui a accueilli la 46e édition du Sabre National Kokowa en décembre 2025", "Tahoua", "Zinder", "Maradi", "Dosso"],
   ["Place inaugurée à Niamey symbole de l'unité et de la souveraineté de l'AES", "Place du Liptako-Gourma", "Place de l'Étoile", "Place de la Concorde", "Place Tahrir"],
 
-  // Sigles & Abréviations
   ["Que signifie le sigle CNSP ?", "Conseil National pour la Sauvegarde de la Patrie", "Conseil National de Sécurité Publique", "Comité Nigérien de Soutien Populaire", "Commission Nationale des Services Publics"],
   ["Que signifie le sigle ANP ?", "Agence Nigérienne de Presse", "Autorité Nationale des Ports", "Association Nigérienne de Pêche", "Agence Nationale des Passeports"],
   ["Que signifie le sigle AES ?", "Alliance des États du Sahel", "Association Économique du Sahel", "Agence de l'Énergie Solaire", "Autorité des Eaux du Sahel"],
@@ -901,7 +921,6 @@ const NIGER_FACTS = [
   ["Que signifie le sigle FMI ?", "Fonds Monétaire International", "Fédération des Mines Industrielles", "Fonds Mondial pour l'Industrie", "Forum des Ministres de l'Intérieur"],
   ["Que signifie le sigle BAD ?", "Banque Africaine de Développement", "Bureau de l'Aide au Développement", "Banque Agricole de Dosso", "Bureau des Affaires Douanières"],
 
-  // Chronologie des événements marquants (2023 - 2025)
   ["Date du renversement du régime de la 7e République et avènement du CNSP", "26 juillet 2023", "15 avril 1974", "3 août 1960", "28 janvier 2024"],
   ["Date de la nomination d'Ali Mahamane Lamine Zeine comme Premier ministre", "7 août 2023", "26 juillet 2023", "16 septembre 2023", "1er novembre 2023"],
   ["Date de la dénonciation des accords de défense avec la France par le CNSP", "3 août 2023", "22 décembre 2023", "28 janvier 2024", "18 mars 2024"],
@@ -946,8 +965,10 @@ const NIGER_600 = Array.from({length: 600}, (_, idx) => {
     id: idx + 1,
     serie: serieNum,
     num: qInSerie,
-    prompt: `Q${qInSerie} (Série ${serieNum}/30) : ${fact[0]} ?`,
+    questionText: fact[0],
+    prompt: `Question · Série ${serieNum}/30 : ${fact[0]} ?`,
     options: opts,
+    correctAnswer: correct,
     okIndex: opts.indexOf(correct)
   };
 });
@@ -1056,11 +1077,16 @@ function gEnd(){const g=GS(),k=GM.l+"-"+GM.s,n=stars(GM.sc);g[k]={b:Math.max(GM.
 
 /* =========================================================================
    MODE DUEL CULTURE GÉNÉRALE NIGER (600 Q / SÉRIES DE 20 / JUSQU'À 5 JOUEURS)
+   - Synchronisation temps réel (bonnes & mauvaises réponses visibles sur tous les téléphones)
+   - Lecture vocale de la question et de la réponse sur chaque téléphone
+   - Si un joueur quitte le jeu, la série s'arrête immédiatement pour tous
+   - Ordre aléatoire des questions par partie (sans numéro fixe mémorisable)
    ========================================================================= */
 const MP={
   view:"menu",
   count:5,
   serie:1,
+  shuffleSeed:0,
   code:"",
   role:null,
   mySlot:1,
@@ -1068,16 +1094,21 @@ const MP={
   scores:[0,0,0,0,0],
   qIndex:0,
   answeredBy:null,
+  lastFeedback:null,
+  stoppedByPlayer:null,
   questions:[],
   unsub:null,
   pendingNextTimer:null,
-  seriesModalOpen:false
+  seriesModalOpen:false,
+  lastSpokenKey:""
 };
 
-function getSerieQuestions(serieNum){
+function getSerieQuestions(serieNum, seed=0){
   const s=Math.min(30,Math.max(1,+serieNum||1));
   const start=(s-1)*20;
-  return NIGER_600.slice(start,start+20);
+  const base=NIGER_600.slice(start,start+20);
+  if(!seed)return base;
+  return sh(mkRng(seed),base);
 }
 
 function genSecretCode(){
@@ -1091,12 +1122,23 @@ function parseSecretCode(raw){
   return (raw||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").trim();
 }
 
-function leaveDuelRoom(){
+function leaveDuelRoom(notifyRemote=false){
   if(MP.pendingNextTimer){clearTimeout(MP.pendingNextTimer);MP.pendingNextTimer=null}
+  const activeCode=MP.code;
+  const leaverName=getMyName(MP.mySlot);
+  const wasPlaying=(MP.view==="play"||MP.view==="host"||MP.view==="wait_join");
   if(typeof MP.unsub==="function"){try{MP.unsub()}catch(_){}}
   MP.unsub=null;
   MP.seriesModalOpen=false;
   $("#seriesDlg").classList.remove("on");
+  if(notifyRemote && activeCode && wasPlaying && window.nourRTDB){
+    window.nourRTDB.updateRoom(activeCode,{
+      status:"aborted",
+      abortedBy:leaverName,
+      answeredBy:null,
+      updatedAt:Date.now()
+    }).catch(()=>{});
+  }
 }
 
 function waitForRTDB(timeoutMs=3500){
@@ -1111,16 +1153,19 @@ function waitForRTDB(timeoutMs=3500){
 }
 
 async function hostCreateRoom(){
-  leaveDuelRoom();
+  leaveDuelRoom(false);
   MP.code=genSecretCode();
   MP.role="host";
   MP.mySlot=1;
   MP.qIndex=0;
   MP.answeredBy=null;
+  MP.lastFeedback=null;
+  MP.stoppedByPlayer=null;
+  MP.shuffleSeed=Math.floor(Math.random()*900000)+100000;
   MP.scores=Array(MP.count).fill(0);
   const hostName=getMyName(1);
   MP.players={p1:{id:DEVICE_ID,name:hostName+" (Hôte)",joinedAt:Date.now()}};
-  MP.questions=getSerieQuestions(MP.serie);
+  MP.questions=getSerieQuestions(MP.serie,MP.shuffleSeed);
   MP.view="host";
   openKnow("multi",1,true);
 
@@ -1131,10 +1176,13 @@ async function hostCreateRoom(){
       code:MP.code,
       count:MP.count,
       serie:MP.serie,
+      shuffleSeed:MP.shuffleSeed,
       status:"waiting",
       qIndex:0,
       scores:MP.scores,
       answeredBy:null,
+      lastFeedback:null,
+      abortedBy:null,
       players:MP.players,
       updatedAt:Date.now()
     });
@@ -1148,7 +1196,7 @@ async function hostCreateRoom(){
 async function joinRoomWithCode(rawCode){
   const valid=parseSecretCode(rawCode);
   if(valid.length<4){snack("Entrez un code secret valide.");return}
-  leaveDuelRoom();
+  leaveDuelRoom(false);
   MP.code=valid;
   MP.role="join";
   MP.view="wait_join";
@@ -1171,7 +1219,8 @@ async function joinRoomWithCode(rawCode){
     }
     MP.mySlot=res.slot;
     if(res.count)MP.count=res.count;
-    if(res.serie){MP.serie=res.serie;MP.questions=getSerieQuestions(MP.serie)}
+    if(res.shuffleSeed)MP.shuffleSeed=res.shuffleSeed;
+    if(res.serie){MP.serie=res.serie;MP.questions=getSerieQuestions(MP.serie,MP.shuffleSeed)}
     MP.unsub=rtdb.listenRoom(MP.code,onRemoteRoomUpdate);
     snack("Connecté en tant que "+getMyName(MP.mySlot));
     openKnow("multi",1,true);
@@ -1191,24 +1240,54 @@ function openSeriesConfirmationDialog(){
   $("#seriesDlg").classList.add("on");
 }
 
+function announceQuestionAndFeedbackIfNeeded(room){
+  if(room.status!=="playing")return;
+  const q=MP.questions[MP.qIndex];
+  if(!q)return;
+  const fb=room.lastFeedback||null;
+  const qKey=`${MP.code}:${MP.serie}:${MP.shuffleSeed}:${MP.qIndex}:${fb?fb.at+"_"+fb.type:"q"}`;
+  if(MP.lastSpokenKey===qKey)return;
+  MP.lastSpokenKey=qKey;
+
+  if(fb && fb.at){
+    const msg=fb.type==="good"
+      ? `${fb.playerName}, bonne réponse : ${fb.answerText}.`
+      : `${fb.playerName}, mauvaise réponse : ${fb.answerText}. La bonne réponse est : ${q.correctAnswer}.`;
+    speakText(msg,"fr-FR");
+  }else{
+    speakText(`${q.questionText}. Choix : ${q.options.join(", ")}.`,"fr-FR");
+  }
+}
+
 function onRemoteRoomUpdate(room){
   if(!room||typeof room!=="object")return;
   if(room.count)MP.count=room.count;
+  if(room.shuffleSeed)MP.shuffleSeed=room.shuffleSeed;
   if(room.serie && room.serie!==MP.serie){
     MP.serie=room.serie;
-    MP.questions=getSerieQuestions(MP.serie);
+    MP.questions=getSerieQuestions(MP.serie,MP.shuffleSeed);
     MP.seriesModalOpen=false;
     $("#seriesDlg").classList.remove("on");
   }
-  if(!MP.questions.length)MP.questions=getSerieQuestions(MP.serie);
+  if(!MP.questions.length)MP.questions=getSerieQuestions(MP.serie,MP.shuffleSeed);
   MP.players=room.players||{};
   MP.scores=Array.isArray(room.scores)?room.scores:Array(MP.count).fill(0);
   const prevQ=MP.qIndex;
   const prevAns=MP.answeredBy;
   MP.qIndex=typeof room.qIndex==="number"?room.qIndex:0;
   MP.answeredBy=room.answeredBy||null;
+  MP.lastFeedback=room.lastFeedback||null;
 
-  if(room.status==="playing" && MP.view!=="play"){
+  if(room.status==="aborted"){
+    if(MP.pendingNextTimer){clearTimeout(MP.pendingNextTimer);MP.pendingNextTimer=null}
+    const who=room.abortedBy||"Un joueur";
+    MP.stoppedByPlayer=who;
+    MP.view="stopped";
+    MP.seriesModalOpen=false;
+    $("#seriesDlg").classList.remove("on");
+    speakText(`La série est arrêtée car ${who} a quitté le jeu.`,"fr-FR");
+    snack(`Série arrêtée : ${who} a quitté le jeu.`);
+  }else if(room.status==="playing" && MP.view!=="play"){
     MP.view="play";
   }else if(room.status==="finished" && MP.view!=="end"){
     MP.view="end";
@@ -1225,12 +1304,13 @@ function onRemoteRoomUpdate(room){
       }else{
         await rtdb.updateRoom(MP.code,{qIndex:nextIdx,answeredBy:null,updatedAt:Date.now()});
       }
-    },450);
+    },1800);
   }
 
   if($("#know").classList.contains("open") && $("#kt").textContent===KN.multi.t){
     openKnow("multi",1,true);
   }
+  announceQuestionAndFeedbackIfNeeded(room);
   if(room.status==="finished" && MP.view==="end"){
     openSeriesConfirmationDialog();
   }
@@ -1239,9 +1319,13 @@ function onRemoteRoomUpdate(room){
 async function startHostDuel(targetSerie){
   const s=targetSerie||MP.serie||1;
   MP.serie=s;
-  MP.questions=getSerieQuestions(s);
+  MP.shuffleSeed=Math.floor(Math.random()*900000)+100000;
+  MP.questions=getSerieQuestions(s,MP.shuffleSeed);
   MP.qIndex=0;
   MP.answeredBy=null;
+  MP.lastFeedback=null;
+  MP.stoppedByPlayer=null;
+  MP.lastSpokenKey="";
   MP.view="play";
   MP.seriesModalOpen=false;
   $("#seriesDlg").classList.remove("on");
@@ -1250,9 +1334,12 @@ async function startHostDuel(targetSerie){
   const sc=Array(MP.count).fill(0);
   await rtdb.updateRoom(MP.code,{
     serie:s,
+    shuffleSeed:MP.shuffleSeed,
     status:"playing",
     qIndex:0,
     answeredBy:null,
+    lastFeedback:null,
+    abortedBy:null,
     scores:sc,
     updatedAt:Date.now()
   });
@@ -1266,22 +1353,25 @@ async function confirmContinueNextSerie(){
     await startHostDuel(nextS);
   }else{
     MP.serie=nextS;
-    MP.questions=getSerieQuestions(nextS);
+    MP.shuffleSeed=Math.floor(Math.random()*900000)+100000;
+    MP.questions=getSerieQuestions(nextS,MP.shuffleSeed);
     MP.qIndex=0;
     MP.answeredBy=null;
+    MP.lastFeedback=null;
+    MP.lastSpokenKey="";
     MP.view="play";
     openKnow("multi",1,true);
-    snack(`Série ${nextS}/30 prête · En attente de l'hôte ou de la prochaine question`);
+    snack(`Série ${nextS}/30 prête · Ordre aléatoire`);
   }
 }
 
 function confirmQuitSerie(){
   $("#seriesDlg").classList.remove("on");
   MP.seriesModalOpen=false;
-  leaveDuelRoom();
+  leaveDuelRoom(true);
   MP.view="menu";
   openKnow("multi",1,true);
-  snack("Vous avez quitté la série.");
+  snack("Vous avez quitté la partie : série arrêtée.");
 }
 
 $("#seriesContinueBtn").onclick=confirmContinueNextSerie;
@@ -1291,38 +1381,62 @@ async function submitDuelChoice(optIdx){
   if(MP.view!=="play"||MP.answeredBy)return;
   const q=MP.questions[MP.qIndex];
   if(!q)return;
+  const pObj=MP.players["p"+MP.mySlot];
+  const actorName=(pObj&&pObj.name)||getMyName(MP.mySlot);
+  const chosenText=q.options[optIdx]||"";
+  const rtdb=await waitForRTDB();
+  if(!rtdb)return snack("Connexion Internet indisponible.");
+
   if(optIdx!==q.okIndex){
     sKO();vib([80,40,80]);flash();
-    snack("Mauvaise réponse, réessayez vite !");
+    const badFb={
+      type:"bad",
+      playerName:actorName,
+      answerText:chosenText,
+      at:Date.now()
+    };
+    MP.lastFeedback=badFb;
+    await rtdb.updateRoom(MP.code,{lastFeedback:badFb,updatedAt:Date.now()});
+    openKnow("multi",1,true);
+    speakText(`${actorName}, mauvaise réponse : ${chosenText}. La bonne réponse est : ${q.correctAnswer}.`,"fr-FR");
     return;
   }
+
   sOK();vib(35);
   const newScores=[...MP.scores];
   while(newScores.length<MP.count)newScores.push(0);
   const idx=Math.max(0,MP.mySlot-1);
   newScores[idx]=(newScores[idx]||0)+1;
-  const pObj=MP.players["p"+MP.mySlot];
-  const winnerName=(pObj&&pObj.name)||getMyName(MP.mySlot);
-  const winnerObj={slot:MP.mySlot,id:DEVICE_ID,name:winnerName,at:Date.now()};
+  const winnerObj={slot:MP.mySlot,id:DEVICE_ID,name:actorName,at:Date.now()};
+  const goodFb={
+    type:"good",
+    playerName:actorName,
+    answerText:chosenText,
+    at:Date.now()
+  };
   MP.answeredBy=winnerObj;
+  MP.lastFeedback=goodFb;
   MP.scores=newScores;
+  openKnow("multi",1,true);
+  speakText(`${actorName}, bonne réponse : ${chosenText}.`,"fr-FR");
 
-  const rtdb=await waitForRTDB();
-  if(!rtdb)return snack("Connexion Internet indisponible.");
-  await rtdb.claimAnswer(MP.code,MP.qIndex,winnerObj,newScores);
+  await rtdb.claimAnswer(MP.code,MP.qIndex,winnerObj,newScores,goodFb);
 
-  const nextIdx=MP.qIndex+1;
-  if(nextIdx>=20){
-    MP.view="end";
-    await rtdb.updateRoom(MP.code,{status:"finished",qIndex:20,answeredBy:null,scores:newScores,updatedAt:Date.now()});
-    openKnow("multi",1,true);
-    openSeriesConfirmationDialog();
-  }else{
-    MP.qIndex=nextIdx;
-    MP.answeredBy=null;
-    await rtdb.updateRoom(MP.code,{qIndex:nextIdx,answeredBy:null,scores:newScores,updatedAt:Date.now()});
-    openKnow("multi",1,true);
-  }
+  setTimeout(async ()=>{
+    const nextIdx=MP.qIndex+1;
+    if(nextIdx>=20){
+      MP.view="end";
+      await rtdb.updateRoom(MP.code,{status:"finished",qIndex:20,answeredBy:null,scores:newScores,updatedAt:Date.now()});
+      openKnow("multi",1,true);
+      openSeriesConfirmationDialog();
+    }else{
+      MP.qIndex=nextIdx;
+      MP.answeredBy=null;
+      MP.lastFeedback=null;
+      await rtdb.updateRoom(MP.code,{qIndex:nextIdx,answeredBy:null,lastFeedback:null,scores:newScores,updatedAt:Date.now()});
+      openKnow("multi",1,true);
+    }
+  },1400);
 }
 
 function playersHTML(){
@@ -1339,6 +1453,15 @@ function playersHTML(){
 }
 
 function multiHTML(){
+  if(MP.view==="stopped"){
+    return `<div class="mp-box" style="text-align:center">
+      <div style="font-size:52px">🛑</div>
+      <h3 class="lb" style="justify-content:center;color:var(--r);font-size:21px;margin:8px 0">Série arrêtée !</h3>
+      <p class="sub">${escHtml(MP.stoppedByPlayer||"Un joueur")} a quitté le jeu. La série est interrompue pour tous les participants.</p>
+      <div class="acts2"><button class="pr rip" id="mp-back-menu">Retour au menu Duel</button></div>
+    </div>`;
+  }
+
   if(MP.view==="host"){
     return `<div class="mp-box">
       <div class="row"><b style="color:var(--p)">Salon créé (${MP.count} joueurs · Série ${MP.serie}/30)</b><span class="tag c-pardon">En ligne</span></div>
@@ -1373,13 +1496,18 @@ function multiHTML(){
 
   if(MP.view==="play"){
     const q=MP.questions[MP.qIndex]||MP.questions[0];
+    const fb=MP.lastFeedback;
+    const bannerHtml=fb && fb.at
+      ? `<div class="live-ans-banner ${fb.type==="good"?"ok":"bad"}">${fb.type==="good"?("✓ "+escHtml(fb.playerName)+" : bonne réponse (« "+escHtml(fb.answerText)+" »)"):("✗ "+escHtml(fb.playerName)+" : mauvaise réponse (« "+escHtml(fb.answerText)+" ») · Réponse : "+escHtml(q.correctAnswer))}</div>`
+      : "";
     return `<div class="mp-box">
-      <div class="row"><small>Série ${MP.serie}/30 · Question ${MP.qIndex+1} / 20</small><small>${escHtml(getMyName(MP.mySlot))}</small></div>
+      <div class="row"><small>Série ${MP.serie}/30 · Ordre aléatoire · ${MP.qIndex+1} / 20</small><button class="chip rip" id="mp-speak-q" aria-label="Lire à haute voix"><span class="ms" style="font-size:18px">volume_up</span>Lire</button></div>
       <div class="bar2" style="margin:8px 0 12px"><i style="width:${((MP.qIndex+1)/20)*100}%"></i></div>
       <b class="gq big" style="display:block;margin:8px 0 12px">${q.prompt}</b>
-      <p class="sub" style="text-align:center;margin-bottom:10px">Dès qu'un joueur répond juste, le jeu passe à la question suivante !</p>
+      ${bannerHtml}
       <div class="op">${q.options.map((opt,j)=>`<button class="opt rip" data-mp-o="${j}">${opt}</button>`).join("")}</div>
       ${playersHTML()}
+      <div class="acts2"><button class="rip" id="mp-quit-btn">Quitter la série</button></div>
     </div>`;
   }
 
@@ -1487,338 +1615,251 @@ $("#kb").addEventListener("pointerdown",e=>{
 
 addEventListener("pointermove",e=>{
   if(alphaDrag){
-    if(Math.hypot(e.clientX-alphaDrag.x,e.clientY-alphaDrag.y)>6)alphaDrag.m=true;
-    alphaDrag.c.style.left=e.clientX-alphaDrag.ox+"px";alphaDrag.c.style.top=e.clientY-alphaDrag.oy+"px";
+    alphaDrag.x=e.clientX;alphaDrag.y=e.clientY;alphaDrag.m=true;
+    alphaDrag.c.style.left=(e.clientX-alphaDrag.ox)+"px";alphaDrag.c.style.top=(e.clientY-alphaDrag.oy)+"px";
     return;
   }
-  if(!dg)return;if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)>6)dg.m=true;dg.c.style.left=e.clientX-dg.ox+"px";dg.c.style.top=e.clientY-dg.oy+"px"});
+  if(!dg)return;dg.x=e.clientX;dg.y=e.clientY;dg.m=true;dg.c.style.left=(e.clientX-dg.ox)+"px";dg.c.style.top=(e.clientY-dg.oy)+"px"});
 
-addEventListener("pointerup",e=>{
+addEventListener("pointerup",()=>{
   if(alphaDrag){
     const d=alphaDrag;alphaDrag=null;d.c.remove();
-    if(alphaDone)return;
-    const at=alphaSlots.indexOf(d.id);
-    if(!d.m){
-      sTap();
-      if(at>=0)alphaSlots[at]=null;
-      else{const f=alphaSlots.indexOf(null);if(f>=0)alphaSlots[f]=d.id}
-    }else{
-      const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest(".sl");
-      if(sl){const si=+sl.dataset.asi,pv=alphaSlots[si];if(at>=0)alphaSlots[at]=pv;alphaSlots[si]=d.id;sTap()}
-      else if(at>=0)alphaSlots[at]=null;
+    if(d.m && !alphaDone){
+      const el=document.elementFromPoint(d.x,d.y),sl=el&&el.closest("#ad-slots .sl");
+      if(sl){
+        const i=+sl.dataset.asi;
+        alphaSlots=alphaSlots.map(x=>x===d.id?null:x);
+        alphaSlots[i]=d.id;
+        sTap();
+        checkAlphaDrop();
+      }else{
+        alphaSlots=alphaSlots.map(x=>x===d.id?null:x);
+        openKnow("alphabet",1,true);
+      }
     }
-    openKnow("alphabet",1,true);
-    checkAlphaDrop();
     return;
   }
-  if(!dg)return;const d=dg;dg=null;d.c.remove();const E=GM&&GM.L&&GM.L[GM.i];if(!E)return;const at=E.sl.indexOf(d.id);
- if(!d.m){sTap();if(at>=0)E.sl[at]=null;else{const f=E.sl.indexOf(null);if(f>=0)E.sl[f]=d.id}}
- else{const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest(".sl");if(sl){const si=+sl.dataset.i,pv=E.sl[si];if(at>=0)E.sl[at]=pv;E.sl[si]=d.id;sTap()}else if(at>=0)E.sl[at]=null}
- aCheck()});
+  if(!dg)return;const d=dg;dg=null;d.c.remove();if(!d.m||!GM||!GM.L)return;const E=GM.L[GM.i];if(!E||E.k!=="a"||E.done)return;const el=document.elementFromPoint(d.x,d.y),sl=el&&el.closest(".gs .sl");if(sl){const i=+sl.dataset.i;E.sl=E.sl.map(x=>x===d.id?null:x);E.sl[i]=d.id;sTap();aCheck()}else{const u=new Set(E.sl);if(u.has(d.id)){E.sl=E.sl.map(x=>x===d.id?null:x);sTap();gRender()}}});
 
-addEventListener("pointercancel",()=>{
-  if(alphaDrag){alphaDrag.c.remove();alphaDrag=null}
-  if(dg){dg.c.remove();dg=null;if(GM&&GM.L)gRender()}
-});
+$("#kb").addEventListener("click",e=>{
+  if(e.target.closest("#ad-next")){initAlphaDrop(alphaDragIdx+1);openKnow("alphabet",1,true);return}
+  const adSlotTl=e.target.closest("#ad-slots .ad-tl");
+  if(adSlotTl && !alphaDone){const aid=+adSlotTl.dataset.aid;alphaSlots=alphaSlots.map(x=>x===aid?null:x);sTap();openKnow("alphabet",1,true);return}
+  const adPoolTl=e.target.closest("#ad-pool .ad-tl");
+  if(adPoolTl && !alphaDone){const aid=+adPoolTl.dataset.aid,f=alphaSlots.indexOf(null);if(f>=0){alphaSlots[f]=aid;sTap();checkAlphaDrop()}return}
+
+  const mc=e.target.closest("[data-mp-cnt]");if(mc){MP.count=+mc.dataset.mpCnt;openKnow("multi",1,true);return}
+  const ms=e.target.closest("[data-mp-serie]");if(ms){MP.serie=+ms.dataset.mpSerie;openKnow("multi",1,true);return}
+  if(e.target.closest("#mp-host-btn")){
+    const ni=$("#mp-name-input");
+    if(ni){PLAYER_NAME=ni.value.trim();ls.set("nour_player_name",PLAYER_NAME)}
+    hostCreateRoom();return;
+  }
+  if(e.target.closest("#mp-open-join-btn")){
+    const ni=$("#mp-name-input");
+    if(ni){PLAYER_NAME=ni.value.trim();ls.set("nour_player_name",PLAYER_NAME)}
+    MP.view="join";openKnow("multi",1,true);return;
+  }
+  if(e.target.closest("#mp-back-menu")){MP.view="menu";openKnow("multi",1,true);return}
+  if(e.target.closest("#mp-copy-code")){copy(MP.code);return}
+  if(e.target.closest("#mp-join-submit")){
+    const ni=$("#mp-name-input");
+    if(ni){PLAYER_NAME=ni.value.trim();ls.set("nour_player_name",PLAYER_NAME)}
+    const inp=$("#mp-join-input");
+    joinRoomWithCode(inp?inp.value:"");return;
+  }
+  if(e.target.closest("#mp-start-btn")){startHostDuel(MP.serie);return}
+  if(e.target.closest("#mp-open-series-dlg")){openSeriesConfirmationDialog();return}
+  if(e.target.closest("#mp-speak-q")){
+    const q=MP.questions[MP.qIndex];
+    if(q)speakText(`${q.questionText}. Choix : ${q.options.join(", ")}.`,"fr-FR");
+    return;
+  }
+  if(e.target.closest("#mp-quit-btn")){
+    leaveDuelRoom(true);
+    MP.view="menu";
+    openKnow("multi",1,true);
+    snack("Vous avez quitté : la série s'est arrêtée.");
+    return;
+  }
+  const mpOpt=e.target.closest("[data-mp-o]");if(mpOpt){submitDuelChoice(+mpOpt.dataset.mpO);return}
+
+  const sp=e.target.closest("[data-say]");if(sp)return say(sp.dataset.say);
+  const w=e.target.closest(".wc,[data-s]");if(w&&w.dataset.s)return say(w.dataset.s);
+  const glb=e.target.closest("[data-gl]");if(glb){gl=+glb.dataset.gl;openKnow("exo",1,true);return}
+  const sb=e.target.closest("[data-ser]");if(sb){startSeries(gl,+sb.dataset.ser);return}
+  if(e.target.closest("#gh"))return gHint();if(e.target.closest("#gn"))return gNext();
+  if(e.target.closest("#gr"))return startSeries(GM.l,GM.s);
+  if(e.target.closest("#gx"))return startSeries(GM.l,GM.s+1);
+  if(e.target.closest("#gb")){GM=null;openKnow("exo",1,true);return}
+  if(!GM||!GM.L)return;const E=GM.L[GM.i];if(!E||E.k!=="a"||E.done)return;
+  const ob=e.target.closest("[data-o]");if(ob)return gAnswer(+ob.dataset.o);
+  const st=e.target.closest(".gs .sl");if(st){const i=+st.dataset.i;if(E.sl[i]!==null){E.sl[i]=null;sTap();gRender()}return}
+  const tl=e.target.closest(".gp .tl");if(tl){const f=E.sl.indexOf(null);if(f>=0){E.sl[f]=+tl.dataset.id;sTap();aCheck()}}});
 
 $("#kb").addEventListener("input",e=>{
-  if(e.target.id==="vq-in"){
-    vq=e.target.value;const pos=e.target.selectionStart;openKnow("vocab",1,true);
-    const inp=$("#vq-in");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
-  }else if(e.target.id==="vb-in"){
-    vbq=e.target.value;const pos=e.target.selectionStart;openKnow("conj",1,true);
-    const inp=$("#vb-in");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
-  }else if(e.target.id==="mp-name-input"){
-    PLAYER_NAME=e.target.value.trim().slice(0,20);
-    ls.set("nour_player_name",PLAYER_NAME);
-  }
+  if(e.target.id==="vq-in"){vq=e.target.value;openKnow("vocab",1,true)}
+  else if(e.target.id==="vb-in"){vbq=e.target.value;openKnow("conj",1,true)}
+  else if(e.target.id==="mp-name-input"){PLAYER_NAME=e.target.value.trim();ls.set("nour_player_name",PLAYER_NAME)}
 });
 
-$("#kb").onclick=e=>{
-  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.go)return openKnow(d.go);
-  if(d.vc){vc=d.vc;return openKnow("vocab",1,true)}
-  if(d.vb!==undefined){vb=+d.vb;return openKnow("conj",1,true)}
-  if(d.gl!==undefined){gl=+d.gl;return openKnow("exo",1,true)}
-  if(d.ser!==undefined)return startSeries(gl,+d.ser);
-  if(d.o!==undefined)return gAnswer(+d.o);
-  if(d.mpCnt!==undefined){MP.count=+d.mpCnt;MP.scores=Array(MP.count).fill(0);return openKnow("multi",1,true)}
-  if(d.mpSerie!==undefined){MP.serie=+d.mpSerie;MP.questions=getSerieQuestions(MP.serie);return openKnow("multi",1,true)}
-  if(d.mpO!==undefined)return submitDuelChoice(+d.mpO);
-  if(d.say)return say(d.say);
-
-  switch(b.id){
-    case"ad-next":initAlphaDrop(alphaDragIdx+1);return openKnow("alphabet",1,true);
-    case"gn":return gNext();
-    case"gh":return gHint();
-    case"gr":return startSeries(GM.l,GM.s);
-    case"gx":return startSeries(GM.l,GM.s+1);
-    case"gb":
-      if(history.state&&history.state.inGame)history.back();
-      else{GM=null;openKnow("exo",1,true)}
-      return;
-    case"mp-host-btn":return hostCreateRoom();
-    case"mp-open-join-btn":MP.view="join";return openKnow("multi",1,true);
-    case"mp-back-menu":leaveDuelRoom();MP.view="menu";return openKnow("multi",1,true);
-    case"mp-quit-btn":return confirmQuitSerie();
-    case"mp-copy-code":return copy(MP.code);
-    case"mp-open-series-dlg":return openSeriesConfirmationDialog();
-    case"mp-join-submit":{
-      const inp=$("#mp-join-input");
-      return joinRoomWithCode(inp?inp.value:"");
-    }
-    case"mp-start-btn":return startHostDuel(MP.serie);
-  }
-  if(d.s)say(d.s);
-};
+$("#kb").addEventListener("click",e=>{
+  const vcBtn=e.target.closest("[data-vc]");if(vcBtn){vc=vcBtn.dataset.vc;vq="";openKnow("vocab",1,true);return}
+  const vbBtn=e.target.closest("[data-vb]");if(vbBtn){vb=+vbBtn.dataset.vb;openKnow("conj",1,true)}
+});
 
 $("#kback").onclick=()=>{
-  if(GM){
-    if(history.state&&history.state.inGame)history.back();
-    else{GM=null;openKnow("exo",1,true)}
+  if(GM && history.state && history.state.inGame){
+    history.back();
     return;
   }
-  leaveDuelRoom();
-  if(history.state&&history.state.know)history.back();
-  else{$("#know").classList.remove("open")}
+  stopSpeech();
+  leaveDuelRoom(true);
+  $("#know").classList.remove("open");
+  if(history.state && history.state.know){
+    history.back();
+  }
 };
 
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-
-(function(){const h=new Date().getHours();$("#greet").textContent=h<5||h>=18?"Bonsoir · As-salâmu ʿalaykum":"Bonjour · As-salâmu ʿalaykum"})();
-theme();setFont(fs);setRate(rate);prefs();tz();refresh();
-const m=location.hash.match(/^#dua(\d+)/);if(m&&byId(+m[1])){view=ALL();vi=view.indexOf(+m[1]);openDetail(false)}
-setTimeout(()=>{const s=$("#splash");if(s){s.style.opacity=0;setTimeout(()=>s.remove(),600)}},600);
+function init(){theme();setFont(fs);setRate(rate);prefs();tz();if(!days.includes(today())){days.push(today());ls.set("nour_days",JSON.stringify(days))}
+  $("#greet").textContent=new Date().getHours()<18?"As-salamou 'alaykoum · Bonjour":"As-salamou 'alaykoum · Bonsoir";
+  refresh();const h=location.hash;if(h.startsWith("#dua")){const id=+h.slice(4);if(byId(id)){view=ALL();vi=Math.max(0,view.indexOf(id));openDetail(false)}}
+  const sp=$("#splash");setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),500)},900)}
+init();
 </script>
 
+<!-- Synchronisation temps réel multijoueur (1 à 5 joueurs) via Firestore -->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAnalytics, isSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
-import {
-  getDatabase,
-  ref,
-  set,
-  update,
-  onValue,
-  runTransaction
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBlaKH2mtupyefa7BfeTsnyxKi7cRWBY6E",
-  databaseURL: "https://madarassa-niger-default-rtdb.firebaseio.com",
-  authDomain: "madarassa-niger.firebaseapp.com",
-  projectId: "madarassa-niger",
-  storageBucket: "madarassa-niger.firebasestorage.app",
-  messagingSenderId: "430066047205",
-  appId: "1:430066047205:web:f44ff7ebc849c050e45c0c",
-  measurementId: "G-1G7EEJD7B7"
+const DEFAULT_FB_CONFIG = {
+  apiKey: "demo-key",
+  authDomain: "nour-doua-live.firebaseapp.com",
+  projectId: "nour-doua-live",
+  storageBucket: "nour-doua-live.appspot.com",
+  messagingSenderId: "000000000000",
+  appId: "1:000000000000:web:000000000000"
 };
 
-const DB_REST_BASE = firebaseConfig.databaseURL.replace(/\/+$/, "") + "/duel_rooms";
+let db = null;
+let currentUser = null;
+const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "nour-doua-app";
 
-async function restGet(code) {
-  const res = await fetch(`${DB_REST_BASE}/${encodeURIComponent(code)}.json`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
-}
-
-async function restPut(code, payload) {
-  const res = await fetch(`${DB_REST_BASE}/${encodeURIComponent(code)}.json`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
-}
-
-async function restPatch(code, patch) {
-  const res = await fetch(`${DB_REST_BASE}/${encodeURIComponent(code)}.json`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(patch)
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
-}
-
-function startRestPoll(code, cb) {
-  let stopped = false;
-  let lastJson = "";
-  const tick = async () => {
-    if (stopped) return;
-    try {
-      const val = await restGet(code);
-      if (val && typeof val === "object") {
-        const snapJson = JSON.stringify(val);
-        if (snapJson !== lastJson) {
-          lastJson = snapJson;
-          cb(val);
-        }
-      }
-    } catch (_) {}
-    if (!stopped) setTimeout(tick, 600);
-  };
-  tick();
-  return () => { stopped = true; };
-}
-
-(function initOnlineDuelTransport() {
-  let sdkDb = null;
-  try {
-    const app = initializeApp(firebaseConfig);
-    sdkDb = getDatabase(app, firebaseConfig.databaseURL);
-    isSupported().then((ok) => {
-      if (!ok) return;
-      const analytics = getAnalytics(app);
-      window.nourTrack = (name, params) => logEvent(analytics, name, params);
-    }).catch(() => {});
-  } catch (e) {
-    console.warn("Firebase SDK init :", e);
+function resolveConfig(){
+  if(typeof __firebase_config !== "undefined" && __firebase_config){
+    try{
+      const parsed = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+      if(parsed && parsed.projectId) return parsed;
+    }catch(_){}
   }
+  return DEFAULT_FB_CONFIG;
+}
 
-  const roomRef = (code) => sdkDb ? ref(sdkDb, "duel_rooms/" + code) : null;
-
-  window.nourRTDB = {
-    async createRoom(code, payload) {
-      if (sdkDb) {
-        try {
-          await set(roomRef(code), payload);
-          return;
-        } catch (_) {}
-      }
-      await restPut(code, payload);
-    },
-
-    async joinRoom(code, deviceId, defaultCount, playerName) {
-      const cleanName = (playerName || "").trim().slice(0, 20);
-      if (sdkDb) {
-        try {
-          const r = roomRef(code);
-          let outcome = { ok: false, reason: "Code secret introuvable." };
-          await runTransaction(r, (cur) => {
-            if (!cur) {
-              outcome = { ok: false, reason: "Salon introuvable. Vérifiez le code secret." };
-              return cur;
-            }
-            const maxP = cur.count || defaultCount || 5;
-            const players = Object.assign({}, cur.players || {});
-            const existingKey = Object.keys(players).find((k) => players[k] && players[k].id === deviceId);
-            if (existingKey) {
-              const slotNum = parseInt(existingKey.replace("p", ""), 10) || 1;
-              if (cleanName) players[existingKey].name = cleanName + (slotNum === 1 ? " (Hôte)" : "");
-              outcome = { ok: true, slot: slotNum, count: maxP, serie: cur.serie || 1 };
-              return Object.assign({}, cur, { players, updatedAt: Date.now() });
-            }
-            let freeSlot = 0;
-            for (let s = 2; s <= maxP; s++) {
-              if (!players["p" + s]) {
-                freeSlot = s;
-                break;
-              }
-            }
-            if (!freeSlot) {
-              outcome = { ok: false, reason: "Ce salon est déjà complet." };
-              return cur;
-            }
-            players["p" + freeSlot] = {
-              id: deviceId,
-              name: cleanName || ("Joueur " + freeSlot),
-              joinedAt: Date.now()
-            };
-            const scores = Array.isArray(cur.scores) ? [...cur.scores] : Array(maxP).fill(0);
-            while (scores.length < maxP) scores.push(0);
-            outcome = { ok: true, slot: freeSlot, count: maxP, serie: cur.serie || 1 };
-            return Object.assign({}, cur, {
-              players,
-              scores,
-              updatedAt: Date.now()
-            });
-          });
-          if (outcome.ok || outcome.reason !== "Code secret introuvable.") {
-            return outcome;
-          }
-        } catch (_) {}
-      }
-
-      const cur = await restGet(code);
-      if (!cur) return { ok: false, reason: "Salon introuvable. Vérifiez le code secret." };
-      const maxP = cur.count || defaultCount || 5;
-      const players = Object.assign({}, cur.players || {});
-      const existingKey = Object.keys(players).find((k) => players[k] && players[k].id === deviceId);
-      if (existingKey) {
-        const slotNum = parseInt(existingKey.replace("p", ""), 10) || 1;
-        if (cleanName) {
-          players[existingKey].name = cleanName + (slotNum === 1 ? " (Hôte)" : "");
-          await restPatch(code, { players, updatedAt: Date.now() });
-        }
-        return { ok: true, slot: slotNum, count: maxP, serie: cur.serie || 1 };
-      }
-      let freeSlot = 0;
-      for (let s = 2; s <= maxP; s++) {
-        if (!players["p" + s]) {
-          freeSlot = s;
-          break;
-        }
-      }
-      if (!freeSlot) return { ok: false, reason: "Ce salon est déjà complet." };
-      players["p" + freeSlot] = { id: deviceId, name: cleanName || ("Joueur " + freeSlot), joinedAt: Date.now() };
-      const scores = Array.isArray(cur.scores) ? [...cur.scores] : Array(maxP).fill(0);
-      while (scores.length < maxP) scores.push(0);
-      await restPatch(code, { players, scores, updatedAt: Date.now() });
-      return { ok: true, slot: freeSlot, count: maxP, serie: cur.serie || 1 };
-    },
-
-    async updateRoom(code, patch) {
-      if (sdkDb) {
-        try {
-          await update(roomRef(code), patch);
-          return;
-        } catch (_) {}
-      }
-      await restPatch(code, patch);
-    },
-
-    async claimAnswer(code, qIndex, winnerObj, newScores) {
-      if (sdkDb) {
-        try {
-          const r = roomRef(code);
-          let claimed = false;
-          await runTransaction(r, (cur) => {
-            if (!cur || cur.qIndex !== qIndex || cur.answeredBy) return cur;
-            claimed = true;
-            return Object.assign({}, cur, {
-              answeredBy: winnerObj,
-              scores: newScores,
-              updatedAt: Date.now()
-            });
-          });
-          if (claimed) return;
-        } catch (_) {}
-      }
-      const cur = await restGet(code);
-      if (cur && cur.qIndex === qIndex && !cur.answeredBy) {
-        await restPatch(code, { answeredBy: winnerObj, scores: newScores, updatedAt: Date.now() });
-      }
-    },
-
-    listenRoom(code, cb) {
-      const stopRest = startRestPoll(code, cb);
-      let unsubSdk = null;
-      if (sdkDb) {
-        try {
-          unsubSdk = onValue(roomRef(code), (snap) => {
-            if (snap.exists()) cb(snap.val());
-          });
-        } catch (_) {}
-      }
-      return () => {
-        stopRest();
-        if (typeof unsubSdk === "function") unsubSdk();
-      };
+async function initAuthAndDb(){
+  try{
+    const cfg = resolveConfig();
+    const app = initializeApp(cfg);
+    const auth = getAuth(app);
+    db = getFirestore(app);
+    if(typeof __initial_auth_token !== "undefined" && __initial_auth_token){
+      await signInWithCustomToken(auth, __initial_auth_token);
+    }else{
+      await signInAnonymously(auth);
     }
-  };
-})();
+    currentUser = auth.currentUser || { uid: "anon_" + Math.random().toString(36).slice(2, 9) };
+  }catch(_){
+    currentUser = { uid: "local_" + Math.random().toString(36).slice(2, 9) };
+  }
+}
+
+function roomDocRef(code){
+  return doc(db, "artifacts", appId, "public", "data", "duel_rooms", String(code).toUpperCase());
+}
+
+window.nourRTDB = {
+  async createRoom(code, payload){
+    await initAuthAndDb();
+    if(!db || !currentUser) throw new Error("Firestore indisponible");
+    await setDoc(roomDocRef(code), { ...payload, hostUid: currentUser.uid });
+  },
+
+  async joinRoom(code, deviceId, fallbackCount, customName){
+    await initAuthAndDb();
+    if(!db || !currentUser) return { ok: false, reason: "Connexion en ligne indisponible." };
+    const cleanCode = String(code).toUpperCase().trim();
+    const snap = await getDoc(roomDocRef(cleanCode));
+    if(!snap.exists()) return { ok: false, reason: "Code secret introuvable." };
+    const data = snap.data() || {};
+    const maxSlots = data.count || fallbackCount || 5;
+    const players = Object.assign({}, data.players || {});
+    const pName = (customName || "").trim();
+
+    for(let s = 1; s <= maxSlots; s++){
+      const p = players["p" + s];
+      if(p && (p.id === deviceId || p.uid === currentUser.uid)){
+        if(pName){
+          players["p" + s] = { ...p, name: pName };
+          await updateDoc(roomDocRef(cleanCode), { players, updatedAt: Date.now() });
+        }
+        return { ok: true, slot: s, count: maxSlots, serie: data.serie || 1, shuffleSeed: data.shuffleSeed || 0 };
+      }
+    }
+
+    let freeSlot = null;
+    for(let s = 1; s <= maxSlots; s++){
+      if(!players["p" + s]){ freeSlot = s; break; }
+    }
+    if(!freeSlot) return { ok: false, reason: `Ce salon est déjà complet (${maxSlots} joueurs max).` };
+
+    players["p" + freeSlot] = {
+      id: deviceId,
+      uid: currentUser.uid,
+      name: pName || ("Joueur " + freeSlot),
+      joinedAt: Date.now()
+    };
+    await updateDoc(roomDocRef(cleanCode), { players, updatedAt: Date.now() });
+    return { ok: true, slot: freeSlot, count: maxSlots, serie: data.serie || 1, shuffleSeed: data.shuffleSeed || 0 };
+  },
+
+  async updateRoom(code, patch){
+    await initAuthAndDb();
+    if(!db || !currentUser) return;
+    await updateDoc(roomDocRef(code), patch);
+  },
+
+  async claimAnswer(code, qIndex, winnerObj, newScores, feedbackObj){
+    await initAuthAndDb();
+    if(!db || !currentUser) return;
+    const snap = await getDoc(roomDocRef(code));
+    if(!snap.exists()) return;
+    const data = snap.data() || {};
+    if(data.qIndex === qIndex && data.answeredBy) return;
+    await updateDoc(roomDocRef(code), {
+      answeredBy: winnerObj,
+      lastFeedback: feedbackObj,
+      scores: newScores,
+      updatedAt: Date.now()
+    });
+  },
+
+  listenRoom(code, cb){
+    let active = true;
+    let unsubFn = null;
+    initAuthAndDb().then(()=>{
+      if(!active || !db) return;
+      unsubFn = onSnapshot(roomDocRef(code), (snap)=>{
+        if(!active || !snap.exists()) return;
+        cb(snap.data());
+      }, ()=>{});
+    });
+    return ()=>{
+      active = false;
+      if(typeof unsubFn === "function") unsubFn();
+    };
+  }
+};
 </script>
 </body>
 </html>
