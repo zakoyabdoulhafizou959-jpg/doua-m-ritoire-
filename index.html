@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -140,6 +141,13 @@ nav button.on .ms{animation:bn .55s}
 .acts2{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .acts2 button{flex:1;min-width:120px;height:50px;border-radius:25px;background:var(--sc);font:900 15px Roboto;display:flex;align-items:center;justify-content:center;color:var(--on);padding:0 14px}
 .acts2 button.pr{background:var(--p);color:var(--op)}
+.mp-acts{flex-direction:column;gap:14px;margin-top:20px}
+.mp-acts button,.mp-box .acts2 button{width:100%;min-height:58px;height:auto;padding:14px 18px;border-radius:20px;font:900 16.5px/1.3 Roboto;gap:8px}
+.mp-box .acts2{gap:12px;margin-top:18px}
+.dlg .box .acts-dlg{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.dlg .box .acts-dlg button{width:100%;min-height:54px;border-radius:18px;font:900 16px Roboto;display:flex;align-items:center;justify-content:center;background:var(--sc);color:var(--on)}
+.dlg .box .acts-dlg button.pr{background:var(--p);color:var(--op)}
+.dlg .box .acts-dlg button.d{background:var(--r);color:#fff}
 .lrow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--ol);border-radius:20px;padding:14px;margin-bottom:10px}
 .lrow>div:last-child{flex:1}.lrow small{color:var(--ov);font-weight:700}.lrow .bar2{margin-top:8px}
 .cf{position:fixed;width:8px;height:12px;border-radius:2px;z-index:80;pointer-events:none;animation:cf 1s ease-out forwards}
@@ -407,9 +415,9 @@ input[type=range]{accent-color:var(--p);width:100%}
 <div class="dlg" id="seriesDlg"><div class="box">
   <h3 id="seriesDlgTitle">Série de 20 questions terminée !</h3>
   <p id="seriesDlgDesc">Voulez-vous continuer avec la série suivante ou quitter ?</p>
-  <div>
-    <button id="seriesQuitBtn" class="d">Quitter</button>
-    <button id="seriesContinueBtn">Continuer</button>
+  <div class="acts-dlg">
+    <button id="seriesContinueBtn" class="pr rip">Continuer la série suivante</button>
+    <button id="seriesQuitBtn" class="d rip">Quitter la partie</button>
   </div>
 </div></div>
 
@@ -432,7 +440,7 @@ const duas = [
 {id:12,category:"zakat",arabic:"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",translit:"Dhahaba-dh-dhama'u wa-btallati-l-'urûqu, wa thabata-l-ajru in shâ'a-llâh.",french:"La soif est étanchée, les veines sont abreuvées, et la récompense est assurée, si Allah le veut.",virtue:"À prononcer immédiatement au moment de rompre le jeûne (Iftar).",source:"ABOU DAWOUD"},
 {id:13,category:"zakat",arabic:"اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ",translit:"Allâhumma laka sumtu wa 'alâ rizqika aftartu.",french:"Ô Allah, c'est pour Toi que j'ai jeûné, et c'est avec Ta subsistance que je romps mon jeûne.",virtue:"Invocation classique de l'Iftar rapportée par de nombreux compagnons.",source:"ABOU DAWOUD"},
 {id:14,category:"zakat",arabic:"اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِي",translit:"Allâhumma innî as'aluka bi-rahmatika-llatî wasi'at kulla shay'in an taghfira lî.",french:"Ô Allah, je Te demande par Ta miséricorde qui englobe toute chose, de me pardonner.",virtue:"Invocation d'Ibn 'Omar lors de la rupture de son jeûne. Moment d'exaucement promis.",source:"IBN MAJAH"},
-{id:15,category:"zakat",arabic:"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",translit:"Allâhumma innaka 'afuwwun tuhibbu-l-'afwa fa-'fu 'annî.",french:"Ô Allah, Tu es Pardonneur, Tu aimes le pardon, alors pardonne-moi.",virtue:"L'invocation reine de la Nuit du Destin (Laylat al-Qadr), enseignée par le Prophète ﷺ à Aïcha.",source:"TIRMIDHI"},
+{id:15,category:"zakat",arabic:"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",translit:"Allâhumma innaka 'afuwwun tuhibbu-l-'afwa fa-'fu 'annî.",french:"Ô Allah, Tu es Pardonneur, Tu m'aimes le pardon, alors pardonne-moi.",virtue:"L'invocation reine de la Nuit du Destin (Laylat al-Qadr), enseignée par le Prophète ﷺ à Aïcha.",source:"TIRMIDHI"},
 {id:16,category:"zakat",arabic:"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",translit:"Labbayka-llâhumma labbayk, labbayka lâ sharîka laka labbayk. Inna-l-hamda wa-n-ni'mata laka wa-l-mulk, lâ sharîka lak.",french:"Me voici, ô Allah, me voici. Me voici, Tu n'as aucun associé, me voici. Certes la louange, le bienfait et la royauté T'appartiennent, Tu n'as pas d'associé.",virtue:"La Talbiya, le chant du pèlerin durant le Hajj et la Omra.",source:"BOUKHARI"},
 {id:17,category:"pardon",arabic:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",translit:"Allâhumma Anta Rabbî, lâ ilâha illâ Anta, khalaqtanî wa ana 'abduka, wa ana 'alâ 'ahdika wa wa'dika ma-stata'tu. A'ûdhu bika min sharri mâ sana'tu, abû'u laka bi-ni'matika 'alayya, wa abû'u bi-dhanbî faghfir lî, fa-innahû lâ yaghfiru-dh-dhunûba illâ Anta.",french:"Ô Allah, Tu es mon Seigneur, nul ne mérite d'être adoré en dehors de Toi. Tu m'as créé, je suis Ton serviteur et je respecte Ton pacte et Ta promesse autant que je le puis. Je cherche refuge auprès de Toi contre le mal de mes actes. Je reconnais Tes bienfaits envers moi et je confesse mon péché. Pardonne-moi donc, car nul ne pardonne les péchés si ce n'est Toi.",virtue:"Sayyid al-Istighfar (le maître du pardon). Qui la récite avec foi en journée et meurt avant le soir entrera au Paradis.",source:"BOUKHARI"},
 {id:18,category:"pardon",arabic:"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",translit:"Astaghfiru-llâha-l-'Adhîma-lladhî lâ ilâha illâ Huwa-l-Hayyu-l-Qayyûmu wa atûbu ilayh.",french:"Je demande pardon à Allah l'Immense, en dehors de Qui nulle divinité ne mérite d'être adorée, le Vivant, Celui qui subsiste par Lui-même, et je me repens à Lui.",virtue:"Celui qui récite cette formule verra ses péchés pardonnés, même s'il avait fui du champ de bataille (péché majeur).",source:"ABOU DAWOUD"},
@@ -483,6 +491,9 @@ const synth=window.speechSynthesis;
 const evt=(n,p)=>{try{window.nourTrack&&window.nourTrack(n,p)}catch(e){}};
 const ALL=()=>D.map(d=>d.id);
 const DEVICE_ID=ls.get("nour_dev_id")||(()=>{const id="dev_"+Math.random().toString(36).slice(2,10);ls.set("nour_dev_id",id);return id})();
+let PLAYER_NAME=(ls.get("nour_player_name","")||"").trim();
+const getMyName=(slot)=>PLAYER_NAME||("Joueur "+(slot||1));
+const escHtml=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 document.addEventListener("pointerdown",e=>{const el=e.target.closest(".rip");if(!el)return;const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,w=document.createElement("span");w.className="w";w.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.appendChild(w);setTimeout(()=>w.remove(),500)});
 let st;function snack(m){const s=$("#snack");s.textContent=m;s.classList.add("on");clearTimeout(st);st=setTimeout(()=>s.classList.remove("on"),2600)}
@@ -830,59 +841,97 @@ function conjHTML(){
 }
 
 /* =========================================================================
-   600 QUESTIONS DE CULTURE GÉNÉRALE SUR LE NIGER (30 SÉRIES DE 20 QUESTIONS)
+   600 QUESTIONS DE CULTURE GÉNÉRALE SUR LE NIGER (ÉVÉNEMENTS, GÉO, CULTURE, SIGLES)
+   Aucun pourcentage ni statistique.
    ========================================================================= */
 const NIGER_FACTS = [
+  // Géographie, Langues & Culture
   ["Capitale officielle du Niger", "Niamey", "Zinder", "Agadez", "Maradi"],
-  ["Superficie du Niger", "1 267 000 km²", "274 000 km²", "850 000 km²", "1 900 000 km²"],
-  ["Langue officielle selon la charte de transition citée", "Le Haoussa", "Le Gourma", "Le Buduma", "Le Tassawaq"],
-  ["Pourcentage du français comme langue seconde en 2025 (texte)", "13,5 %", "49,6 %", "20,8 %", "8,4 %"],
-  ["Part native estimée du haoussa selon la loi de 2001", "49,6 %", "20,8 %", "8,4 %", "4,8 %"],
-  ["Part native estimée du zarma-songhaï selon la loi de 2001", "20,8 %", "49,6 %", "8,3 %", "1,2 %"],
-  ["Part native estimée du tamasheq selon la loi de 2001", "8,4 %", "49,6 %", "4,8 %", "0,5 %"],
-  ["Part native estimée du peul (fulfulde) selon la loi de 2001", "8,3 %", "20,8 %", "11,0 %", "0,4 %"],
-  ["Part native estimée du kanouri selon la loi de 2001", "4,8 %", "20,8 %", "8,4 %", "1,2 %"],
-  ["Part native estimée de l'arabe dialectal selon la loi de 2001", "1,2 %", "8,3 %", "4,8 %", "0,5 %"],
-  ["Année d'obligation de la langue maternelle dans les premières années d'enseignement", "2012", "1960", "1992", "2001"],
-  ["Religion majoritaire au Niger", "Islam (> 90 %)", "Christianisme (> 50 %)", "Baha'isme", "Animisme majoritaire"],
-  ["Université islamique mentionnée dans la culture du Niger", "Université islamique de Say", "Université de Gao", "Université de Kano", "Université de Bamako"],
-  ["Festival nomade annuel (touareg et wodaabe) près d'Ingall en septembre", "Cure Salée (Tinekert)", "FIMA", "FARCUB", "Sebiba"],
-  ["Cérémonie culturelle mentionnée près d'Agadez", "Geerewol", "Bianou", "Krur", "Mancala"],
-  ["Plat de riz gras en Zarma mentionné", "Souroundou", "Kouscous", "Thieboudienne", "Mafé"],
-  ["Jeu traditionnel mentionné dans la culture du Niger", "Mancala (Awélé) / Krur", "Échecs", "Billard", "Curling"],
-  ["Régulateur des communications électroniques et de la poste", "ARCEP", "UNESCO", "CEA", "CEDEAO"],
-  ["Gestionnaire du registre des noms de domaine en .ne", "Niger Telecoms", "Orange Niger", "Airtel", "Moov"],
-  ["Accès Internet par satellite autorisé fin 2024", "Starlink", "Iridium", "Thuraya", "OneWeb"],
-  ["Épopée / geste littéraire nigérien mentionné", "Geste de Ham-Bodêdio", "L'Odyssée", "L'Iliade", "Le Ramayana"],
-  ["Créateur de mode et festival associés au Niger", "Alphadi / FIMA", "Coco Chanel", "Dior", "Givenchy"],
-  ["Tannerie mentionnée pour la maroquinerie", "Tannerie de Gamkallé", "Tannerie de Fès", "Tannerie de Lyon", "Tannerie de Dakar"],
-  ["Poterie traditionnelle mentionnée", "Poterie des femmes de Boubon", "Porcelaine de Limoges", "Céramique de Delft", "Grès de Sèvres"],
+  ["Langue officielle selon la charte de la refondation", "Le Haoussa", "Le Gourma", "Le Buduma", "Le Tassawaq"],
+  ["Université islamique située au sud de Niamey", "Université islamique de Say", "Université de Gao", "Université de Kano", "Université de Bamako"],
+  ["Festival nomade annuel (touareg et wodaabe) près d'Ingall", "Cure Salée (Tinekert)", "FIMA", "FARCUB", "Sebiba"],
+  ["Cérémonie culturelle traditionnelle près d'Agadez", "Geerewol", "Bianou", "Krur", "Mancala"],
+  ["Plat traditionnel de riz gras en Zarma", "Souroundou", "Kouscous", "Thieboudienne", "Mafé"],
+  ["Jeu traditionnel de société pratiqué au Niger", "Mancala (Awélé) / Krur", "Échecs", "Billard", "Curling"],
+  ["Épopée / geste littéraire nigérienne célèbre", "Geste de Ham-Bodêdio", "L'Odyssée", "L'Iliade", "Le Ramayana"],
+  ["Créateur de mode et festival international fondés au Niger", "Alphadi / FIMA", "Coco Chanel", "Dior", "Givenchy"],
+  ["Tannerie traditionnelle célèbre à Niamey", "Tannerie de Gamkallé", "Tannerie de Fès", "Tannerie de Lyon", "Tannerie de Dakar"],
+  ["Poterie traditionnelle réputée sur le fleuve Niger", "Poterie des femmes de Boubon", "Porcelaine de Limoges", "Céramique de Delft", "Grès de Sèvres"],
   ["Gravures rupestres célèbres dans le massif de l'Aïr", "Girafes de Dabous", "Sphinx de Gizeh", "Moaï de Pâques", "Stonehenge"],
-  ["Coopérative d'argenterie mentionnée", "Coopérative Tadnit", "Coopérative du Louvre", "Coopérative de Genève", "Coopérative de Rome"],
-  ["Tambour parlant mentionné dans la musique", "Tama", "Violoncelle", "Harpe", "Clarinette"],
-  ["Danse songhaï mentionnée", "Le biti", "La valse", "Le tango", "La samba"],
-  ["Instrument traditionnel inscrit au patrimoine immatériel (2013)", "Imzad (vielle monocorde touarègue)", "Piano", "Guitare électrique", "Saxophone"],
-  ["Pratique inscrite au patrimoine culturel immatériel en 2014", "Pratiques de la plaisanterie", "Courses de Formule 1", "Plongée sous-marine", "Ski alpin"],
-  ["Musée national mentionné à Niamey", "Musée national Boubou-Hama", "Musée du Quai Branly", "Musée du Prado", "Musée d'Orsay"],
+  ["Tambour parlant traditionnel utilisé au Niger", "Tama", "Violoncelle", "Harpe", "Clarinette"],
+  ["Danse traditionnelle songhaï", "Le biti", "La valse", "Le tango", "La samba"],
+  ["Instrument touareg inscrit au patrimoine immatériel de l'UNESCO", "Imzad (vielle monocorde)", "Piano", "Guitare électrique", "Saxophone"],
+  ["Musée national situé à Niamey", "Musée national Boubou-Hama", "Musée du Quai Branly", "Musée du Prado", "Musée d'Orsay"],
   ["Centre culturel à Niamey nommé d'après un cinéaste ethnographique", "Centre Culturel Franco-Nigérien Jean Rouch", "Centre Pompidou", "Barbican Centre", "Lincoln Center"],
-  ["Année d'indépendance du Niger", "3 août 1960", "1er janvier 1960", "15 avril 1974", "26 juillet 2023"],
-  ["Premier président de la République du Niger (1960-1974)", "Hamani Diori", "Seyni Kountché", "Mahamadou Issoufou", "Mohamed Bazoum"],
-  ["Chef de file du Sawaba et opposant historique majeur", "Djibo Bakary", "Brigi Rafini", "Salou Djibo", "Ali Saibou"],
-  ["Date du coup d'État militaire mené par Seyni Kountché", "15 avril 1974", "3 août 1960", "27 janvier 1996", "18 février 2010"],
-  ["Année du début de l'exploitation de l'uranium nigérien mentionnée", "1968", "1900", "1946", "2023"],
-  ["Président élu de la IIIe République en mars 1993", "Mahamane Ousmane", "Mamadou Tandja", "Hamani Diori", "Seyni Kountché"],
-  ["Président élu en novembre 1999 (Ve République)", "Mamadou Tandja", "Mahamadou Issoufou", "Mohamed Bazoum", "Ali Saibou"],
-  ["Président élu en 2011 et réélu en 2016", "Mahamadou Issoufou", "Mamadou Tandja", "Mohamed Bazoum", "Hamani Diori"],
-  ["Président investi le 2 avril 2021", "Mohamed Bazoum", "Mahamadou Issoufou", "Mamadou Tandja", "Salou Djibo"],
-  ["Nouvel hymne national adopté le 22 juin 2023", "Pour l'honneur de la patrie", "La Marseillaise", "God Save the King", "Frère Jacques"],
-  ["Date du coup d'État du CNSP mentionné", "26 juillet 2023", "15 avril 1974", "18 février 2010", "3 août 1960"],
-  ["Chef d'État mentionné depuis le 28 juillet 2023", "Abdourahamane Tiani", "Hamani Diori", "Seyni Kountché", "Mamadou Tandja"],
-  ["Chef du gouvernement mentionné depuis le 7 août 2023", "Ali Lamine Zeine", "Brigi Rafini", "Ouhoumoudou Mahamadou", "Seyni Oumarou"],
-  ["Sultanat fondé en 1405 dans le nord", "Sultanat de l'Aïr", "Empire du Mali", "Empire du Ghana", "Royaume Ashanti"],
-  ["Souverain associé à l'apogée de l'empire Songhaï (XVe-XVIe s.)", "Sonni Ali Ber", "Napoléon", "Charlemagne", "Ramsès II"],
-  ["Sultanat / Damagaram ayant résisté au XIXe siècle", "Sultanat de Zinder", "Empire romain", "Royaume de Navarre", "Sultanat d'Oman"],
+  ["Arbre solitaire célèbre du Ténéré renversé en 1973", "L'Arbre du Ténéré", "Le Baobab sacré", "Le Cèdre de l'Atlas", "Le Chêne de Dodone"],
+  ["Sultanat fondé dans le nord du Niger en 1405", "Sultanat de l'Aïr", "Empire du Mali", "Empire du Ghana", "Royaume Ashanti"],
+  ["Sultanat du Damagaram ayant résisté au XIXe siècle", "Sultanat de Zinder", "Empire romain", "Royaume de Navarre", "Sultanat d'Oman"],
   ["Explorateur allemand ayant traversé la région (1850-1854)", "Heinrich Barth", "Vasco de Gama", "Fernand de Magellan", "Christophe Colomb"],
-  ["Arbre solitaire célèbre du Ténéré renversé en 1973", "L'Arbre du Ténéré", "Le Baobab sacré", "Le Cèdre de l'Atlas", "Le Chêne de Dodone"]
+  ["Ville où a été célébrée la 5e édition du festival international de la culture Toubou", "Zinder", "Diffa", "Dosso", "Tahoua"],
+  ["Nom de la semaine culturelle lancée pour l'an 1 du CNSP", "Al Ada", "Geerewol", "FIMA", "Cure Salée"],
+  ["Champion de lutte traditionnelle ayant remporté le trophée de l'An 1 du CNSP", "Kadri Abdou Issaka Issaka", "Yahaya Kaka", "Saley Daouda", "Moustapha Adam"],
+  ["Ville qui a accueilli la 46e édition du Sabre National Kokowa en décembre 2025", "Tahoua", "Zinder", "Maradi", "Dosso"],
+  ["Place inaugurée à Niamey symbole de l'unité et de la souveraineté de l'AES", "Place du Liptako-Gourma", "Place de l'Étoile", "Place de la Concorde", "Place Tahrir"],
+
+  // Sigles & Abréviations
+  ["Que signifie le sigle CNSP ?", "Conseil National pour la Sauvegarde de la Patrie", "Conseil National de Sécurité Publique", "Comité Nigérien de Soutien Populaire", "Commission Nationale des Services Publics"],
+  ["Que signifie le sigle ANP ?", "Agence Nigérienne de Presse", "Autorité Nationale des Ports", "Association Nigérienne de Pêche", "Agence Nationale des Passeports"],
+  ["Que signifie le sigle AES ?", "Alliance des États du Sahel", "Association Économique du Sahel", "Agence de l'Énergie Solaire", "Autorité des Eaux du Sahel"],
+  ["Que signifie le sigle COLDEF ?", "Commission de lutte contre les Délinquances Économiques et Financières", "Comité de Défense des Frontières", "Conseil de Développement Forestier", "Commission d'Organisation des Élections"],
+  ["Que signifie le sigle FSSP ?", "Fonds de Solidarité pour la Sauvegarde de la Patrie", "Fonds Social de Santé Publique", "Fédération des Syndicats du Secteur Privé", "Fonds Spécial pour la Sécurité Alimentaire"],
+  ["Que signifie le sigle CCR ?", "Conseil Consultatif de la Refondation", "Commission de Contrôle Régional", "Comité de Coordination Routière", "Conseil Culturel de la République"],
+  ["Que signifie le sigle OPVN ?", "Office des Produits Vivriers du Niger", "Organisation des Producteurs de Viande", "Office de la Presse et des Ventes", "Observatoire du Patrimoine Vivant"],
+  ["Que signifie le sigle ONC ?", "Observatoire National de la Communication", "Office National du Commerce", "Organisation Nationale des Chauffeurs", "Observatoire National du Climat"],
+  ["Que signifie le sigle FDS ?", "Forces de Défense et de Sécurité", "Fédération des Sports", "Fonds de Développement Social", "Front de Défense du Sahel"],
+  ["Que signifie le sigle FAN ?", "Forces Armées Nigériennes", "Fédération des Artisans du Niger", "Fonds Agricole National", "Force Aérienne du Nord"],
+  ["Que signifie le sigle NIGELEC ?", "Société Nigérienne d'Électricité", "Société Nigérienne des Élections", "Compagnie Nigérienne de Gaz", "Société Nationale des Écoles"],
+  ["Que signifie le sigle SONIDEP ?", "Société Nigérienne des Produits Pétroliers", "Société Nigérienne de Développement Rural", "Société Nationale des Postes", "Société des Ports du Niger"],
+  ["Que signifie le sigle SOMAIR ?", "Société des Mines de l'Aïr", "Société de Maintenance Aérienne", "Société Maritime de l'Aïr", "Société des Marchés Industriels"],
+  ["Que signifie le sigle ARCEP ?", "Autorité de Régulation des Communications Électroniques et de la Poste", "Agence de Recherche sur le Climat", "Association des Régions et Communes", "Autorité de Régulation du Commerce"],
+  ["Que signifie le sigle ABN ?", "Autorité du Bassin du Niger", "Agence des Banques du Niger", "Association des Bâtisseurs du Niger", "Autorité des Bourses Nationales"],
+  ["Que signifie le sigle ALG ?", "Autorité de Développement Intégré de la Région du Liptako-Gourma", "Agence de Logistique Générale", "Alliance des Leaders du Golfe", "Association des Lycées Généraux"],
+  ["Que signifie le sigle BCEAO ?", "Banque Centrale des États de l'Afrique de l'Ouest", "Banque Commerciale de l'Est Africain", "Bureau de Contrôle des Entreprises", "Banque de Crédit Agricole de l'Ouest"],
+  ["Que signifie le sigle CEDEAO ?", "Communauté Économique des États de l'Afrique de l'Ouest", "Confédération Européenne pour le Développement", "Comité d'Échanges de l'Afrique Orientale", "Centre d'Études Démographiques"],
+  ["Que signifie le sigle UEMOA ?", "Union Économique et Monétaire Ouest-Africaine", "Union des États du Maghreb et de l'Ouest", "Unité d'Enseignement et de Recherche", "Union des Entreprises Minières"],
+  ["Que signifie le sigle OIF ?", "Organisation Internationale de la Francophonie", "Office International des Finances", "Organisation des Inspecteurs de France", "Office de l'Industrie Forestière"],
+  ["Que signifie le sigle PRSP ?", "Programme de Résilience pour la Sauvegarde de la Patrie", "Plan Régional de Santé Publique", "Parti pour la Refondation Sociale", "Programme Routier du Secteur Privé"],
+  ["Que signifie le sigle RTN ?", "Radio Télévision du Niger", "Réseau de Transport National", "Registre du Trésor Nigérien", "Régie des Télécoms du Niger"],
+  ["Que signifie le sigle CPI ?", "Cour Pénale Internationale", "Centre de Presse Indépendant", "Comité de Politique Industrielle", "Caisse de Prévoyance Internationale"],
+  ["Que signifie le sigle OCI ?", "Organisation de la Coopération Islamique", "Office du Commerce International", "Observatoire du Climat Intérieur", "Organisation des Communes Intégrées"],
+  ["Que signifie le sigle FMI ?", "Fonds Monétaire International", "Fédération des Mines Industrielles", "Fonds Mondial pour l'Industrie", "Forum des Ministres de l'Intérieur"],
+  ["Que signifie le sigle BAD ?", "Banque Africaine de Développement", "Bureau de l'Aide au Développement", "Banque Agricole de Dosso", "Bureau des Affaires Douanières"],
+
+  // Chronologie des événements marquants (2023 - 2025)
+  ["Date du renversement du régime de la 7e République et avènement du CNSP", "26 juillet 2023", "15 avril 1974", "3 août 1960", "28 janvier 2024"],
+  ["Date de la nomination d'Ali Mahamane Lamine Zeine comme Premier ministre", "7 août 2023", "26 juillet 2023", "16 septembre 2023", "1er novembre 2023"],
+  ["Date de la dénonciation des accords de défense avec la France par le CNSP", "3 août 2023", "22 décembre 2023", "28 janvier 2024", "18 mars 2024"],
+  ["Date de création de l'Alliance des États du Sahel (AES)", "16 septembre 2023", "26 juillet 2023", "6 juillet 2024", "28 janvier 2024"],
+  ["Date de création par ordonnance du FSSP", "11 octobre 2023", "20 septembre 2023", "1er novembre 2023", "22 décembre 2023"],
+  ["Site où le Premier ministre a inauguré l'oléoduc d'exportation du brut le 1er nov 2023", "Koulélé (Agadem)", "Arlit", "Diffa", "Dosso"],
+  ["Date du retrait du Niger, du Mali et du Burkina Faso du G5 Sahel", "2 décembre 2023", "28 janvier 2024", "16 septembre 2023", "24 décembre 2023"],
+  ["Date du départ définitif des derniers soldats français du Niger", "22 décembre 2023", "3 août 2023", "9 juillet 2024", "17 septembre 2024"],
+  ["Date de la suspension par le Niger de toute coopération avec l'OIF", "24 décembre 2023", "28 janvier 2024", "2 décembre 2023", "4 décembre 2023"],
+  ["Date de l'annonce du retrait sans délai du Burkina, du Mali et du Niger de la CEDEAO", "28 janvier 2024", "26 juillet 2023", "25 février 2024", "6 juillet 2024"],
+  ["Date de la levée des sanctions de la CEDEAO contre le Niger", "25 février 2024", "28 janvier 2024", "18 mars 2024", "6 juillet 2024"],
+  ["Date de la dénonciation des accords sur le statut des forces américaines", "18 mars 2024", "3 août 2023", "9 juillet 2024", "22 décembre 2023"],
+  ["Médaille de souveraineté instituée par le CNSP le 23 mai 2024", "Médaille Saraounia Mangou", "Médaille du Ténéré", "Médaille du Fleuve", "Médaille de l'Aïr"],
+  ["Date du premier sommet des chefs d'État de l'AES à Niamey", "6 juillet 2024", "16 septembre 2023", "28 janvier 2024", "21 décembre 2025"],
+  ["Date du départ définitif des militaires américains basés à Niamey", "9 juillet 2024", "18 mars 2024", "22 décembre 2023", "17 septembre 2024"],
+  ["Localité où le président Tiani a lancé la Journée nationale de l'arbre le 3 août 2024", "Guesselbodi", "Say", "Koulélé", "Téra"],
+  ["Ancien président de l'Assemblée nationale décédé le 24 octobre 2024", "Hama Amadou", "Mamadou Tandja", "Seyni Kountché", "Hamani Diori"],
+  ["Centrale électrique inaugurée à Niamey le 12 décembre 2024 avec le Maroc", "Centrale Mohamed VI", "Centrale de Gorou Banda", "Centrale de Kandadji", "Centrale de Say"],
+  ["Période de tenue des Assises nationales de la refondation en 2025", "15 au 20 février 2025", "1er au 5 janvier 2025", "20 au 26 mars 2025", "10 au 15 mai 2025"],
+  ["Date de promulgation de la Charte de la Refondation", "26 mars 2025", "20 février 2025", "28 juin 2025", "26 juillet 2025"],
+  ["Date de nationalisation de la SOMAIR et de la NIGELEC", "20 juin 2025", "8 août 2025", "26 mars 2025", "15 novembre 2025"],
+  ["Date de l'installation du Conseil Consultatif de la Refondation (CCR)", "28 juin 2025", "26 mars 2025", "12 juillet 2025", "26 juillet 2025"],
+  ["Date désormais instituée Journée nationale de la souveraineté et du patriotisme", "26 juillet", "3 août", "18 décembre", "15 avril"],
+  ["Date de la nationalisation de la société d'exploitation d'or SML SA", "8 août 2025", "20 juin 2025", "12 août 2025", "1er septembre 2025"],
+  ["Date du retrait de l'AES de la Cour Pénale Internationale (CPI)", "23 septembre 2025", "28 janvier 2024", "2 décembre 2023", "16 septembre 2023"],
+  ["Ville qui a accueilli la 1ère édition de la foire commerciale de l'AES en décembre 2025", "Niamey", "Bamako", "Ouagadougou", "Zinder"],
+  ["Ville qui a accueilli la 2e session du collège des chefs d'État de l'AES le 21 décembre 2025", "Bamako", "Niamey", "Ouagadougou", "Dakar"],
+  ["Premier président de la République du Niger (1960-1974)", "Hamani Diori", "Seyni Kountché", "Mamadou Tandja", "Mahamane Ousmane"],
+  ["Date d'indépendance du Niger", "3 août 1960", "18 décembre 1958", "15 avril 1974", "26 juillet 2023"],
+  ["Nouvel hymne national du Niger adopté le 22 juin 2023", "Pour l'honneur de la patrie", "La Nigérienne", "L'hymne de l'AES", "L'hymne du Sahel"]
 ];
 
 const NIGER_600 = Array.from({length: 600}, (_, idx) => {
@@ -899,27 +948,61 @@ const NIGER_600 = Array.from({length: 600}, (_, idx) => {
     num: qInSerie,
     prompt: `Q${qInSerie} (Série ${serieNum}/30) : ${fact[0]} ?`,
     options: opts,
-    okIndex: opts.indexOf(correct),
-    answer: correct
+    okIndex: opts.indexOf(correct)
   };
 });
 
-/* 450 EXERCICES ET JEUX ÉDUCATIFS (3 NIVEAUX) */
-const W=[];Object.entries(VOC).forEach(([c,a])=>a.forEach(x=>W.push({c,e:x[0],ar:x[1],ph:x[2],fr:x[3]})));
-const EC={};W.forEach(x=>{if(x.e)EC[x.e]=(EC[x.e]||0)+1});
-const PERM=[0,1,2].map(l=>sh(mkRng(l*31+7),W));
-const PAT=[
-  ["asm","img","asm","let","asm","a2f","asm","img","asm","a2f"],
-  ["asm","aud","asm","f2a","asm","tf","asm","aud","asm","f2a"],
-  ["asm","cj","asm","odd","asm","dict","asm","asp","asm","f2a"]
+/* Initialisation des données pour les 450 exercices */
+const W = [];
+Object.entries(VOC).forEach(([c, list]) => {
+  list.forEach(([e, ar, ph, fr]) => W.push({ e, ar, ph, fr, c }));
+});
+const EC = {};
+W.forEach(w => { if (w.e) EC[w.e] = (EC[w.e] || 0) + 1; });
+const PERM = [
+  sh(mkRng(101), W),
+  sh(mkRng(202), W),
+  sh(mkRng(303), W)
 ];
-const DP=D.map(d=>({...d,tok:d.arabic.split(/\s+/).filter(x=>x&&x!=="•")})).filter(d=>d.tok.length>=3&&d.tok.length<=8);
-const LV=[["debutant","Débutant","🌱"],["moyen","Moyen","🌿"],["pro","Professionnel","🌳"]];
-const stars=b=>b==null?0:b>=10?3:b>=8?2:b>=6?1:0;
-const GS=()=>J("nour_games",{});
+const PAT = [
+  ["img", "a2f", "f2a", "aud", "tf", "let", "cj", "odd", "asm", "dict"],
+  ["a2f", "f2a", "aud", "img", "odd", "tf", "asm", "cj", "let", "dua"],
+  ["f2a", "aud", "a2f", "dict", "cj", "odd", "tf", "asm", "dua", "let"]
+];
+const LV = [
+  ["beg", "Débutant", "🌱"],
+  ["mid", "Moyen", "🌿"],
+  ["pro", "Professionnel", "🌳"]
+];
+const GS = () => J("nour_games", {});
+const stars = b => b == null ? 0 : b >= 10 ? 3 : b >= 8 ? 2 : b >= 5 ? 1 : 0;
+const DP = D.filter(d => d.arabic.split(/\s+/).length >= 2 && d.arabic.split(/\s+/).length <= 8).map(d => ({
+  arabic: d.arabic,
+  french: d.french,
+  tok: d.arabic.split(/\s+/)
+}));
 
-let AC;const tone=(f,t,d,ty,v)=>{if(!P.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+t;o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.15,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+d)}catch(e){}};
-const sOK=()=>{tone(660,0,.12);tone(880,.12,.22)},sKO=()=>{tone(190,0,.18,"sawtooth",.18);tone(130,.17,.3,"sawtooth",.18)},sTap=()=>tone(520,0,.05,"triangle",.08),sWIN=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.25));
+let AC;
+const tone=(f,t,d,ty,v)=>{
+  if(!P.snd)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended")AC.resume();
+    const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+t;
+    o.type=ty||"sine";
+    o.frequency.value=f;
+    g.gain.setValueAtTime(v||.22,T);
+    g.gain.exponentialRampToValueAtTime(.001,T+d);
+    o.connect(g);
+    g.connect(AC.destination);
+    o.start(T);
+    o.stop(T+d);
+  }catch(e){}
+};
+const sOK=()=>{tone(523.25,0,.12,"triangle",.25);tone(659.25,.1,.14,"triangle",.25);tone(783.99,.2,.24,"triangle",.28)},
+      sKO=()=>{tone(220,0,.16,"sawtooth",.22);tone(160,.14,.28,"sawtooth",.24)},
+      sTap=()=>tone(520,0,.05,"triangle",.1),
+      sWIN=()=>[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.11,.26,"triangle",.25));
 const vib=p=>{if(P.vib&&navigator.vibrate)navigator.vibrate(p)};
 const flash=()=>{const d=document.createElement("div");d.className="rf";document.body.appendChild(d);setTimeout(()=>d.remove(),520)};
 $("#psn").onclick=()=>{P.snd=P.snd?0:1;prefs();sOK()};$("#pvb").onclick=()=>{P.vib=P.vib?0:1;prefs();vib(40)};
@@ -1035,7 +1118,8 @@ async function hostCreateRoom(){
   MP.qIndex=0;
   MP.answeredBy=null;
   MP.scores=Array(MP.count).fill(0);
-  MP.players={p1:{id:DEVICE_ID,name:"Joueur 1 (Hôte)",joinedAt:Date.now()}};
+  const hostName=getMyName(1);
+  MP.players={p1:{id:DEVICE_ID,name:hostName+" (Hôte)",joinedAt:Date.now()}};
   MP.questions=getSerieQuestions(MP.serie);
   MP.view="host";
   openKnow("multi",1,true);
@@ -1078,7 +1162,7 @@ async function joinRoomWithCode(rawCode){
     return;
   }
   try{
-    const res=await rtdb.joinRoom(MP.code,DEVICE_ID,MP.count);
+    const res=await rtdb.joinRoom(MP.code,DEVICE_ID,MP.count,PLAYER_NAME);
     if(!res||!res.ok){
       snack(res&&res.reason?res.reason:"Code secret introuvable ou salon complet.");
       MP.view="join";
@@ -1089,7 +1173,7 @@ async function joinRoomWithCode(rawCode){
     if(res.count)MP.count=res.count;
     if(res.serie){MP.serie=res.serie;MP.questions=getSerieQuestions(MP.serie)}
     MP.unsub=rtdb.listenRoom(MP.code,onRemoteRoomUpdate);
-    snack("Connecté en tant que Joueur "+MP.mySlot);
+    snack("Connecté en tant que "+getMyName(MP.mySlot));
     openKnow("multi",1,true);
   }catch(e){
     snack("Erreur de connexion : "+(e&&e.message?e.message:"vérifiez le code"));
@@ -1217,7 +1301,9 @@ async function submitDuelChoice(optIdx){
   while(newScores.length<MP.count)newScores.push(0);
   const idx=Math.max(0,MP.mySlot-1);
   newScores[idx]=(newScores[idx]||0)+1;
-  const winnerObj={slot:MP.mySlot,id:DEVICE_ID,name:"Joueur "+MP.mySlot,at:Date.now()};
+  const pObj=MP.players["p"+MP.mySlot];
+  const winnerName=(pObj&&pObj.name)||getMyName(MP.mySlot);
+  const winnerObj={slot:MP.mySlot,id:DEVICE_ID,name:winnerName,at:Date.now()};
   MP.answeredBy=winnerObj;
   MP.scores=newScores;
 
@@ -1245,7 +1331,7 @@ function playersHTML(){
     const p=MP.players["p"+s];
     const isMe=s===MP.mySlot;
     arr.push(`<div class="p-row ${isMe?"me":""}">
-      <span>${p?("✓ "+p.name):"⏳ En attente du Joueur "+s+"..."}</span>
+      <span>${p?("✓ "+escHtml(p.name)):"⏳ En attente du Joueur "+s+"..."}</span>
       <b>${MP.scores[s-1]||0} pt(s)</b>
     </div>`);
   }
@@ -1268,7 +1354,9 @@ function multiHTML(){
   if(MP.view==="join"){
     return `<div class="mp-box">
       <b style="font-size:18px;color:var(--p)">Rejoindre avec un code secret</b>
-      <p class="sub" style="margin:8px 0 12px">Entrez le code secret donné par l'hôte (salon jusqu'à 5 joueurs) :</p>
+      <p class="sub" style="margin:8px 0 6px">Votre nom de joueur :</p>
+      <input id="mp-name-input" class="code-input" type="text" maxlength="20" placeholder="Ex : Amadou, Aïcha..." value="${escHtml(PLAYER_NAME)}" style="text-transform:none;letter-spacing:0;font-family:Roboto,sans-serif;font-size:18px;margin-bottom:12px">
+      <p class="sub" style="margin:4px 0 12px">Entrez le code secret donné par l'hôte (salon jusqu'à 5 joueurs) :</p>
       <input id="mp-join-input" class="code-input" type="text" maxlength="12" placeholder="EX : NG-A7K2" value="${MP.code}">
       <div class="acts2"><button class="pr rip" id="mp-join-submit">Se connecter</button><button class="rip" id="mp-back-menu">Retour</button></div>
     </div>`;
@@ -1276,7 +1364,7 @@ function multiHTML(){
 
   if(MP.view==="wait_join"){
     return `<div class="mp-box">
-      <div class="row"><b style="color:var(--p)">Connecté · Code ${MP.code}</b><span class="tag c-ablutions">Joueur ${MP.mySlot}/${MP.count}</span></div>
+      <div class="row"><b style="color:var(--p)">Connecté · Code ${MP.code}</b><span class="tag c-ablutions">${escHtml(getMyName(MP.mySlot))}</span></div>
       <p class="sub" style="margin:10px 0">Série ${MP.serie}/30 (20 questions) · En attente du démarrage...</p>
       ${playersHTML()}
       <div class="acts2"><button class="rip" id="mp-quit-btn">Quitter</button></div>
@@ -1286,7 +1374,7 @@ function multiHTML(){
   if(MP.view==="play"){
     const q=MP.questions[MP.qIndex]||MP.questions[0];
     return `<div class="mp-box">
-      <div class="row"><small>Série ${MP.serie}/30 · Question ${MP.qIndex+1} / 20</small><small>Joueur ${MP.mySlot}/${MP.count}</small></div>
+      <div class="row"><small>Série ${MP.serie}/30 · Question ${MP.qIndex+1} / 20</small><small>${escHtml(getMyName(MP.mySlot))}</small></div>
       <div class="bar2" style="margin:8px 0 12px"><i style="width:${((MP.qIndex+1)/20)*100}%"></i></div>
       <b class="gq big" style="display:block;margin:8px 0 12px">${q.prompt}</b>
       <p class="sub" style="text-align:center;margin-bottom:10px">Dès qu'un joueur répond juste, le jeu passe à la question suivante !</p>
@@ -1299,11 +1387,15 @@ function multiHTML(){
     let bestScore=-1,winnerLabel="";
     for(let s=1;s<=MP.count;s++){
       const sc=MP.scores[s-1]||0;
-      if(sc>bestScore){bestScore=sc;winnerLabel="Joueur "+s}
+      if(sc>bestScore){
+        bestScore=sc;
+        const p=MP.players["p"+s];
+        winnerLabel=(p&&p.name)||("Joueur "+s);
+      }
     }
     return `<div class="mp-box" style="text-align:center">
       <div style="font-size:56px">🏆</div>
-      <h3 class="lb" style="justify-content:center;font-size:22px;margin:8px 0">Série ${MP.serie}/30 terminée · ${winnerLabel} (${bestScore} pt(s))</h3>
+      <h3 class="lb" style="justify-content:center;font-size:22px;margin:8px 0">Série ${MP.serie}/30 terminée · ${escHtml(winnerLabel)} (${bestScore} pt(s))</h3>
       ${playersHTML()}
       <div class="acts2">
         <button class="pr rip" id="mp-open-series-dlg">Continuer / Quitter</button>
@@ -1314,16 +1406,18 @@ function multiHTML(){
 
   return `<div class="mp-box">
     <b style="font-size:18px;color:var(--p)">Culture Générale Niger · 600 Questions (20/série)</b>
-    <p class="sub" style="margin:8px 0 10px">Choisissez le nombre de joueurs (jusqu'à 5) et la série de 20 questions :</p>
-    <div class="chips" style="margin:0 0 10px;padding:0">
-      ${[2,3,4,5].map(n=>`<button class="chip rip ${MP.count===n?"on":""}" data-mp-cnt="${n}">${n} Joueurs</button>`).join("")}
+    <p class="sub" style="margin:10px 0 6px">Votre nom de joueur :</p>
+    <input id="mp-name-input" class="code-input" type="text" maxlength="20" placeholder="Ex : Amadou, Aïcha..." value="${escHtml(PLAYER_NAME)}" style="text-transform:none;letter-spacing:0;font-family:Roboto,sans-serif;font-size:18px;margin-bottom:12px">
+    <p class="sub" style="margin:4px 0 10px">Choisissez le nombre de joueurs (jusqu'à 5) et la série de 20 questions :</p>
+    <div class="chips" style="margin:0 -12px;padding:6px 12px 10px">
+      ${[2,3,4,5].map(n=>`<button class="chip rip ${MP.count===n?"on":""}" data-mp-cnt="${n}">${n} joueurs</button>`).join("")}
     </div>
-    <div class="chips" style="margin:0 0 14px;padding:0">
-      ${[1,2,3,4,5,10,15,20,25,30].map(s=>`<button class="chip rip ${MP.serie===s?"on":""}" data-mp-serie="${s}">Série ${s}/30</button>`).join("")}
+    <div class="chips" style="margin:0 -12px;padding:6px 12px 14px">
+      ${Array.from({length:30},(_,i)=>i+1).map(s=>`<button class="chip rip ${MP.serie===s?"on":""}" data-mp-serie="${s}">Série ${s}</button>`).join("")}
     </div>
-    <div class="acts2" style="flex-direction:column;gap:10px">
-      <button class="pr rip" id="mp-host-btn"><span class="ms" style="font-size:20px;margin-right:6px">vpn_key</span>Créer un salon (${MP.count} joueurs · Série ${MP.serie})</button>
-      <button class="rip" id="mp-open-join-btn"><span class="ms" style="font-size:20px;margin-right:6px">login</span>Rejoindre avec un code secret</button>
+    <div class="acts2 mp-acts">
+      <button class="pr rip" id="mp-host-btn"><span class="ms" style="font-size:22px">add_circle</span>Créer un salon (${MP.count} joueurs · Série ${MP.serie})</button>
+      <button class="rip" id="mp-open-join-btn"><span class="ms" style="font-size:22px">login</span>Rejoindre avec un code secret</button>
     </div>
   </div>`;
 }
@@ -1434,6 +1528,9 @@ $("#kb").addEventListener("input",e=>{
   }else if(e.target.id==="vb-in"){
     vbq=e.target.value;const pos=e.target.selectionStart;openKnow("conj",1,true);
     const inp=$("#vb-in");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
+  }else if(e.target.id==="mp-name-input"){
+    PLAYER_NAME=e.target.value.trim().slice(0,20);
+    ls.set("nour_player_name",PLAYER_NAME);
   }
 });
 
@@ -1491,7 +1588,7 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventLis
 (function(){const h=new Date().getHours();$("#greet").textContent=h<5||h>=18?"Bonsoir · As-salâmu ʿalaykum":"Bonjour · As-salâmu ʿalaykum"})();
 theme();setFont(fs);setRate(rate);prefs();tz();refresh();
 const m=location.hash.match(/^#dua(\d+)/);if(m&&byId(+m[1])){view=ALL();vi=view.indexOf(+m[1]);openDetail(false)}
-setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove(),600)},600);
+setTimeout(()=>{const s=$("#splash");if(s){s.style.opacity=0;setTimeout(()=>s.remove(),600)}},600);
 </script>
 
 <script type="module">
@@ -1593,7 +1690,8 @@ function startRestPoll(code, cb) {
       await restPut(code, payload);
     },
 
-    async joinRoom(code, deviceId, defaultCount) {
+    async joinRoom(code, deviceId, defaultCount, playerName) {
+      const cleanName = (playerName || "").trim().slice(0, 20);
       if (sdkDb) {
         try {
           const r = roomRef(code);
@@ -1608,8 +1706,9 @@ function startRestPoll(code, cb) {
             const existingKey = Object.keys(players).find((k) => players[k] && players[k].id === deviceId);
             if (existingKey) {
               const slotNum = parseInt(existingKey.replace("p", ""), 10) || 1;
+              if (cleanName) players[existingKey].name = cleanName + (slotNum === 1 ? " (Hôte)" : "");
               outcome = { ok: true, slot: slotNum, count: maxP, serie: cur.serie || 1 };
-              return cur;
+              return Object.assign({}, cur, { players, updatedAt: Date.now() });
             }
             let freeSlot = 0;
             for (let s = 2; s <= maxP; s++) {
@@ -1624,7 +1723,7 @@ function startRestPoll(code, cb) {
             }
             players["p" + freeSlot] = {
               id: deviceId,
-              name: "Joueur " + freeSlot,
+              name: cleanName || ("Joueur " + freeSlot),
               joinedAt: Date.now()
             };
             const scores = Array.isArray(cur.scores) ? [...cur.scores] : Array(maxP).fill(0);
@@ -1648,7 +1747,12 @@ function startRestPoll(code, cb) {
       const players = Object.assign({}, cur.players || {});
       const existingKey = Object.keys(players).find((k) => players[k] && players[k].id === deviceId);
       if (existingKey) {
-        return { ok: true, slot: parseInt(existingKey.replace("p", ""), 10) || 1, count: maxP, serie: cur.serie || 1 };
+        const slotNum = parseInt(existingKey.replace("p", ""), 10) || 1;
+        if (cleanName) {
+          players[existingKey].name = cleanName + (slotNum === 1 ? " (Hôte)" : "");
+          await restPatch(code, { players, updatedAt: Date.now() });
+        }
+        return { ok: true, slot: slotNum, count: maxP, serie: cur.serie || 1 };
       }
       let freeSlot = 0;
       for (let s = 2; s <= maxP; s++) {
@@ -1658,7 +1762,7 @@ function startRestPoll(code, cb) {
         }
       }
       if (!freeSlot) return { ok: false, reason: "Ce salon est déjà complet." };
-      players["p" + freeSlot] = { id: deviceId, name: "Joueur " + freeSlot, joinedAt: Date.now() };
+      players["p" + freeSlot] = { id: deviceId, name: cleanName || ("Joueur " + freeSlot), joinedAt: Date.now() };
       const scores = Array.isArray(cur.scores) ? [...cur.scores] : Array(maxP).fill(0);
       while (scores.length < maxP) scores.push(0);
       await restPatch(code, { players, scores, updatedAt: Date.now() });
